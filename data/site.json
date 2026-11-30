@@ -1,0 +1,608 @@
+{
+ "updated": "2026-11-30T09:54:26.612Z",
+ "collection": null,
+ "shop": {
+  "user": "souldatov",
+  "total": 59,
+  "url": "https://www.discogs.com/seller/souldatov/profile",
+  "items": [
+   {
+    "artist": "Various",
+    "title": "Watch How The People Dancing - Unity Sounds From The London Dancehall, 1986-1989",
+    "format": "2xLP, Comp",
+    "year": 2002,
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 35,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4492547393",
+    "cover": "data/img/5d80a42d09ceaac3.jpg"
+   },
+   {
+    "artist": "Various",
+    "title": "Kaleidoscope (New Spirits Known & Unknown)",
+    "format": "3xLP, Comp",
+    "year": 2020,
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 35,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4490688806",
+    "cover": "data/img/21e732317306df2e.jpg"
+   },
+   {
+    "artist": "Various",
+    "title": "Kraut Jazz Futurism Vol 2",
+    "format": "2xLP, Comp",
+    "year": 2021,
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 28,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4485084341",
+    "cover": "data/img/2320abe0a1c4ae20.jpg"
+   },
+   {
+    "artist": "Quincy Bright",
+    "title": "My Ghetto Looked Like This Volume II",
+    "format": "7\"",
+    "year": 2008,
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Very Good Plus (VG+)",
+    "price": 12,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4429884864",
+    "cover": "data/img/149643f42cc9b935.jpg"
+   },
+   {
+    "artist": "Jumbonics",
+    "title": "Last Nite",
+    "format": "7\", Single",
+    "year": 2006,
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Generic",
+    "price": 13,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4429884645",
+    "cover": "data/img/f3ac19d76c25c474.jpg"
+   },
+   {
+    "artist": "Andy Votel",
+    "title": "Return Of The Spooky Driver",
+    "format": "7\", Single",
+    "year": 2000,
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Very Good Plus (VG+)",
+    "price": 6,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4429884273",
+    "cover": "data/img/07ae46b295e63cc5.jpg"
+   },
+   {
+    "artist": "Vaudou Game",
+    "title": "Pas Contente",
+    "format": "7\", Ltd",
+    "year": 2014,
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4429883814",
+    "cover": "data/img/506f75bca0a4366f.jpg"
+   },
+   {
+    "artist": "Aphex Twin",
+    "title": "Selected Ambient Works 85-92",
+    "format": "2xLP, Album, RE, RM",
+    "year": 2021,
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 32,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4340581608",
+    "cover": "data/img/57177ef74d6fb611.jpg"
+   },
+   {
+    "artist": "Serge Gainsbourg",
+    "title": "Initials B.B.",
+    "format": "LP, Comp, RE, RM, RP",
+    "year": 2021,
+    "media": "Mint (M)",
+    "sleeve": "Mint (M)",
+    "price": 27,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4326391209",
+    "cover": "data/img/5cb84b4107728106.jpg"
+   }
+  ]
+ },
+ "mixes": {
+  "user": "souldatov",
+  "url": "https://www.mixcloud.com/souldatov/",
+  "items": [
+   {
+    "key": "/souldatov/wax-vilnius-record-store-day22/",
+    "name": "Record Store Day / Wax Vilnius'22",
+    "url": "https://www.mixcloud.com/souldatov/wax-vilnius-record-store-day22/",
+    "created": "2022-04-29T19:58:36Z",
+    "seconds": 6422,
+    "tags": [
+     "Downtempo",
+     "Trip hop",
+     "Breaks",
+     "Hip Hop"
+    ],
+    "cover": "data/img/17f71b3a5b1fd735.jpg"
+   },
+   {
+    "key": "/souldatov/chasing-the-light/",
+    "name": "Chasing the Light",
+    "url": "https://www.mixcloud.com/souldatov/chasing-the-light/",
+    "created": "2021-08-09T08:38:31Z",
+    "seconds": 3257,
+    "tags": [
+     "Jazz",
+     "Electronic",
+     "Hip Hop",
+     "Rock",
+     "Downtempo"
+    ],
+    "cover": "data/img/3f47ce83561a26a8.jpg"
+   },
+   {
+    "key": "/souldatov/le-mans-dans-cafe-de-paris21/",
+    "name": "Le Mans Dans 24h / Cafe de Paris'21",
+    "url": "https://www.mixcloud.com/souldatov/le-mans-dans-cafe-de-paris21/",
+    "created": "2021-04-06T15:49:02Z",
+    "seconds": 3689,
+    "tags": [
+     "House",
+     "Soul",
+     "Gospel",
+     "Garage"
+    ],
+    "cover": "data/img/1ded37afd9b0cf95.jpg"
+   },
+   {
+    "key": "/souldatov/endless-story/",
+    "name": "Endless Story",
+    "url": "https://www.mixcloud.com/souldatov/endless-story/",
+    "created": "2021-03-05T10:37:06Z",
+    "seconds": 4487,
+    "tags": [
+     "Ambient",
+     "Breakbeat",
+     "Trip hop",
+     "Leftfield",
+     "Dub"
+    ],
+    "cover": "data/img/e62a1d3f23bd6e5c.jpg"
+   },
+   {
+    "key": "/radioplato/souldatov-happy-new-year-2021/",
+    "name": "Souldatov - Happy New Year 2021",
+    "url": "https://www.mixcloud.com/radioplato/souldatov-happy-new-year-2021/",
+    "created": "2021-01-01T10:57:59Z",
+    "seconds": 5158,
+    "tags": [
+     "Electronica",
+     "House",
+     "Deep",
+     "Boogie",
+     "Groove"
+    ],
+    "cover": "data/img/210a56164d195c5a.jpg"
+   },
+   {
+    "key": "/souldatov/souldatov-radio-plato-saturday-special20/",
+    "name": "Radio Plato Saturday Special'20",
+    "url": "https://www.mixcloud.com/souldatov/souldatov-radio-plato-saturday-special20/",
+    "created": "2020-05-28T11:49:23Z",
+    "seconds": 8576,
+    "tags": [
+     "World",
+     "Soul",
+     "House",
+     "Electronic",
+     "Afro"
+    ],
+    "cover": "data/img/377c175d0a5c205d.jpg"
+   },
+   {
+    "key": "/radioplato/souldatov-radio-plato-34mag-ny-2019-music-marathon/",
+    "name": "Souldatov - Radio Plato & 34mag NY 2019 Music Marathon",
+    "url": "https://www.mixcloud.com/radioplato/souldatov-radio-plato-34mag-ny-2019-music-marathon/",
+    "created": "2018-12-30T19:18:52Z",
+    "seconds": 3263,
+    "tags": [
+     "Soviet",
+     "Latin",
+     "Retro",
+     "Oldies",
+     "Vinyl Only"
+    ],
+    "cover": "data/img/1a03a48165f3c5b5.jpg"
+   },
+   {
+    "key": "/souldatov/souldatov-kult%C5%ABros-naktis-tiltas-po-tiltu/",
+    "name": "Tiltas po Tiltu / Kultūros Naktis'15",
+    "url": "https://www.mixcloud.com/souldatov/souldatov-kult%C5%ABros-naktis-tiltas-po-tiltu/",
+    "created": "2017-09-15T11:38:14Z",
+    "seconds": 3486,
+    "tags": [
+     "Beats",
+     "Dub",
+     "Dubartis",
+     "Downtempo"
+    ],
+    "cover": "data/img/3fc2e6e6ddaba1d2.jpg"
+   },
+   {
+    "key": "/neringafm/neringa-fm-beachball-fest16-promo-mix-3-souldatov/",
+    "name": "Neringa FM Beachball FEST'16 Promo MIX #3: SOULDATOV",
+    "url": "https://www.mixcloud.com/neringafm/neringa-fm-beachball-fest16-promo-mix-3-souldatov/",
+    "created": "2016-03-24T09:42:09Z",
+    "seconds": 3220,
+    "tags": [
+     "Tropical",
+     "Latino",
+     "Cumbia",
+     "Digital Cumbia",
+     "Bass"
+    ],
+    "cover": "data/img/526a73970cf8f5de.jpg"
+   },
+   {
+    "key": "/souldatov/archives-de-vinyles-souldatov-cafe-de-paris/",
+    "name": "Archives de vinyles: Souldatov @ Cafe de Paris",
+    "url": "https://www.mixcloud.com/souldatov/archives-de-vinyles-souldatov-cafe-de-paris/",
+    "created": "2012-10-27T19:26:19Z",
+    "seconds": 4344,
+    "tags": [
+     "Soul",
+     "Funk",
+     "Jazz",
+     "Reggae",
+     "Vinyl"
+    ],
+    "cover": "data/img/ed9174ad376efc6a.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-21/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #21",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-21/",
+    "created": "2012-06-07T23:37:30Z",
+    "seconds": 3556,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Psychedelic",
+     "Afrobeat",
+     "Latin"
+    ],
+    "cover": "data/img/abe3d6451e346671.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-202/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #20.2",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-202/",
+    "created": "2012-05-07T22:07:47Z",
+    "seconds": 3145,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Reggae",
+     "Crate Diggin"
+    ],
+    "cover": "data/img/dbedf4aed716edbd.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-201/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #20.1 / Dj Food Jazz Brakes Special",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-201/",
+    "created": "2012-05-07T20:39:56Z",
+    "seconds": 3500,
+    "tags": [
+     "Neringa FM",
+     "Breaks",
+     "Funk - Soul  - Jazz",
+     "Old School",
+     "Dj food"
+    ],
+    "cover": "data/img/e23212a6e7f6ec26.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-19/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #19",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-19/",
+    "created": "2012-04-07T14:15:49Z",
+    "seconds": 3622,
+    "tags": [
+     "Neringa FM",
+     "Hip Hop Beats Vibes",
+     "Digital dancehall reggae future dub",
+     "Psychedelic",
+     "Genn Bo"
+    ],
+    "cover": "data/img/054b3573654b01f5.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-18/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #18 / LT Music Special",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-18/",
+    "created": "2012-03-07T13:03:51Z",
+    "seconds": 3542,
+    "tags": [
+     "Neringa FM",
+     "Beats",
+     "Lo-fi",
+     "Digital dub",
+     "Lithuanian"
+    ],
+    "cover": "data/img/8957ae5bebdec771.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-17/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #17",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-17/",
+    "created": "2012-02-06T17:03:02Z",
+    "seconds": 3398,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Downtempo trip-hop beats instrumental",
+     "Psychedelic",
+     "World music"
+    ],
+    "cover": "data/img/75a3b06ab746fef0.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-16/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #16",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-16/",
+    "created": "2012-01-11T21:58:03Z",
+    "seconds": 3600,
+    "tags": [
+     "Neringa FM",
+     "Downtempo trip-hop beats instrumental",
+     "Reggae Dancehall",
+     "Eclectic"
+    ],
+    "cover": "data/img/d90d9a484bf5b97b.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-15/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #15",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-15/",
+    "created": "2011-12-07T16:25:40Z",
+    "seconds": 3380,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Hip Hop",
+     "World music"
+    ],
+    "cover": "data/img/d48f0e1d3ae19590.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-14/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #14",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-14/",
+    "created": "2011-11-08T17:53:07Z",
+    "seconds": 3480,
+    "tags": [
+     "Neringa FM",
+     "Downtempo",
+     "Funk - Soul  - Jazz",
+     "Hip Hop",
+     "World music"
+    ],
+    "cover": "data/img/72e36de9f8a6af7d.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-13/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #13",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-13/",
+    "created": "2011-10-08T11:55:56Z",
+    "seconds": 3304,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Beats",
+     "Downtempo trip-hop beats instrumental"
+    ],
+    "cover": "data/img/fd18e64e5fe2b71d.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-12-live-satta-outside11/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #12 / Live @ Satta Outside'11",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-12-live-satta-outside11/",
+    "created": "2011-09-02T17:37:39Z",
+    "seconds": 3585,
+    "tags": [
+     "Neringa FM",
+     "Club tropicana",
+     "Satta Outside",
+     "Cumbia",
+     "Digital Cumbia"
+    ],
+    "cover": "data/img/c7cd1c832b4d3a69.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-11/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #11",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-11/",
+    "created": "2011-08-09T19:33:02Z",
+    "seconds": 3466,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Instrumental hip hop",
+     "Downtempo",
+     "Beats"
+    ],
+    "cover": "data/img/585f6ec3949c429d.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radio-neringafm-10/",
+    "name": "Bright-N-Raw Radio @ NeringaFM #10",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radio-neringafm-10/",
+    "created": "2011-07-11T23:16:22Z",
+    "seconds": 3413,
+    "tags": [
+     "Neringa FM",
+     "Hiphop soul funk",
+     "Reggae",
+     "Dub"
+    ],
+    "cover": "data/img/ac788ba97cde3c5e.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-9/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #9",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-9/",
+    "created": "2011-06-06T12:48:39Z",
+    "seconds": 3561,
+    "tags": [
+     "Neringa FM",
+     "Afrobeat",
+     "Funk - Soul  - Jazz",
+     "Latin",
+     "Soundway Records"
+    ],
+    "cover": "data/img/ff92c7ee5b7994bb.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-8/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #8",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-8/",
+    "created": "2011-05-09T20:53:45Z",
+    "seconds": 3444,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "World electronica",
+     "Beats",
+     "Dub"
+    ],
+    "cover": "data/img/5f32c41f8a476a99.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-7/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #7",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-7/",
+    "created": "2011-04-10T10:45:41Z",
+    "seconds": 3764,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Female vocals",
+     "Tru Thoughts Recordings"
+    ],
+    "cover": "data/img/fd6c1cdcaf7fcd0a.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-6/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #6",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-6/",
+    "created": "2011-03-07T19:28:34Z",
+    "seconds": 3484,
+    "tags": [
+     "Neringa FM",
+     "Latin Funk",
+     "Cumbia",
+     "Tropical"
+    ],
+    "cover": "data/img/fad70ccb519644b3.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-5/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #5",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-5/",
+    "created": "2011-02-04T12:05:06Z",
+    "seconds": 3604,
+    "tags": [
+     "Neringa FM",
+     "Beats",
+     "Funk - Soul  - Jazz",
+     "Afrobeat",
+     "Psychedelic"
+    ],
+    "cover": "data/img/9bfb1f3358b97c14.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-4/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #4",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-4/",
+    "created": "2011-01-10T15:00:06Z",
+    "seconds": 3446,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Psychedelic",
+     "Latin"
+    ],
+    "cover": "data/img/8500849d1babca4e.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-3/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #3",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-3/",
+    "created": "2010-12-12T12:55:25Z",
+    "seconds": 3380,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "World music",
+     "Beats",
+     "Fusion"
+    ],
+    "cover": "data/img/1a0969448216e6df.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-2/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #2",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-2/",
+    "created": "2010-12-12T12:38:57Z",
+    "seconds": 3373,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Beats",
+     "Instrumental hip hop"
+    ],
+    "cover": "data/img/436e7162e1c35509.jpg"
+   },
+   {
+    "key": "/souldatov/bright-n-raw-radioshow-neringafm-1/",
+    "name": "Bright-N-Raw RadioShow @NeringaFM #1",
+    "url": "https://www.mixcloud.com/souldatov/bright-n-raw-radioshow-neringafm-1/",
+    "created": "2010-12-12T11:32:16Z",
+    "seconds": 3462,
+    "tags": [
+     "Neringa FM",
+     "Funk - Soul  - Jazz",
+     "Beats",
+     "Cinematic",
+     "Cumbia"
+    ],
+    "cover": "data/img/f0553e75d83544f5.jpg"
+   },
+   {
+    "key": "/souldatov/bi%C4%8Diulio-valandos-selekcija-neringa-fm/",
+    "name": "Bičiulio valandos selekcija @ Neringa FM",
+    "url": "https://www.mixcloud.com/souldatov/bi%C4%8Diulio-valandos-selekcija-neringa-fm/",
+    "created": "2009-12-12T01:38:12Z",
+    "seconds": 3133,
+    "tags": [
+     "Hip Hop, Jazz, Soul",
+     "Hip Hop",
+     "Jazz",
+     "Soul",
+     "NeringaFM"
+    ],
+    "cover": "data/img/95cf0d802e0c15b7.jpg"
+   }
+  ]
+ }
+}
