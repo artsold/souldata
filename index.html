@@ -56,7 +56,14 @@
             font-size: 2vh;
         }
 
+        .tagcloud--item.active {
+            border: 1px solid #333;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+
         .tagcloud--item {
+            white-space: nowrap;
             padding: 2px 4px;
             background-color: transparent;
             border: 1px solid transparent;
@@ -74,6 +81,7 @@
         }
 
         .light .tagcloud--item {
+            white-space: nowrap;
             color: #fff;
         }
 
@@ -88,28 +96,29 @@
 <body>
     <div class="container">
     <h1>Souldatov</h1>
+    <p class="status text-muted small"></p>
     <div class="content"> </div>
 
     <div class="results"> 
-        <div class="Ambient Trip Hop Electronica"> 
+        <div class="mix" data-tags="Ambient|Trip Hop|Electronica|Downtempo"> 
             <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fendless-story%2F" frameborder="0" ></iframe>
         </div>
-        <div class="House Electronica "> 
+        <div class="mix" data-tags="House|Electronica|Disco"> 
             <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fradioplato%2Fsouldatov-happy-new-year-2021%2F" frameborder="0" ></iframe>
         </div>
-        <div class="World Electronica House"> 
+        <div class="mix" data-tags="World|Electronica|House"> 
            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fsouldatov-radio-plato-saturday-special20%2F" frameborder="0" ></iframe>
         </div>
-        <div class="Soviet World Tropical"> 
+        <div class="mix" data-tags="Soviet|World|Tropical"> 
            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fradioplato%2Fsouldatov-radio-plato-34mag-ny-2019-music-marathon%2F" frameborder="0" ></iframe>
         </div>
-        <div class="Dub Reggae"> 
+        <div class="mix" data-tags="Dub|Reggae|Roots Reggae"> 
            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fking-of-all-kings%2F" frameborder="0" ></iframe>
         </div>
-        <div class="Beats Dub"> 
+        <div class="mix" data-tags="Beats|Dub|Breaks|Leftfield"> 
            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fsouldatov-kult%C5%ABros-naktis-tiltas-po-tiltu%2F" frameborder="0" ></iframe>
         </div>
-        <div class="Cumbia Dub Tropical"> 
+        <div class="mix" data-tags="Cumbia|Dub|Tropical"> 
            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fneringafm%2Fneringa-fm-beachball-fest16-promo-mix-3-souldatov%2F" frameborder="0" ></iframe>
         </div>
     </div>
@@ -117,37 +126,49 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js" integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous"></script>
     <script type="text/javascript" src="./TagCloud.min.js"></script>
     <script type="text/javascript" src="./index.js"></script>
+    <script type="text/javascript" src="./discogs.js"></script>
     <script>
-        var myTags = [
+        // Used if Discogs can't be reached (private collection, rate limit, offline)
+        var fallbackTags = [
             'African', 'Ambient', 'Beats', 'Breaks', 'Cumbia', 'Disco', 'Downtempo', 'Dub', 'Electronica',
             'Experimental', 'Funk', 'Jazz', 'Hip Hop', 'House', 'Leftfield', 'Reggae',
-            'Soul', 'Soviet', 'Trip Hop',
-            'Tropical', 'World'
+            'Soul', 'Soviet', 'Trip Hop', 'Tropical', 'World'
         ];
 
+        var cloudOptions = {
+            radius: 170,            // px
+            maxSpeed: 'normal',     // slow | normal | fast
+            initSpeed: 'normal',
+            direction: 135,         // 0 = top, 90 = left, 135 = right-bottom
+            keep: true
+        };
 
+        var statusEl = document.querySelector('.status');
 
-        var tagCloud = TagCloud('.content', myTags,{
+        function drawCloud(tags) {
+            var names = tags.map(function (t) { return t.tag; });
+            TagCloud('.content', names, cloudOptions);
+            // size each tag by how many releases carry it
+            document.querySelectorAll('.tagcloud--item').forEach(function (el, i) {
+                var t = tags[i];
+                if (!t || t.size == null) return;
+                el.style.fontSize = t.size.toFixed(2) + 'em';
+                el.title = t.n + (t.n === 1 ? ' release' : ' releases');
+            });
+        }
 
-        // radius in px
-        radius: 150,
-
-        // animation speed
-        // slow, normal, fast
-        maxSpeed: 'normal',
-        initSpeed: 'normal',
-
-        // 0 = top
-        // 90 = left
-        // 135 = right-bottom
-        direction: 135,
-    
-        // interact with cursor move on mouse out
-        keep: true
-    
+        DiscogsTags.load(function (page, pages) {
+            statusEl.textContent = 'Loading Discogs collection… ' + page + ' / ' + pages;
+        }).then(function (res) {
+            statusEl.innerHTML = 'Styles from <a href="https://www.discogs.com/user/' +
+                encodeURIComponent(res.user) + '/collection" target="_blank" rel="noopener">' +
+                res.user + '’s Discogs collection</a>';
+            drawCloud(res.tags);
+        }).catch(function (err) {
+            console.warn(err);
+            statusEl.textContent = '';
+            drawCloud(fallbackTags.map(function (t) { return { tag: t }; }));
         });
-
-        console.log(tagCloud);
     </script>
 </body>
 
