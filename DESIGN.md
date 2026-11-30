@@ -79,7 +79,7 @@ components:
 
 ## Logo
 
-`logo.svg`: "soul / datov" stacked, in the manner of 1960s ballroom posters. Bagel Fat One set tight, the two lines squeezed to one width so the letters grow tall, flared at the foot, bent into one domed silhouette; the "v" pinched to a point so it never reads as "u". Each letter carries its own sun-yellow and pink echo (offset down and right), drawn right to left so every echo separates a letter from its neighbour. Cream on tomato, always on a tomato ground: the hero poster, the badge in the bar and the footer. On the poster a slow turbulence moves the outline like smoke (off under reduced motion).
+`logo.svg`: "souldatov" on one line, in the manner of 1960s ballroom posters. Bagel Fat One squeezed so the letters grow tall, flared at the foot, under a rolling top edge; the "v" pinched to a point so it never reads as "u". Each letter carries its own sun-yellow and pink echo (offset down and right), drawn right to left so every echo separates a letter from its neighbour. Cream letters with no ground of their own: on kraft at the top of the first screen and in the bar, on ink in the footer. On the first screen a slow turbulence moves the outline like smoke (off under reduced motion).
 
 ## Overview
 
@@ -113,7 +113,7 @@ Two faces, both self-hosted. **Bagel Fat One**, the logo's face, speaks loudly: 
 
 ## Layout
 
-Full-bleed sections on one gutter (16 to 56px). The first screen is the gig poster (left, about a third) beside the crate (the records for sale) and runs off the right edge as a horizontal scroll of compartments, one per style, each 190 to 260px wide (64vw on a phone). Section spacing 72 to 140px. The mixes sit as a sticky cover beside the sleeve-back tracklist from 900px; below that, one column.
+Full-bleed sections on one gutter (16 to 56px). The first screen is the logo across the top, the lead and buttons under it, then the crate (the records for sale) and runs off the right edge as a horizontal scroll of compartments, one per style, each 190 to 260px wide (64vw on a phone). Section spacing 72 to 140px. The mixes sit as a sticky cover beside the sleeve-back tracklist from 900px; below that, one column.
 
 ## Elevation & Depth
 

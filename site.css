@@ -99,40 +99,27 @@ p { margin: 0; }
 .lg-pink { fill: var(--tab-pink); } .lg-sun { fill: var(--sun); } .lg-cream { fill: var(--cream); }
 .smoke { filter: url(#smoke); }
 @media (prefers-reduced-motion: reduce) { .smoke { filter: none; } }
-.badge { --h: 58px; display: flex; align-items: center; justify-content: center; height: var(--h); width: calc(var(--h) * .86); background: var(--tab-tomato); border-radius: 6px; overflow: hidden; }
-.badge svg { display: block; height: calc(var(--h) - 8px); width: auto; }
+/* the wordmark, on its own: no ground, the echoes carry its edge */
+.mark { display: block; line-height: 0; }
+.mark svg { display: block; height: 46px; width: auto; overflow: visible; }
+.mark--foot svg { height: 72px; }
 
-.crate {
-  display: grid; grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.5fr); gap: clamp(20px, 3vw, 44px);
-  padding: clamp(20px, 3vw, 36px) var(--gut) 0; min-height: calc(100svh - 86px);
-}
-/* the poster: tomato stock, rings of a lighter press around the name, the venue line at its foot */
-.poster {
-  position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 12px;
-  padding: clamp(24px, 3vw, 44px) clamp(20px, 2.6vw, 40px) 22px; border-radius: 6px; overflow: hidden;
-  background: repeating-radial-gradient(circle at 50% 118%, var(--tab-tomato) 0 26px, #b9361c 26px 52px);
-  box-shadow: 0 30px 50px -34px rgba(0,0,0,.6);
-}
-.poster__logo { width: 100%; display: grid; place-items: center; }
-.poster__logo svg { width: min(100%, 430px); max-height: calc(100svh - 230px); height: auto; overflow: visible; }
-.poster__line { font: 400 clamp(16px, 1.4vw, 20px)/1 var(--poster); color: var(--cream); letter-spacing: .01em; }
-.crate__side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 44ch; padding-top: 6px; }
+.crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
+.logo { margin: 0 0 0 -0.6%; line-height: 0; }
+.logo svg { display: block; height: min(34svh, 30vw); width: auto; max-width: 100%; overflow: visible; }
+.crate__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; }
 .crate__lead strong { font-weight: 700; }
 .crate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 900px) {
-  .crate { grid-template-columns: 1fr; min-height: 0; }
-  .poster { min-height: 0; }
-  .poster__logo svg { width: min(78%, 360px); max-height: none; }
-}
+@media (max-width: 640px) { .mark svg { height: 34px; } .logo svg { height: auto; width: 100%; } }
 
 /* the bin: one compartment per style, side by side, each behind its own divider tab */
-.bin { margin-top: auto; padding-top: 8px; margin-right: calc(var(--gut) * -1); }
+.bin { margin-top: auto; padding-top: 6px; }
 .bin__row {
-  display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 0 var(--gut); scrollbar-width: thin;
-  margin: 0; padding: 0 var(--gut) 0 0;
+  display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: thin;
+  margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut);
 }
-.bay { --w: clamp(190px, 19.5vw, 300px); flex: none; width: var(--w); scroll-snap-align: start; display: flex; flex-direction: column; }
+.bay { --w: clamp(190px, 17vw, 260px); flex: none; width: var(--w); scroll-snap-align: start; display: flex; flex-direction: column; }
 .bay + .bay { margin-left: 10px; }
 
 /* the divider: card stock cut with a tab; the more records behind it, the taller it stands */
@@ -176,7 +163,7 @@ p { margin: 0; }
 .bay:hover .rec { translate: 0 calc(var(--k) * -22px); }
 /* the bin's front board in front of every compartment, with a hand-hold */
 .bin__front {
-  position: relative; z-index: 30; height: clamp(60px, 6vw, 84px); margin: -34px 0 0; padding-inline: 20px var(--gut); border-radius: 0 0 0 6px;
+  position: relative; z-index: 30; height: clamp(60px, 6vw, 84px); margin: -34px calc(var(--gut) * -1) 0; padding-inline: var(--gut);
   background: var(--kraft-deep); border-top: 2px solid var(--kraft-edge); box-shadow: 0 -16px 26px -14px rgba(0,0,0,.6);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
