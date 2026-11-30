@@ -182,6 +182,7 @@ function mixes(data) {
       li.dataset.key = m.key;
       li.append(
         el('span', { className: 'track__pos', textContent: `${letter}${i + 1}` }),
+        el('img', { className: 'track__art', src: m.cover || '', alt: '', loading: 'lazy' }),
         el('span', { className: 'track__name' }, [cleanName(m.name), el('small', { textContent: [year(m.created), m.tags.filter(t => !/neringa/i.test(t)).slice(0, 3).join(', ')].filter(Boolean).join(' · ') })]),
         el('span', { className: 'track__len', textContent: minutes(m.seconds) }),
       );
@@ -222,13 +223,16 @@ function events(list, byKey) {
   $('[data-events]').replaceChildren(...list.map((g, i) => {
     const m = mixOf(g);
     const href = g.link || m?.url || (g.mix ? `https://www.mixcloud.com${g.mix}` : '');
+    const pic = g.poster || m?.cover;
     const kids = [
+      el('span', { className: 'card__art' }, pic ? el('img', { src: pic, alt: g.poster ? `Poster: ${g.title}` : '', loading: 'lazy' }) : []),
       el('span', { className: 'card__year', textContent: g.year ? String(g.year) : '' }),
       el('span', { className: 'card__name', textContent: g.title }),
-      el('span', { className: 'card__place' }, [g.place || '', (g.poster || m?.cover) ? el('img', { src: g.poster || m.cover, alt: '', loading: 'lazy' }) : '']),
+      el('span', { className: 'card__place', textContent: g.place || '' }),
     ];
     const card = href ? el('a', { className: 'card', href }, kids) : el('div', { className: 'card' }, kids);
-    card.style.setProperty('--c', STOCK[i % STOCK.length][0]);
+    const [c, on] = STOCK[i % STOCK.length];
+    card.style.setProperty('--c', c); card.style.setProperty('--on', on);
     return el('li', {}, card);
   }));
 }

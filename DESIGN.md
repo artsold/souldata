@@ -16,23 +16,19 @@ colors:
   tab-lime: "#c4d24a"
   tab-teal: "#1b7b76"
   tab-sky: "#8fbfe3"
+  sun: "#f4cf3f"
+  cream: "#f5efe1"
 typography:
-  name:
-    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
-    fontSize: "clamp(84px, 15vw, 216px)"
-    fontWeight: 800
-    lineHeight: 0.8
-    letterSpacing: "-0.02em"
   display:
-    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
-    fontSize: "clamp(48px, 7vw, 96px)"
-    fontWeight: 760
+    fontFamily: "Bagel Fat One, Bricolage Grotesque, sans-serif"
+    fontSize: "clamp(46px, 6.4vw, 92px)"
+    fontWeight: 400
     lineHeight: 0.95
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.01em"
   tab:
-    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontFamily: "Bagel Fat One, sans-serif"
     fontSize: "16px to 22px, by record count"
-    fontWeight: 750
+    fontWeight: 400
     lineHeight: 1
   body:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
@@ -81,6 +77,10 @@ components:
 
 # Design System: Souldatov
 
+## Logo
+
+`logo.svg`: "soul / datov" stacked, in the manner of 1960s ballroom posters. Bagel Fat One set tight, the two lines squeezed to one width so the letters grow tall, flared at the foot, bent into one domed silhouette; the "v" pinched to a point so it never reads as "u". Each letter carries its own sun-yellow and pink echo (offset down and right), drawn right to left so every echo separates a letter from its neighbour. Cream on tomato, always on a tomato ground: the hero poster, the badge in the bar and the footer. On the poster a slow turbulence moves the outline like smoke (off under reduced motion).
+
 ## Overview
 
 The site is a record bin you dig through, in a light, organic register the client named "organic grooves". The page is kraft board; things you read are printed on sleeve paper; every style is a divider cut from coloured card stock. Real record and mix covers are the only pictures. Nothing glows, nothing is dark: it is a record shop in daylight.
@@ -102,18 +102,18 @@ The site is a record bin you dig through, in a light, organic register the clien
 
 ## Typography
 
-One family, Bricolage Grotesque, self-hosted (weight 200 to 800, width 75 to 100%). Display sizes run narrow (76 to 82% width) and heavy; text runs at normal width.
+Two faces, both self-hosted. **Bagel Fat One**, the logo's face, speaks loudly: section headings, divider tabs, price stickers, track positions, event years, the footer's place. **Bricolage Grotesque** carries everything people read: leads, body, buttons, captions.
 
 ### Hierarchy
-- **Name:** the word Souldatov, 84 to 216px, 800, 78% width, line height 0.8. Once a page.
-- **Display (h2):** 48 to 96px, 760, 80% width.
-- **Tab:** 16 to 22px, 750, 85% width; its size and its tab's height grow with the style's record count.
+- **Name:** the logo itself, never set as text.
+- **Display (h2):** Bagel Fat One, 46 to 92px.
+- **Tab:** Bagel Fat One, 16 to 22px; its size and its tab's height grow with the style's record count.
 - **Body:** 17px/1.55; leads 18 to 22px.
 - **Label:** 15px, 600 (side titles, captions).
 
 ## Layout
 
-Full-bleed sections on one gutter (16 to 56px). The crate (the records for sale) fills the first screen under the name and runs off the right edge as a horizontal scroll of compartments, one per style, each 190 to 260px wide (64vw on a phone). Section spacing 72 to 140px. The mixes sit as a sticky cover beside the sleeve-back tracklist from 900px; below that, one column.
+Full-bleed sections on one gutter (16 to 56px). The first screen is the gig poster (left, about a third) beside the crate (the records for sale) and runs off the right edge as a horizontal scroll of compartments, one per style, each 190 to 260px wide (64vw on a phone). Section spacing 72 to 140px. The mixes sit as a sticky cover beside the sleeve-back tracklist from 900px; below that, one column.
 
 ## Elevation & Depth
 
@@ -133,7 +133,8 @@ Sleeves and cards have near-square corners (3 to 4px). Dividers and index tabs a
 - A button; pressing it flips the front record forward and down and brings the next one up. Hovering a compartment fans the records behind the front one.
 
 ### Cards / Containers
-- **Index card:** sleeve paper with a stock-coloured tab cut above its top edge, year at display size, a small mix cover at its foot.
+- **Event poster:** a card in its stock colour, the mix cover (or the gig's poster) on top, the year in Bagel, the title and the place.
+- **Band:** the mixes sit on a moss band whose top and bottom edges roll in a seamless wave.
 - **Price sticker:** a circle on the front record of each compartment, marigold (sleeve paper on every fourth compartment's stock), rotated 9 degrees, straightening on hover.
 
 ## Do's and Don'ts
