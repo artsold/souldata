@@ -79,7 +79,7 @@ components:
 
 ## Logo
 
-`logo.svg`: "souldatov" on one line, in the manner of 1960s ballroom posters. Bagel Fat One squeezed so the letters grow tall, flared at the foot, under a rolling top edge; the "v" pinched to a point so it never reads as "u". Each letter carries its own sun-yellow and pink echo (offset down and right), drawn right to left so every echo separates a letter from its neighbour. Cream letters with no ground of their own: on kraft at the top of the first screen and in the bar, on ink in the footer. On the first screen a slow turbulence moves the outline like smoke (off under reduced motion).
+`logo/souldatov.svg` (the **Plume** wordmark, chosen from three concepts made with the logo-design skill): "souldatov" on one line, in the manner of 1960s ballroom posters. Bagel Fat One outlines squeezed tall, flared at the foot, under a rolling top edge like rising smoke; the "v" pinched to a point so it never reads as "u"; smoothed into curves. Each letter carries its own sun-yellow and pink echo, drawn right to left so every echo separates a letter from its neighbour. No ground of its own: kraft at the top of the first screen and in the bar, ink in the footer; one-colour ink and cream versions for other grounds. The small mark is a single "s" in the same letter (favicon and app icons in `logo/icons/`). Usage rules: `logo/README.md`. On the first screen a slow turbulence moves the outline like smoke (off under reduced motion).
 
 ## Overview
 
