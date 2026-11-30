@@ -1,7 +1,0 @@
-[
-  { "check": "one-section", "target": "div.hero__media.hero__fill", "reason": "The dealt film hero's own frame (layout.css hero--film): the poster frame on the inverse ground, exactly as the kit builds it." },
-  { "check": "container-edges", "target": "h1#hero-h", "reason": "The dealt film hero sets the h1 inside its solid box at the frame's lower left (layout.css hero--film), not on the container line." },
-  { "check": "spill", "target": "a.btn.btn--secondary \"See the records\"", "reason": "The button sits in the hero's solid box over the wall of record covers; the checker reads one cover as the panel under it." },
-  { "check": "spill", "target": "span.ly-play__label \"Play the ne", "reason": "The film hero's play label sits on the cover wall as a whole; the checker reads a single cover as its panel." },
-  { "check": "spill", "target": "span.ly-play__disc", "reason": "The film hero's play disc sits on the cover wall as a whole; the checker reads a single cover as its panel." }
-]

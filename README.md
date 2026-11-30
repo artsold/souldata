@@ -1,11 +1,11 @@
 # Souldatov: DJ site
 
-One static page (`index.html`) with:
+One static page (`index.html`, `site.css`, `app.js`, no build step) built as a record bin you dig through:
 
-- **Records:** a 3D tag cloud of the styles in the Discogs collection, sized by how many records carry each style. A click shows six records of that style.
-- **Mixes:** four Mixcloud mixes. The pinned chapters change the cover as you scroll, and the play links open the Mixcloud player at the foot of the page.
-- **Shop:** the newest Discogs listings. Each one links to its listing on Discogs.
-- **Gigs and posters:** a list from `data/posters.json`. The frame shows the poster of the gig you hover, or its mix cover when there is no poster yet.
+- **The crate.** One compartment per style, each behind a divider tab in its own colour; the more records or mixes in a style, the taller its tab. Pressing a divider flips to the next record behind it, and scrolling fans the records in every compartment. While the Discogs collection is private, the styles come from the mixes' Mixcloud tags.
+- **Mixes.** The back of a sleeve: side A the club nights and specials, side B the Neringa FM radio archive. Every row plays in the Mixcloud player at the foot of the page.
+- **Shop.** The newest Discogs listings with price stickers; each opens its listing.
+- **Events.** A card file from `data/posters.json`, each card opening its mix.
 
 ## Where the data comes from
 
@@ -29,4 +29,4 @@ While `data/site.json` is missing, `app.js` asks the Discogs and Mixcloud APIs s
 
 ## Design
 
-The page is built on the design kit in `assets/` (tokens, layout, motion and the two scroll moments): the `limewash-ochre` palette, Schibsted Grotesk, the `film` hero with a wall of covers that moves in parallax as you scroll. The page's own CSS is in `site.css`.
+The design system is written down in `DESIGN.md` (kraft board, sleeve paper, ink, divider stock; Bricolage Grotesque, self-hosted in `fonts/` under the SIL Open Font License). Product facts are in `PRODUCT.md`.

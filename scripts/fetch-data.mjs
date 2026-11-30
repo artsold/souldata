@@ -69,7 +69,7 @@ async function collection(user) {
       if (recent.length < 48 && rec.cover) recent.push(rec);
       for (const s of b.styles || []) {
         counts[s] = (counts[s] || 0) + 1;
-        (byStyle[s] ||= []).length < 6 && rec.cover && byStyle[s].push(rec);
+        (byStyle[s] ||= []).length < 14 && rec.cover && byStyle[s].push(rec);
       }
     }
     console.log(`collection page ${page}/${pages}`);

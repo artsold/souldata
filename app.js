@@ -29,7 +29,7 @@ const live = {
         if (recent.length < 48 && rec.cover) recent.push(rec);
         for (const s of b.styles || []) {
           counts[s] = (counts[s] || 0) + 1;
-          (byStyle[s] ||= []).length < 6 && rec.cover && byStyle[s].push(rec);
+          (byStyle[s] ||= []).length < 14 && rec.cover && byStyle[s].push(rec);
         }
       }
     } while (++page <= pages);
@@ -99,201 +99,193 @@ async function loadData() {
   return site;
 }
 
-/* ------------------------------------------------------------ the player: one Mixcloud widget at the foot */
-const player = $('[data-player]');
+/* ------------------------------------------------------------ the deck: one Mixcloud player at the foot */
+const deck = $('[data-player]');
+let playingKey = '';
 function play(key) {
   if (!key) return;
-  const src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=1&autoplay=1&feed=${encodeURIComponent(key)}`;
-  $('[data-player-frame]').src = src;
-  player.hidden = false;
+  playingKey = key;
+  $('[data-player-frame]').src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=1&autoplay=1&feed=${encodeURIComponent(key)}`;
+  deck.hidden = false;
   document.documentElement.classList.add('has-player');
+  $$('.track').forEach(t => t.classList.toggle('is-playing', t.dataset.key === key));
 }
 $('[data-player-close]').addEventListener('click', () => {
   $('[data-player-frame]').src = 'about:blank';
-  player.hidden = true;
+  deck.hidden = true; playingKey = '';
   document.documentElement.classList.remove('has-player');
+  $$('.track.is-playing').forEach(t => t.classList.remove('is-playing'));
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-play]');
   if (b) { e.preventDefault(); play(b.dataset.play); }
 });
 
-/* ------------------------------------------------------------ hero: the wall of covers and its parallax */
-function coverWall(recs) {
-  const wall = $('[data-cover-wall]');
-  if (!wall || !recs.length) return;
-  const cols = 8, per = 6;
-  wall.replaceChildren();
-  for (let c = 0; c < cols; c++) {
-    const col = el('div', { className: 'cover-wall__col' });
-    const track = el('div', { className: 'cover-wall__track' });
-    track.dataset.speed = String([0.12, 0.08, 0.2, 0.04, 0.16, 0.1, 0.06, 0.14][c]);
-    for (let i = 0; i < per; i++) {
-      const r = recs[(c * per + i) % recs.length];
-      track.append(el('img', { src: r.cover, alt: '', decoding: 'async' }));
-    }
-    col.append(track);
-    wall.append(col);
-  }
+/* ------------------------------------------------------------ the crate */
+// divider colours: card stock, one per style; light stock carries ink, dark stock carries paper
+const STOCK = [
+  ['var(--tab-tomato)', 'var(--sleeve)'], ['var(--tab-marigold)', 'var(--ink)'], ['var(--tab-moss)', 'var(--sleeve)'],
+  ['var(--tab-pink)', 'var(--ink)'], ['var(--tab-cobalt)', 'var(--sleeve)'], ['var(--tab-lime)', 'var(--ink)'],
+  ['var(--tab-teal)', 'var(--sleeve)'], ['var(--tab-sky)', 'var(--ink)'],
+];
+const noun = (col, n) => col.fromMixes ? (n === 1 ? 'mix' : 'mixes') : (n === 1 ? 'record' : 'records');
+const label = r => r.artist === 'Mix' ? `Mix: ${r.title}` : `${r.artist} – ${r.title}`;
+const SHOWN = 5;   // the front sleeve and four edges behind it
+
+function bay(col, name, count, recs, stock) {
+  const [c, on] = stock;
+  const b = el('div', { className: 'bay' });
+  b.setAttribute('role', 'listitem');
+  b.style.setProperty('--c', c); b.style.setProperty('--on', on);
+  const tab = el('button', { className: 'tab', type: 'button' }, [name, el('small', { textContent: fmt(count) })]);
+  tab.setAttribute('aria-label', `${name}: ${fmt(count)} ${noun(col, count)}. Flip to the next one`);
+  const inner = el('div', { className: 'stack__in' });
+  b.append(tab, el('div', { className: 'stack' }, inner));
+  let order = recs.slice();
+  const draw = () => {
+    inner.replaceChildren(...order.slice(0, SHOWN).map((r, k) => {
+      const d = el('div', { className: 'rec' });
+      d.dataset.k = k; d.style.setProperty('--k', k);
+      const img = el('img', { src: r.cover, alt: k ? '' : (r.artist === 'Mix' ? `Cover of the mix ${r.title}` : `${r.artist}, ${r.title}`), loading: 'lazy', decoding: 'async' });
+      if (k === 0) { const a = el('a', { href: r.url, title: label(r) }, img); d.append(a); }
+      else { const s = el('span', {}, img); s.setAttribute('aria-hidden', 'true'); d.append(s); }
+      return d;
+    }));
+  };
+  const caption = () => $('[data-bin-caption]').textContent = `${name}, ${fmt(count)} ${noun(col, count)}. In front: ${label(order[0])}.`;
+  tab.addEventListener('click', () => {
+    if (order.length < 2) { caption(); return; }
+    const front = inner.querySelector('.rec[data-k="0"]');
+    const next = () => { order.push(order.shift()); draw(); caption(); };
+    if (REDUCED || !front) return next();
+    front.classList.add('is-flipping');
+    setTimeout(next, 320);
+  });
+  b.addEventListener('mouseenter', caption);
+  b.addEventListener('focusin', caption);
+  draw();
+  return b;
+}
+
+function crate(col) {
+  if (!col) return;
+  const styles = col.styles.filter(s => (col.records[s.name] || []).length).slice(0, 16);
+  const max = Math.log(styles[0]?.count || 1), min = Math.log(styles[styles.length - 1]?.count || 1);
+  const k = s => max === min ? .5 : (Math.log(s.count) - min) / (max - min);
+  const bays = [];
+  // the first compartment holds what came in last: the newest records in the collection, or the shop and the mixes
+  bays.push(bay(col, 'New in', col.recent.length, col.recent.slice(0, 14), ['var(--ink)', 'var(--sleeve)']));
+  styles.forEach((s, i) => {
+    const b = bay(col, s.name, s.count, col.records[s.name], STOCK[i % STOCK.length]);
+    const tab = b.querySelector('.tab');
+    tab.style.setProperty('--h', `${Math.round(44 + k(s) * 30)}px`);
+    tab.style.setProperty('--fs', `${(16 + k(s) * 6).toFixed(1)}px`);
+    bays.push(b);
+  });
+  $('[data-bays]').replaceChildren(...bays);
+
+  // the dig: scrolling into the crate fans the records in every compartment, as a hand riffles through them
   if (REDUCED) return;
-  const colsEls = $$('.cover-wall__track', wall);
+  const row = $('[data-bays]');
   let ticking = false;
   const update = () => {
     ticking = false;
-    const y = Math.min(scrollY, innerHeight * 1.2);
-    for (const col of colsEls) col.style.transform = `translate3d(0, ${(-y * Number(col.dataset.speed)).toFixed(1)}px, 0)`;
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.6)));
+    row.style.setProperty('--fan', `${(-12 - p * 16).toFixed(1)}px`);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 }
 
-/* ------------------------------------------------------------ records: the tag cloud and the covers */
-function coverItem(r) {
-  return el('li', {}, el('a', { href: r.url, className: 'cover', title: `${r.artist} – ${r.title}` }, [
-    el('img', { src: r.cover, alt: r.artist === 'Mix' ? `Cover of the mix ${r.title}` : `${r.artist}, ${r.title}` }),
-  ]));
-}
-
-function showStyle(col, name) {
-  const list = $('[data-style-records]');
-  const recs = name ? (col.records[name] || []) : col.recent.slice(0, 6);
-  $('[data-style-name]').textContent = name
-    ? `${name}: ${fmt(col.styles.find(s => s.name === name)?.count || recs.length)} ${col.fromMixes ? 'mixes' : 'records'}`.replace(/^(.*: 1 )(mixes|records)$/, (m, a, b) => a + b.slice(0, -1).replace(/e$/, ''))
-    : (col.fromMixes ? 'Newest in the shop' : 'Newest in the collection');
-  list.replaceChildren(...recs.slice(0, 6).map(coverItem));
-  $$('.tagcloud--item, .cloud-list button').forEach(t => t.classList.toggle('is-on', t.textContent === name));
-}
-
-let cloud;
-function drawCloud(col) {
-  const host = $('[data-cloud]');
-  const styles = col.styles;
-  if (!host || !styles.length || !window.TagCloud) return;
-  const max = Math.log(styles[0].count), min = Math.log(styles[styles.length - 1].count);
-  const size = s => 0.85 + (max === min ? 0.5 : (Math.log(s.count) - min) / (max - min)) * 1.65;
-  const build = () => {
-    const box = host.getBoundingClientRect();
-    const radius = Math.max(120, Math.min(box.width, box.height) / 2 - 70);
-    if (cloud) cloud.destroy();
-    host.replaceChildren();
-    cloud = TagCloud(host, styles.map(s => s.name), {
-      radius, maxSpeed: REDUCED ? 'slow' : 'normal', initSpeed: REDUCED ? 'slow' : 'normal', direction: 135, keep: true,
-      useContainerInlineStyles: true,
-    });
-    if (REDUCED) cloud.pause();
-    $$('.tagcloud--item', host).forEach((n, i) => {
-      const s = styles[i];
-      n.style.fontSize = `${size(s).toFixed(2)}em`;
-      n.title = `${fmt(s.count)} ${col.fromMixes ? (s.count === 1 ? 'mix' : 'mixes') : (s.count === 1 ? 'record' : 'records')}`;
-      n.tabIndex = 0;
-      n.setAttribute('role', 'button');
-    });
-  };
-  build();
-  let w = host.clientWidth;
-  new ResizeObserver(() => { if (Math.abs(host.clientWidth - w) > 40) { w = host.clientWidth; build(); } }).observe(host);
-  const pick = n => showStyle(col, n.classList.contains('is-on') ? null : n.textContent);
-  const list = $('[data-cloud-list]');
-  if (list) {
-    list.replaceChildren(...styles.slice(0, 24).map(s => el('li', {}, el('button', { type: 'button', textContent: s.name }))));
-    list.querySelectorAll('button').forEach((b, i) => { b.style.setProperty('--fs', `${(14 * size(styles[i])).toFixed(1)}px`); });
-    list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); });
-  }
-  host.addEventListener('click', e => { const n = e.target.closest('.tagcloud--item'); if (n) pick(n); });
-  host.addEventListener('keydown', e => {
-    const n = e.target.closest('.tagcloud--item');
-    if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(n); }
-  });
-}
-
-function records(col) {
-  if (!col) return;
-  if (col.fromMixes) {
-    $('[data-total]').closest('p').textContent = `The styles of ${fmt(col.total)} mixes on Mixcloud. Pick a style in the sphere to see the mixes with it.`;
-    const link = $('[data-collection-link]');
-    link.textContent = 'Hear every mix on Mixcloud'; link.href = `https://www.mixcloud.com/${CONFIG.mixcloud}/`;
-  } else {
-    $('[data-total]').textContent = `${fmt(col.total)} records`;
-    $('[data-collection-link]').href = `https://www.discogs.com/user/${encodeURIComponent(col.user)}/collection`;
-  }
-  coverWall(col.recent);
-  drawCloud(col);
-  showStyle(col, null);
-}
-
-/* ------------------------------------------------------------ mixes */
-const length = s => s ? `${Math.round(s / 60)} min` : '';
-const month = d => d ? new Date(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
+/* ------------------------------------------------------------ mixes: side A the newest, side B the radio archive */
+const minutes = s => s ? `${Math.round(s / 60)} min` : '';
+const year = d => d ? new Date(d).getFullYear() : '';
+function cleanName(n) { return n.replace(/^Souldatov\s*[-–]\s*/i, '').replace(/:\s*SOULDATOV$/i, ''); }
 function mixes(data) {
   const items = data?.items || [];
-  const norm = k => { try { return decodeURIComponent(k || ''); } catch { return k || ''; } };
-  const byKey = Object.fromEntries(items.flatMap(m => [[m.key, m], [norm(m.key), m]]));
-  for (const step of $$('[data-mix]')) {
-    const m = byKey[step.dataset.mix] || byKey[norm(step.dataset.mix)];
-    const fig = document.querySelector(`img[data-mix-cover="${CSS.escape(step.dataset.mix)}"]`);
-    if (fig && m.cover) fig.src = m.cover;
-    const meta = [month(m.created), length(m.seconds)].filter(Boolean).join(', ');
-    if (meta && !$('.mix-meta', step)) $('p', step).prepend(el('span', { className: 'mix-meta' }, `${meta}. `));
-  }
-  const latest = items[0];
-  const btn = $('[data-play-latest]');
+  const byKey = {};
+  for (const m of items) { byKey[m.key] = m; try { byKey[decodeURIComponent(m.key)] = m; } catch {} }
+  $('[data-mix-count]').textContent = `${items.length} mixes`;
+  const isRadio = m => /bright-n-raw|neringa ?fm #|valandos/i.test(m.name);
+  const sideA = items.filter(m => !isRadio(m)), sideB = items.filter(isRadio);
+  const art = $('[data-mix-art]'), sleeve = $('.mixes__sleeve');
+  const show = m => { if (m?.cover && art.getAttribute('src') !== m.cover) { art.src = m.cover; art.alt = ''; } };
+  const side = (title, list, letter, more) => {
+    const ol = el('ol', { className: 'tracks' }, list.map((m, i) => {
+      const li = el('li', { className: 'track' });
+      li.dataset.key = m.key;
+      li.append(
+        el('span', { className: 'track__pos', textContent: `${letter}${i + 1}` }),
+        el('span', { className: 'track__name' }, [cleanName(m.name), el('small', { textContent: [year(m.created), m.tags.filter(t => !/neringa/i.test(t)).slice(0, 3).join(', ')].filter(Boolean).join(' · ') })]),
+        el('span', { className: 'track__len', textContent: minutes(m.seconds) }),
+      );
+      const b = el('button', { className: 'track__play', type: 'button', innerHTML: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1v12l10-6z"/></svg>' });
+      b.dataset.play = m.key; b.setAttribute('aria-label', `Play ${cleanName(m.name)}`);
+      li.append(b);
+      li.addEventListener('mouseenter', () => { show(m); sleeve.classList.add('is-out'); });
+      li.addEventListener('focusin', () => { show(m); sleeve.classList.add('is-out'); });
+      return li;
+    }));
+    const wrap = el('div', { className: `side${more ? ' side--more' : ''}` }, [el('h3', { textContent: title }), ol]);
+    if (more && list.length > 6) {
+      const btn = el('button', { className: 'more', type: 'button', textContent: `Show all ${list.length} radio shows` });
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const open = wrap.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Show fewer' : `Show all ${list.length} radio shows`;
+      });
+      wrap.append(btn);
+    }
+    return wrap;
+  };
+  $('[data-sides]').replaceChildren(
+    side('Side A: club nights, festivals and specials', sideA, 'A', false),
+    side('Side B: radio on Neringa FM, 2009 to 2012', sideB, 'B', true),
+  );
+  $('[data-sides]').addEventListener('mouseleave', () => sleeve.classList.remove('is-out'));
+  show(items[0]);
+  const latest = items[0], btn = $('[data-play-latest]');
   if (latest) { $('[data-latest-name]').textContent = latest.name; btn.dataset.play = latest.key; btn.href = latest.url; }
   return byKey;
 }
 
 /* ------------------------------------------------------------ shop */
-const price = it => it.price == null ? '' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: it.currency || 'EUR' }).format(it.price);
-const cond = it => [it.media && `Record ${it.media.replace(/ \(.+\)/, '')}`, it.sleeve && `sleeve ${it.sleeve.replace(/ \(.+\)/, '')}`].filter(Boolean).join(', ');
+const price = it => it.price == null ? '' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: it.currency || 'EUR', maximumFractionDigits: it.price % 1 ? 2 : 0 }).format(it.price);
+const grade = s => (s || '').match(/\(([^)]+)\)/)?.[1] || s || '';
 function shop(data) {
   if (!data) return;
   $('[data-shop-total]').textContent = `${fmt(data.total)} records`;
+  $('[data-shop-link]').textContent = `See all ${fmt(data.total)} on Discogs`;
   $('[data-shop-link]').href = data.url;
-  const [first, ...rest] = data.items;
-  if (first) {
-    const a = $('[data-shop-feature]');
-    a.href = first.url;
-    const img = $('[data-feature-img]');
-    img.src = first.cover; img.alt = `${first.artist}, ${first.title}`;
-    $('[data-feature-title]').textContent = `${first.artist} – ${first.title}`;
-    $('[data-feature-meta]').textContent = [first.format, first.year, cond(first)].filter(Boolean).join(' · ');
-    $('[data-feature-price]').textContent = price(first);
-  }
-  $('[data-shop-rows]').replaceChildren(...rest.slice(0, 5).map(it => el('li', {}, el('a', { href: it.url, className: 'shop-row' }, [
-    el('span', { className: 'rows__name' }, [`${it.artist} – ${it.title}`, el('small', {}, [it.format, cond(it)].filter(Boolean).join(' · '))]),
-    el('span', { className: 'rows__value' }, price(it)),
-    el('img', { src: it.cover, alt: '', loading: 'lazy' }),
+  $('[data-shelf]').replaceChildren(...data.items.slice(0, 8).map(it => el('li', {}, el('a', { className: 'lp', href: it.url }, [
+    el('span', { className: 'lp__art' }, el('img', { src: it.cover, alt: `${it.artist}, ${it.title}`, loading: 'lazy' })),
+    el('span', { className: 'lp__sticker', textContent: price(it) }),
+    el('span', { className: 'lp__name' }, [`${it.artist} – ${it.title}`, el('small', { textContent: [it.format, it.media && `record ${grade(it.media)}`, it.sleeve && `sleeve ${grade(it.sleeve)}`].filter(Boolean).join(' · ') })]),
   ]))));
 }
 
-/* ------------------------------------------------------------ gigs and posters */
-function gigs(list, mixByKey) {
-  const ol = $('[data-gigs]'), img = $('[data-poster-img]');
-  const mixOf = g => mixByKey[g.mix] || mixByKey[decodeURIComponent(g.mix || '')];
-  const picture = g => g.poster || mixOf(g)?.cover || '';
-  const show = g => {
-    const src = picture(g);
-    if (!src) return;
-    img.src = src; img.alt = g.poster ? `Poster: ${g.title}` : `Cover of the mix from ${g.title}`;
-    img.classList.toggle('is-poster', !!g.poster);
-  };
-  ol.replaceChildren(...list.map((g, i) => {
-    const href = g.link || mixOf(g)?.url || (g.mix ? `https://www.mixcloud.com${g.mix}` : '');
-    const body = [el('span', { className: 'gig__year' }, g.year ? String(g.year) : '–'),
-                  el('span', { className: 'gig__name' }, [g.title, g.place ? el('small', {}, g.place) : ''])];
-    const row = href ? el('a', { href, className: 'gig' }, body) : el('div', { className: 'gig' }, body);
-    row.addEventListener('mouseenter', () => show(g));
-    row.addEventListener('focus', () => show(g));
-    return el('li', {}, row);
+/* ------------------------------------------------------------ events: the card file */
+function events(list, byKey) {
+  const mixOf = g => byKey[g.mix] || byKey[decodeURIComponent(g.mix || '')];
+  $('[data-events]').replaceChildren(...list.map((g, i) => {
+    const m = mixOf(g);
+    const href = g.link || m?.url || (g.mix ? `https://www.mixcloud.com${g.mix}` : '');
+    const kids = [
+      el('span', { className: 'card__year', textContent: g.year ? String(g.year) : '' }),
+      el('span', { className: 'card__name', textContent: g.title }),
+      el('span', { className: 'card__place' }, [g.place || '', (g.poster || m?.cover) ? el('img', { src: g.poster || m.cover, alt: '', loading: 'lazy' }) : '']),
+    ];
+    const card = href ? el('a', { className: 'card', href }, kids) : el('div', { className: 'card' }, kids);
+    card.style.setProperty('--c', STOCK[i % STOCK.length][0]);
+    return el('li', {}, card);
   }));
-  const firstWithPicture = list.find(picture);
-  if (firstWithPicture) show(firstWithPicture);
-  else $('.poster-frame').hidden = true;
 }
 
 /* ------------------------------------------------------------ go */
 const site = await loadData();
-records(site.collection);
-const mixByKey = mixes(site.mixes);
+crate(site.collection);
+const byKey = mixes(site.mixes);
 shop(site.shop);
-gigs(site.posters || [], mixByKey);
+events(site.posters || [], byKey);
 document.documentElement.dataset.siteReady = '1';
