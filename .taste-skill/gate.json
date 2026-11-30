@@ -1,9 +1,9 @@
 {
  "start": "2026-11-30T09:29:11.315Z",
- "round": 0,
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "fail",
+ "status": "open",
  "history": [
   {
    "at": "2026-11-30T09:53:37.513Z",
@@ -16,6 +16,33 @@
    "stopHookActive": false,
    "decision": "block",
    "reason": "24 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-11-30T09:58:36.464Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 57,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T10:02:02.252Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 16,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T10:04:46.925Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 9,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
   }
  ],
  "max": 3,
@@ -30,175 +57,109 @@
   "start": "2026-11-30T09:29:11.315Z",
   "by": "gate.mjs --start"
  },
- "roundKey": "886dbf3a331c7263:da39a3ee",
- "roundFree": true,
+ "roundKey": "07df5d911d75f399:83b37a8e",
+ "roundFree": false,
  "idleFree": false,
- "blockKey": "886dbf3a331c7263:da39a3ee",
- "fp": "886dbf3a331c7263",
+ "blockKey": null,
+ "fp": "07df5d911d75f399",
  "page": "index.html",
  "found": {
   "fails": [
    {
-    "check": "no-visual",
-    "where": "main#top > section.hero.hero--film \"Souldatov, vinyl DJ for clubs and radio\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "check": "empty-visual",
+    "where": "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(3) \"5cb84b4107728106.jpg\"",
+    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 9 more like it: \"17f71b3a5b1fd735.jpg\", \"377c175d0a5c205d.jpg\", \"1a03a48165f3c5b5.jpg\", \"dbedf4aed716edbd.jpg\", ...)",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(3) \"5cb84b4107728106.jpg\""
+    ]
+   },
+   {
+    "check": "empty-visual",
+    "where": "div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(6) \"07ae46b295e63cc5.jpg\"",
+    "msg": "the picture shows nothing here: 99% of it is one colour (#f3efe4) (and 3 more like it: \"1ded37afd9b0cf95.jpg\", \"526a73970cf8f5de.jpg\", \"fad70ccb519644b3.jpg\")",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(6) \"07ae46b295e63cc5.jpg\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "div.hero__over > div > div.btn-row > a.btn.btn--primary \"Book a DJ set\"",
+    "msg": "runs 80px past the right edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(4))",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
     "widths": [
      1440,
      390
     ],
     "from": "consistency",
     "ids": [
-     "no-visual"
+     "spill"
     ],
     "wheres": [
-     "main#top > section.hero.hero--film \"Souldatov, vinyl DJ for clubs and radio\""
+     "div.hero__over > div > div.btn-row > a.btn.btn--primary \"Book a DJ set\""
     ]
    },
    {
-    "check": "no-visual",
-    "where": "section#records \"Record collection by style\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "no-visual"
-    ],
-    "wheres": [
-     "section#records \"Record collection by style\""
-    ]
-   },
-   {
-    "check": "copy-headings",
-    "where": "h2#records-h \"Record collection by style\"",
-    "msg": "\"Record collection by style\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Endless story\", \"Gigs and posters\")",
-    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "check": "spill",
+    "where": "div.hero__over > div > div.btn-row > a.btn.btn--secondary \"See the records\"",
+    "msg": "runs 100px past the right edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(4))",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "copy-headings"
+     "spill"
     ],
     "wheres": [
-     "h2#records-h \"Record collection by style\""
+     "div.hero__over > div > div.btn-row > a.btn.btn--secondary \"See the records\""
     ]
    },
    {
-    "check": "visual-empty",
-    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(2) > img",
-    "msg": "the picture has no source: its frame shows empty",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "check": "spill",
+    "where": "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__disc",
+    "msg": "runs 47px past the bottom edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(6) > div.cover-wall__track > img:nth-of-type(4))",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "visual-empty"
+     "spill"
     ],
     "wheres": [
-     "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(2) > img"
+     "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__disc"
     ]
    },
    {
-    "check": "visual-empty",
-    "where": "section#posters > div.wrap.grid > div.span-6.start-7 > img.frame__img",
-    "msg": "the picture has no source: its frame shows empty",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "check": "overlap-text",
+    "where": "div.span-6.start-7 > div.cloud > div.tagcloud > div.tagcloud--item:nth-of-type(2) \"Jazz\"",
+    "msg": "lies over the text \"Soul\" (div.tagcloud > div.tagcloud--item:nth-of-type(1)) (and 5 more like it: \"House\", \"Breaks\", \"Reggae\", \"Boogie\", ...)",
+    "fix": "move the box off the text (or the text off the box)",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "visual-empty"
+     "overlap-text"
     ],
     "wheres": [
-     "section#posters > div.wrap.grid > div.span-6.start-7 > img.frame__img"
-    ]
-   },
-   {
-    "check": "empty-area",
-    "where": "section#records \"Record collection by style\"",
-    "msg": "58% of the section is empty: 416px under its last (a.link), in its 720px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-area"
-    ],
-    "wheres": [
-     "section#records \"Record collection by style\""
-    ]
-   },
-   {
-    "check": "focus-visible",
-    "where": "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Book a DJ set\"",
-    "msg": "Tab stop 8, a \"Book a DJ set\": its focus change is faint: 2.87:1 against the ground, 3:1 needed",
-    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "focus-visible"
-    ],
-    "wheres": [
-     "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Book a DJ set\""
-    ]
-   },
-   {
-    "check": "focus-visible",
-    "where": "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See the records\"",
-    "msg": "Tab stop 9, a \"See the records\": its focus change is faint: 2.87:1 against the ground, 3:1 needed",
-    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "focus-visible"
-    ],
-    "wheres": [
-     "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See the records\""
-    ]
-   },
-   {
-    "check": "focus-visible",
-    "where": "div.hero-text.hero__in > div.hero__media.hero__fill > div.hero__over:nth-of-type(2) > a.ly-play \"Play the newest mixKing of all kings\"",
-    "msg": "Tab stop 10, a \"Play the newest mixKing of all kings\": its focus change is faint: 2.87:1 against the ground, 3:1 needed",
-    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "focus-visible"
-    ],
-    "wheres": [
-     "div.hero-text.hero__in > div.hero__media.hero__fill > div.hero__over:nth-of-type(2) > a.ly-play \"Play the newest mixKing of all kings\""
-    ]
-   },
-   {
-    "check": "section-air",
-    "where": "section#records \"Record collection by style The whole col\"",
-    "msg": "the content fills 29.9% of the section's height (270 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-air"
-    ],
-    "wheres": [
-     "section#records \"Record collection by style The whole col\""
+     "div.span-6.start-7 > div.cloud > div.tagcloud > div.tagcloud--item:nth-of-type(2) \"Jazz\""
     ]
    },
    {
@@ -234,8 +195,40 @@
     ]
    },
    {
+    "check": "empty-visual",
+    "where": "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(4) \"17f71b3a5b1fd735.jpg\"",
+    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 2 more like it: \"3f47ce83561a26a8.jpg\", \"1ded37afd9b0cf95.jpg\")",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(4) \"17f71b3a5b1fd735.jpg\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__label \"Play the newest mix\"",
+    "msg": "runs 149px past the right edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(3))",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__label \"Play the newest mix\""
+    ]
+   },
+   {
     "check": "no-visual",
-    "where": "section#posters \"Gigs and posters\"",
+    "where": "main#top > section.hero.hero--film \"Souldatov, vinyl DJ for clubs and radio\"",
     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
@@ -246,29 +239,29 @@
      "no-visual"
     ],
     "wheres": [
-     "section#posters \"Gigs and posters\""
+     "main#top > section.hero.hero--film \"Souldatov, vinyl DJ for clubs and radio\""
     ]
    },
    {
-    "check": "section-gaps",
-    "where": "main#top > section.hero.hero--film / section#records",
-    "msg": "118px between these sections, -65% against the median 341px",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "no-visual",
+    "where": "section#records \"Records behind the DJ sets\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
     ],
     "from": "consistency",
     "ids": [
-     "section-gaps"
+     "no-visual"
     ],
     "wheres": [
-     "main#top > section.hero.hero--film / section#records"
+     "section#records \"Records behind the DJ sets\""
     ]
    },
    {
     "check": "section-gaps",
     "where": "section#shop / section#posters",
-    "msg": "1123px between these sections (never on one screen), +229% against the median 341px",
+    "msg": "361px between these sections, +110% against the median 172px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -284,7 +277,7 @@
    {
     "check": "section-gaps",
     "where": "section#posters / footer#contact",
-    "msg": "741px between these sections, +117% against the median 341px",
+    "msg": "573px between these sections, +233% against the median 172px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -296,141 +289,13 @@
     "wheres": [
      "section#posters / footer#contact"
     ]
-   },
-   {
-    "check": "visual-empty",
-    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > img",
-    "msg": "the picture has no source: its frame shows empty",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "visual-empty"
-    ],
-    "wheres": [
-     "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > img"
-    ]
-   },
-   {
-    "check": "visual-empty",
-    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img",
-    "msg": "the picture has no source: its frame shows empty",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "visual-empty"
-    ],
-    "wheres": [
-     "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img"
-    ]
-   },
-   {
-    "check": "visual-empty",
-    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img",
-    "msg": "the picture has no source: its frame shows empty",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "visual-empty"
-    ],
-    "wheres": [
-     "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img"
-    ]
-   },
-   {
-    "check": "visual-empty",
-    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > figure.mo-pc__visual > img",
-    "msg": "the picture has no source: its frame shows empty",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "visual-empty"
-    ],
-    "wheres": [
-     "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > figure.mo-pc__visual > img"
-    ]
-   },
-   {
-    "check": "empty-area",
-    "where": "section#shop \"Records for sale on Discogs\"",
-    "msg": "64% of the section is empty: 32px of empty rows between its content, 960px under its last (a.shop-feature.span-6), in its 1544px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-area"
-    ],
-    "wheres": [
-     "section#shop \"Records for sale on Discogs\""
-    ]
-   },
-   {
-    "check": "empty-area",
-    "where": "section#posters \"Gigs and posters\"",
-    "msg": "82% of the section is empty: 576px under its last (p), in its 700px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-area"
-    ],
-    "wheres": [
-     "section#posters \"Gigs and posters\""
-    ]
-   },
-   {
-    "check": "sparse",
-    "where": "#shop section.section \"Records for sale on Discogs Reco\"",
-    "msg": "its content fills 33% of its screen; merge it or give it its visual (0.55 is the aim)",
-    "fix": "fill the section or make it a screen shorter",
-    "widths": [
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "sparse"
-    ],
-    "wheres": [
-     "#shop section.section \"Records for sale on Discogs Reco\""
-    ]
-   },
-   {
-    "check": "sparse",
-    "where": "#posters section.section \"Gigs and posters Club nights, ra\"",
-    "msg": "its content fills 12% of its screen; merge it or give it its visual (0.55 is the aim)",
-    "fix": "fill the section or make it a screen shorter",
-    "widths": [
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "sparse"
-    ],
-    "wheres": [
-     "#posters section.section \"Gigs and posters Club nights, ra\""
-    ]
    }
   ],
   "warns": [
    {
     "check": "assets",
     "where": "(the page)",
-    "msg": "the data file data/site.json did not load (404)",
+    "msg": "the data file https://api.discogs.com/users/souldatov/collection/folders/0/releases?per_page=100&page=1&sort=added&sort_order=desc did not load (ERR_TUNNEL_CONNECTION_FAILED)",
     "fix": "fix the path, or remove the reference",
     "widths": [
      1440
@@ -438,20 +303,10 @@
     "from": "consistency"
    },
    {
-    "check": "empty-visual",
-    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(1) > img",
-    "msg": "the picture shows nothing here: 99% of it is one colour (#e7e0d0) (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: img)",
-    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "empty-visual",
-    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(4) > img",
-    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: img)",
-    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "check": "overlap-text",
+    "where": "div.span-6.start-7 > div.cloud > div.tagcloud > div.tagcloud--item:nth-of-type(2) \"Jazz\"",
+    "msg": "inside div.span-6.start-7, a box sits on the mock's own text and hides it mid-line (\"Soul\") (and 2 more like it: \"House\", \"Breaks\")",
+    "fix": "move the box off the text (or the text off the box)",
     "widths": [
      1440
     ],
@@ -470,7 +325,7 @@
    },
    {
     "check": "scroll-reveal",
-    "where": "section#mixes \"Mixes on Mixcloud King of all kings Dub \"",
+    "where": "section#mixes \"Mixes on Mixcloud Record Store Day at Wa\"",
     "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -480,7 +335,7 @@
    },
    {
     "check": "pinned",
-    "where": "section#mixes > div.wrap.mo-pc__grid \"Mixes on Mixcloud King of all kings Dub \"",
+    "where": "section#mixes > div.wrap.mo-pc__grid \"Mixes on Mixcloud Record Store Day at Wa\"",
     "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
     "fix": "let the section scroll with the page",
     "widths": [
@@ -490,8 +345,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "main#top > section.hero.hero--film / section#records",
-    "msg": "180px between these sections, -38% against the median 290px",
+    "where": "section#records / section#mixes",
+    "msg": "324px between these sections, +37% against the median 237px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -499,13 +354,12 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#records / section#mixes",
-    "msg": "407px between these sections, +40% against the median 290px",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "photo-set",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(3) > img \"1a03a48165f3c5b5.jpg\"",
+    "msg": "41 photographs in more than one look: lightness from 0.12 to 0.85; saturation from 0.04 to 0.77; warm and cool photographs mixed (b* -18 to +27); the odd one out is 1a03a48165f3c5b5.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -520,10 +374,31 @@
     "from": "consistency"
    },
    {
+    "check": "link-styles",
+    "where": "section#records > div.wrap.grid > div.span-6.records__text > a.link \"Hear every mix on Mixcloud\"",
+    "msg": "text links in 3 looks: no line, regular (6, like \"Play the newest mix \"); underline, regular (2, like \"Hear every mix on Mi\"); border 1px, regular (8, like \"2022 Record Store Da\")",
+    "fix": "give text links one look wherever they sit: one underline, one weight",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "nav-current",
     "where": "header.nav.nav--split",
     "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div.grid.grid--top > a.shop-feature.span-6 > figure.develop.mo-pd > img \"5d80a42d09ceaac3.jpg\"",
+    "msg": "the photograph 5d80a42d09ceaac3.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
      1440
     ],
@@ -541,21 +416,11 @@
    },
    {
     "check": "container-edges",
-    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"King of all kings Dub and roots reggae f\"",
-    "msg": "4 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Beachball Fest 2016 mix Cumbia, \", \"New Year 2019 marathon Soviet, w\", \"Endless story Ambient, trip hop \") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Record Store Day at Wax Vilnius, 2022 Ap\"",
+    "msg": "4 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Le Mans Dans 24h at Cafe de Pari\", \"Radio Plato and 34mag New Year m\", \"Beachball Fest mix for Neringa F\") (it is in a scroll scene: told as a WARN) (SR-6)",
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "empty-visual",
-    "where": "div.grid.grid--top > a.shop-feature.span-6 > figure.develop.mo-pd > img",
-    "msg": "the picture shows nothing here: 99% of it is one colour (#e7e0d0) (inside a held section or scroll scene, whose motion --quick does not check)",
-    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
-    "widths": [
-     390
     ],
     "from": "consistency"
    },
@@ -570,6 +435,16 @@
     "from": "consistency"
    },
    {
+    "check": "no-visual",
+    "where": "section#posters \"Events and posters\"",
+    "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "button-styles",
     "where": "div.hero-text.hero__in > div.hero__media.hero__fill > div.hero__over > a.ly-play \"Play the newest mix\"",
     "msg": "on the phone 2 buttons run the full width of their column, but  \"Play the newest mix\" is 246px of 318px: one action in two sizes",
@@ -578,22 +453,132 @@
      390
     ],
     "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--film / section#records",
+    "msg": "118px between these sections, -31% against the median 172px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > figure.mo-pc__visual > img \"526a73970cf8f5de.jpg\"",
+    "msg": "5 photographs in more than one look: lightness from 0.29 to 0.64; saturation from 0.16 to 0.70; the odd one out is 526a73970cf8f5de.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "section#posters > div.wrap.grid > div.span-6.start-7 > img.frame__img \"17f71b3a5b1fd735.jpg\"",
+    "msg": "the photograph 17f71b3a5b1fd735.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 99,
+   "consistency": 119,
    "layout": 4
   }
  },
  "open": [
+  {
+   "check": "empty-visual",
+   "where": "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(3) \"5cb84b4107728106.jpg\"",
+   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 9 more like it: \"17f71b3a5b1fd735.jpg\", \"377c175d0a5c205d.jpg\", \"1a03a48165f3c5b5.jpg\", \"dbedf4aed716edbd.jpg\", ...)",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(3) \"5cb84b4107728106.jpg\""
+   ]
+  },
+  {
+   "check": "empty-visual",
+   "where": "div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(6) \"07ae46b295e63cc5.jpg\"",
+   "msg": "the picture shows nothing here: 99% of it is one colour (#f3efe4) (and 3 more like it: \"1ded37afd9b0cf95.jpg\", \"526a73970cf8f5de.jpg\", \"fad70ccb519644b3.jpg\")",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(6) \"07ae46b295e63cc5.jpg\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "div.hero__over > div > div.btn-row > a.btn.btn--primary \"Book a DJ set\"",
+   "msg": "runs 80px past the right edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(4))",
+   "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "div.hero__over > div > div.btn-row > a.btn.btn--primary \"Book a DJ set\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "div.span-6.start-7 > div.cloud > div.tagcloud > div.tagcloud--item:nth-of-type(2) \"Jazz\"",
+   "msg": "lies over the text \"Soul\" (div.tagcloud > div.tagcloud--item:nth-of-type(1)) (and 5 more like it: \"House\", \"Breaks\", \"Reggae\", \"Boogie\", ...)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.span-6.start-7 > div.cloud > div.tagcloud > div.tagcloud--item:nth-of-type(2) \"Jazz\""
+   ]
+  },
+  {
+   "check": "empty-visual",
+   "where": "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(4) \"17f71b3a5b1fd735.jpg\"",
+   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 2 more like it: \"3f47ce83561a26a8.jpg\", \"1ded37afd9b0cf95.jpg\")",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(4) \"17f71b3a5b1fd735.jpg\""
+   ]
+  },
   {
    "check": "no-visual",
    "where": "main#top > section.hero.hero--film \"Souldatov, vinyl DJ for clubs and radio\"",
    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
    "widths": [
-    1440,
     390
    ],
    "from": "consistency",
@@ -606,185 +591,7 @@
   },
   {
    "check": "no-visual",
-   "where": "section#records \"Record collection by style\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "no-visual"
-   ],
-   "wheres": [
-    "section#records \"Record collection by style\""
-   ]
-  },
-  {
-   "check": "copy-headings",
-   "where": "h2#records-h \"Record collection by style\"",
-   "msg": "\"Record collection by style\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Endless story\", \"Gigs and posters\")",
-   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "copy-headings"
-   ],
-   "wheres": [
-    "h2#records-h \"Record collection by style\""
-   ]
-  },
-  {
-   "check": "visual-empty",
-   "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(2) > img",
-   "msg": "the picture has no source: its frame shows empty",
-   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "visual-empty"
-   ],
-   "wheres": [
-    "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(2) > img"
-   ]
-  },
-  {
-   "check": "visual-empty",
-   "where": "section#posters > div.wrap.grid > div.span-6.start-7 > img.frame__img",
-   "msg": "the picture has no source: its frame shows empty",
-   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "visual-empty"
-   ],
-   "wheres": [
-    "section#posters > div.wrap.grid > div.span-6.start-7 > img.frame__img"
-   ]
-  },
-  {
-   "check": "empty-area",
-   "where": "section#records \"Record collection by style\"",
-   "msg": "58% of the section is empty: 416px under its last (a.link), in its 720px of rows (WARN over 35%, FAIL over 50%)",
-   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-area"
-   ],
-   "wheres": [
-    "section#records \"Record collection by style\""
-   ]
-  },
-  {
-   "check": "focus-visible",
-   "where": "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Book a DJ set\"",
-   "msg": "Tab stop 8, a \"Book a DJ set\": its focus change is faint: 2.87:1 against the ground, 3:1 needed",
-   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "focus-visible"
-   ],
-   "wheres": [
-    "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Book a DJ set\""
-   ]
-  },
-  {
-   "check": "focus-visible",
-   "where": "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See the records\"",
-   "msg": "Tab stop 9, a \"See the records\": its focus change is faint: 2.87:1 against the ground, 3:1 needed",
-   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "focus-visible"
-   ],
-   "wheres": [
-    "div.hero__over:nth-of-type(2) > div > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See the records\""
-   ]
-  },
-  {
-   "check": "focus-visible",
-   "where": "div.hero-text.hero__in > div.hero__media.hero__fill > div.hero__over:nth-of-type(2) > a.ly-play \"Play the newest mixKing of all kings\"",
-   "msg": "Tab stop 10, a \"Play the newest mixKing of all kings\": its focus change is faint: 2.87:1 against the ground, 3:1 needed",
-   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "focus-visible"
-   ],
-   "wheres": [
-    "div.hero-text.hero__in > div.hero__media.hero__fill > div.hero__over:nth-of-type(2) > a.ly-play \"Play the newest mixKing of all kings\""
-   ]
-  },
-  {
-   "check": "section-air",
-   "where": "section#records \"Record collection by style The whole col\"",
-   "msg": "the content fills 29.9% of the section's height (270 of 900px): 55% or more (40% WARN) (SR-3)",
-   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-air"
-   ],
-   "wheres": [
-    "section#records \"Record collection by style The whole col\""
-   ]
-  },
-  {
-   "check": "one-section",
-   "where": "section.hero.hero--film > div.wrap > div.hero-text.hero__in > div.hero__media.hero__fill \"Souldatov, vinyl DJ for clubs and radio \"",
-   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
-   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "one-section"
-   ],
-   "wheres": [
-    "section.hero.hero--film > div.wrap > div.hero-text.hero__in > div.hero__media.hero__fill \"Souldatov, vinyl DJ for clubs and radio \""
-   ]
-  },
-  {
-   "check": "container-edges",
-   "where": "h1#hero-h \"Souldatov, vinyl DJ for clubs and radio\"",
-   "msg": "2 text blocks start on a left line at x 160, 80px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Based in Vilnius. Dub, cumbia, A\") (SR-6)",
-   "fix": "start the text on the container's left, or on the one split line every split shares",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "container-edges"
-   ],
-   "wheres": [
-    "h1#hero-h \"Souldatov, vinyl DJ for clubs and radio\""
-   ]
-  },
-  {
-   "check": "no-visual",
-   "where": "section#posters \"Gigs and posters\"",
+   "where": "section#records \"Records behind the DJ sets\"",
    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
    "widths": [
@@ -795,29 +602,13 @@
     "no-visual"
    ],
    "wheres": [
-    "section#posters \"Gigs and posters\""
-   ]
-  },
-  {
-   "check": "section-gaps",
-   "where": "main#top > section.hero.hero--film / section#records",
-   "msg": "118px between these sections, -65% against the median 341px",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "main#top > section.hero.hero--film / section#records"
+    "section#records \"Records behind the DJ sets\""
    ]
   },
   {
    "check": "section-gaps",
    "where": "section#shop / section#posters",
-   "msg": "1123px between these sections (never on one screen), +229% against the median 341px",
+   "msg": "361px between these sections, +110% against the median 172px",
    "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
     390
@@ -833,7 +624,7 @@
   {
    "check": "section-gaps",
    "where": "section#posters / footer#contact",
-   "msg": "741px between these sections, +117% against the median 341px",
+   "msg": "573px between these sections, +233% against the median 172px",
    "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
     390
@@ -845,138 +636,98 @@
    "wheres": [
     "section#posters / footer#contact"
    ]
-  },
-  {
-   "check": "visual-empty",
-   "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > img",
-   "msg": "the picture has no source: its frame shows empty",
-   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "visual-empty"
-   ],
-   "wheres": [
-    "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > img"
-   ]
-  },
-  {
-   "check": "visual-empty",
-   "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img",
-   "msg": "the picture has no source: its frame shows empty",
-   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "visual-empty"
-   ],
-   "wheres": [
-    "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img"
-   ]
-  },
-  {
-   "check": "visual-empty",
-   "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img",
-   "msg": "the picture has no source: its frame shows empty",
-   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "visual-empty"
-   ],
-   "wheres": [
-    "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img"
-   ]
-  },
-  {
-   "check": "visual-empty",
-   "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > figure.mo-pc__visual > img",
-   "msg": "the picture has no source: its frame shows empty",
-   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "visual-empty"
-   ],
-   "wheres": [
-    "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(4) > figure.mo-pc__visual > img"
-   ]
-  },
-  {
-   "check": "empty-area",
-   "where": "section#shop \"Records for sale on Discogs\"",
-   "msg": "64% of the section is empty: 32px of empty rows between its content, 960px under its last (a.shop-feature.span-6), in its 1544px of rows (WARN over 35%, FAIL over 50%)",
-   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-area"
-   ],
-   "wheres": [
-    "section#shop \"Records for sale on Discogs\""
-   ]
-  },
-  {
-   "check": "empty-area",
-   "where": "section#posters \"Gigs and posters\"",
-   "msg": "82% of the section is empty: 576px under its last (p), in its 700px of rows (WARN over 35%, FAIL over 50%)",
-   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-area"
-   ],
-   "wheres": [
-    "section#posters \"Gigs and posters\""
-   ]
-  },
-  {
-   "check": "sparse",
-   "where": "#shop section.section \"Records for sale on Discogs Reco\"",
-   "msg": "its content fills 33% of its screen; merge it or give it its visual (0.55 is the aim)",
-   "fix": "fill the section or make it a screen shorter",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "sparse"
-   ],
-   "wheres": [
-    "#shop section.section \"Records for sale on Discogs Reco\""
-   ]
-  },
-  {
-   "check": "sparse",
-   "where": "#posters section.section \"Gigs and posters Club nights, ra\"",
-   "msg": "its content fills 12% of its screen; merge it or give it its visual (0.55 is the aim)",
-   "fix": "fill the section or make it a screen shorter",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "sparse"
-   ],
-   "wheres": [
-    "#posters section.section \"Gigs and posters Club nights, ra\""
-   ]
   }
  ],
- "waived": [],
- "warnCount": 15,
- "at": "2026-11-30T09:53:37.514Z",
- "session": "106e37e8-17a9-5785-aa5b-403a915fd6b0"
+ "waived": [
+  {
+   "check": "spill",
+   "where": "div.hero__over > div > div.btn-row > a.btn.btn--secondary \"See the records\"",
+   "msg": "runs 100px past the right edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(2) > div.cover-wall__track > img:nth-of-type(4))",
+   "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "div.hero__over > div > div.btn-row > a.btn.btn--secondary \"See the records\""
+   ],
+   "reason": "The button sits in the hero's solid box over the wall of record covers; the checker reads one cover as the panel under it."
+  },
+  {
+   "check": "spill",
+   "where": "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__disc",
+   "msg": "runs 47px past the bottom edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(6) > div.cover-wall__track > img:nth-of-type(4))",
+   "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__disc"
+   ],
+   "reason": "The film hero's play disc sits on the cover wall as a whole; the checker reads a single cover as its panel."
+  },
+  {
+   "check": "one-section",
+   "where": "section.hero.hero--film > div.wrap > div.hero-text.hero__in > div.hero__media.hero__fill \"Souldatov, vinyl DJ for clubs and radio \"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section.hero.hero--film > div.wrap > div.hero-text.hero__in > div.hero__media.hero__fill \"Souldatov, vinyl DJ for clubs and radio \""
+   ],
+   "reason": "The dealt film hero's own frame (layout.css hero--film): the poster frame on the inverse ground, exactly as the kit builds it."
+  },
+  {
+   "check": "container-edges",
+   "where": "h1#hero-h \"Souldatov, vinyl DJ for clubs and radio\"",
+   "msg": "2 text blocks start on a left line at x 160, 80px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Based in Vilnius. Dub, cumbia, A\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h1#hero-h \"Souldatov, vinyl DJ for clubs and radio\""
+   ],
+   "reason": "The dealt film hero sets the h1 inside its solid box at the frame's lower left (layout.css hero--film), not on the container line."
+  },
+  {
+   "check": "spill",
+   "where": "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__label \"Play the newest mix\"",
+   "msg": "runs 149px past the right edge of the panel it sits on (div.cover-wall > div.cover-wall__col:nth-of-type(1) > div.cover-wall__track > img:nth-of-type(3))",
+   "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "div.hero__media.hero__fill > div.hero__over > a.ly-play > span.ly-play__label \"Play the newest mix\""
+   ],
+   "reason": "The film hero's play label sits on the cover wall as a whole; the checker reads a single cover as its panel."
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-11-30T10:04:46.925Z",
+ "session": "106e37e8-17a9-5785-aa5b-403a915fd6b0",
+ "manual": true,
+ "openTold": true
 }

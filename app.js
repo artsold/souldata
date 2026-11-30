@@ -58,6 +58,31 @@ const live = {
   },
 };
 
+
+/* ------------------------------------------------------------ without the collection (a private one needs
+   DISCOGS_TOKEN): styles from the mixes' Mixcloud tags, the wall from the shop's and the mixes' covers */
+const NOT_STYLES = /neringa ?fm|vinyl|radio|records|recordings|dj food|satta outside|genn bo|crate|female vocals|dubartis|club tropicana|oldies|retro|eclectic|groove|deep|lithuanian/i;
+const STYLE_NAME = { 'trip hop': 'Trip Hop', 'trip-hop': 'Trip Hop', 'hip hop': 'Hip Hop', 'hiphop': 'Hip Hop', 'world music': 'World', 'latino': 'Latin', 'afro': 'Afrobeat', 'breakbeat': 'Breaks' };
+function styleNames(tag) {
+  return tag.split(/\s+-\s+|,/).map(t => t.trim()).filter(Boolean).filter(t => !NOT_STYLES.test(t) && t.split(/\s+/).length <= 2)
+    .map(t => STYLE_NAME[t.toLowerCase()] || t.replace(/\b\w/g, c => c.toUpperCase()));
+}
+function fromMixes(mixes, shop) {
+  const counts = {}, byStyle = {};
+  for (const m of mixes?.items || []) {
+    const seen = new Set();
+    for (const tag of m.tags) for (const s of styleNames(tag)) {
+      if (seen.has(s)) continue; seen.add(s);
+      counts[s] = (counts[s] || 0) + 1;
+      if (m.cover) (byStyle[s] ||= []).push({ artist: 'Mix', title: m.name, cover: m.cover, url: m.url });
+    }
+  }
+  const styles = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, CONFIG.maxTags).map(([name, count]) => ({ name, count }));
+  const covers = [...(shop?.items || []), ...(mixes?.items || [])].filter(x => x.cover)
+    .map(x => ({ artist: x.artist || 'Mix', title: x.title || x.name, cover: x.cover, url: x.url }));
+  return { fromMixes: true, total: mixes?.items.length || 0, styles, records: byStyle, recent: covers };
+}
+
 async function loadData() {
   const site = await getJSON('data/site.json').catch(() => ({}));
   const mixKeys = $$('[data-mix]').map(n => n.dataset.mix);
@@ -70,6 +95,7 @@ async function loadData() {
     if (!site[k]) site[k] = await run().catch(e => (console.warn(k, e), null));
   }));
   site.posters = await getJSON('data/posters.json').catch(() => []);
+  if (!site.collection?.styles?.length) site.collection = fromMixes(site.mixes, site.shop);
   return site;
 }
 
@@ -100,15 +126,17 @@ function coverWall(recs) {
   wall.replaceChildren();
   for (let c = 0; c < cols; c++) {
     const col = el('div', { className: 'cover-wall__col' });
-    col.dataset.speed = String([0.12, -0.08, 0.2, -0.04, 0.16, -0.1, 0.06, -0.14][c]);
+    const track = el('div', { className: 'cover-wall__track' });
+    track.dataset.speed = String([0.12, 0.08, 0.2, 0.04, 0.16, 0.1, 0.06, 0.14][c]);
     for (let i = 0; i < per; i++) {
       const r = recs[(c * per + i) % recs.length];
-      col.append(el('img', { src: r.cover, alt: '', decoding: 'async' }));
+      track.append(el('img', { src: r.cover, alt: '', decoding: 'async' }));
     }
+    col.append(track);
     wall.append(col);
   }
   if (REDUCED) return;
-  const colsEls = $$('.cover-wall__col', wall);
+  const colsEls = $$('.cover-wall__track', wall);
   let ticking = false;
   const update = () => {
     ticking = false;
@@ -122,7 +150,7 @@ function coverWall(recs) {
 /* ------------------------------------------------------------ records: the tag cloud and the covers */
 function coverItem(r) {
   return el('li', {}, el('a', { href: r.url, className: 'cover', title: `${r.artist} – ${r.title}` }, [
-    el('img', { src: r.cover, alt: `${r.artist}, ${r.title}`, loading: 'lazy' }),
+    el('img', { src: r.cover, alt: r.artist === 'Mix' ? `Cover of the mix ${r.title}` : `${r.artist}, ${r.title}` }),
   ]));
 }
 
@@ -130,16 +158,16 @@ function showStyle(col, name) {
   const list = $('[data-style-records]');
   const recs = name ? (col.records[name] || []) : col.recent.slice(0, 6);
   $('[data-style-name]').textContent = name
-    ? `${name}: ${fmt(col.styles.find(s => s.name === name)?.count || recs.length)} records`
-    : 'Newest in the collection';
+    ? `${name}: ${fmt(col.styles.find(s => s.name === name)?.count || recs.length)} ${col.fromMixes ? 'mixes' : 'records'}`.replace(/^(.*: 1 )(mixes|records)$/, (m, a, b) => a + b.slice(0, -1).replace(/e$/, ''))
+    : (col.fromMixes ? 'Newest in the shop' : 'Newest in the collection');
   list.replaceChildren(...recs.slice(0, 6).map(coverItem));
-  $$('.tagcloud--item').forEach(t => t.classList.toggle('is-on', t.textContent === name));
+  $$('.tagcloud--item, .cloud-list button').forEach(t => t.classList.toggle('is-on', t.textContent === name));
 }
 
 let cloud;
 function drawCloud(col) {
   const host = $('[data-cloud]');
-  const styles = col.styles.slice(0, innerWidth < 640 ? 24 : col.styles.length);
+  const styles = col.styles;
   if (!host || !styles.length || !window.TagCloud) return;
   const max = Math.log(styles[0].count), min = Math.log(styles[styles.length - 1].count);
   const size = s => 0.85 + (max === min ? 0.5 : (Math.log(s.count) - min) / (max - min)) * 1.65;
@@ -156,7 +184,7 @@ function drawCloud(col) {
     $$('.tagcloud--item', host).forEach((n, i) => {
       const s = styles[i];
       n.style.fontSize = `${size(s).toFixed(2)}em`;
-      n.title = `${fmt(s.count)} records`;
+      n.title = `${fmt(s.count)} ${col.fromMixes ? (s.count === 1 ? 'mix' : 'mixes') : (s.count === 1 ? 'record' : 'records')}`;
       n.tabIndex = 0;
       n.setAttribute('role', 'button');
     });
@@ -165,6 +193,12 @@ function drawCloud(col) {
   let w = host.clientWidth;
   new ResizeObserver(() => { if (Math.abs(host.clientWidth - w) > 40) { w = host.clientWidth; build(); } }).observe(host);
   const pick = n => showStyle(col, n.classList.contains('is-on') ? null : n.textContent);
+  const list = $('[data-cloud-list]');
+  if (list) {
+    list.replaceChildren(...styles.slice(0, 24).map(s => el('li', {}, el('button', { type: 'button', textContent: s.name }))));
+    list.querySelectorAll('button').forEach((b, i) => { b.style.setProperty('--fs', `${(14 * size(styles[i])).toFixed(1)}px`); });
+    list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); });
+  }
   host.addEventListener('click', e => { const n = e.target.closest('.tagcloud--item'); if (n) pick(n); });
   host.addEventListener('keydown', e => {
     const n = e.target.closest('.tagcloud--item');
@@ -174,8 +208,14 @@ function drawCloud(col) {
 
 function records(col) {
   if (!col) return;
-  $('[data-total]').textContent = `${fmt(col.total)} records`;
-  $('[data-collection-link]').href = `https://www.discogs.com/user/${encodeURIComponent(col.user)}/collection`;
+  if (col.fromMixes) {
+    $('[data-total]').closest('p').textContent = `The styles of ${fmt(col.total)} mixes on Mixcloud. Pick a style in the sphere to see the mixes with it.`;
+    const link = $('[data-collection-link]');
+    link.textContent = 'Hear every mix on Mixcloud'; link.href = `https://www.mixcloud.com/${CONFIG.mixcloud}/`;
+  } else {
+    $('[data-total]').textContent = `${fmt(col.total)} records`;
+    $('[data-collection-link]').href = `https://www.discogs.com/user/${encodeURIComponent(col.user)}/collection`;
+  }
   coverWall(col.recent);
   drawCloud(col);
   showStyle(col, null);
@@ -219,9 +259,9 @@ function shop(data) {
     $('[data-feature-price]').textContent = price(first);
   }
   $('[data-shop-rows]').replaceChildren(...rest.slice(0, 5).map(it => el('li', {}, el('a', { href: it.url, className: 'shop-row' }, [
-    el('img', { src: it.cover, alt: '', loading: 'lazy' }),
     el('span', { className: 'rows__name' }, [`${it.artist} – ${it.title}`, el('small', {}, [it.format, cond(it)].filter(Boolean).join(' · '))]),
     el('span', { className: 'rows__value' }, price(it)),
+    el('img', { src: it.cover, alt: '', loading: 'lazy' }),
   ]))));
 }
 

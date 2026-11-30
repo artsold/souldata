@@ -4,10 +4,10 @@
 .hero--film .hero__media { background: var(--p-inv-bg); overflow: clip; position: relative; }
 .cover-wall {
   position: absolute; inset: 0; z-index: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: var(--s-2); padding: 0 var(--s-2); align-items: start;
+  gap: var(--s-2); align-items: stretch;
 }
-.cover-wall__col { display: grid; gap: var(--s-2); margin-top: -18%; will-change: transform; }
-.cover-wall__col:nth-child(even) { margin-top: -42%; }
+.cover-wall__col { overflow: hidden; min-height: 0; }
+.cover-wall__track { display: grid; gap: var(--s-2); will-change: transform; }
 .cover-wall img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-sm); background: var(--p-inv-surface); }
 @media (max-width: 1023px) { .cover-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } .cover-wall__col:nth-child(n+6) { display: none; } }
 @media (max-width: 639px)  { .cover-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cover-wall__col:nth-child(n+4) { display: none; } }
@@ -29,7 +29,7 @@
 .cloud .tagcloud--item:hover, .cloud .tagcloud--item:focus-visible { color: var(--action); border-color: var(--line-strong); opacity: 1 !important; z-index: 100 !important; }
 .cloud .tagcloud--item.is-on { color: var(--p-action-ink); background: var(--action); opacity: 1 !important; z-index: 101 !important; }
 @media (max-width: 1023px) { .cloud-frame { height: 480px; margin-top: var(--s-7); } .cloud { font-size: 15px; } .cloud .tagcloud { font-size: 15px; } }
-@media (max-width: 639px)  { .cloud-frame { height: 380px; } .cloud .tagcloud { font-size: 13px; } }
+
 
 /* ---- mixes: the pinned chapters' covers are square */
 #mixes .mo-pc__visual img { object-fit: cover; }
@@ -45,18 +45,20 @@
 .shop-feature__text { display: grid; gap: var(--s-1); min-width: 0; }
 .shop-feature__price { font: var(--display-weight) var(--t-h3)/1 var(--font-display); letter-spacing: var(--display-tracking); }
 .shop-rows { list-style: none; margin: 0; padding: 0; }
-.shop-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding: var(--s-3) 0;
+.shop-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 56px; gap: var(--s-4); align-items: center; padding: var(--s-3) 0;
             border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; min-height: 72px; }
 .shop-row img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-sm); background: var(--surface); }
 .shop-row .rows__name { font-weight: 500; overflow-wrap: anywhere; }
 .shop-row .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-.shop-row .rows__value { grid-column: 3; }
+.shop-row .rows__name { grid-column: 1; grid-row: 1; }
+.shop-row .rows__value { grid-column: 2; grid-row: 1; }
+.shop-row img { grid-column: 3; grid-row: 1; }
 .shop-row:hover .rows__name { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1023px) { .shop-feature { margin-top: var(--s-7); } }
 
 /* ---- gigs: a ruled list; the frame shows the hovered gig's poster */
 .gigs { list-style: none; margin: 0; padding: 0; }
-.gig { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0;
+.gig { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding: var(--s-2) 0;
        border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; min-height: 64px; }
 .gig__year { font-variant-numeric: tabular-nums; color: var(--muted); }
 .gig__name { font: var(--display-weight) var(--t-card)/1.3 var(--font-display); }
@@ -65,7 +67,7 @@ a.gig:hover .gig__name { color: var(--action); }
 .poster-frame { height: min(620px, calc(100svh - var(--padt) - var(--padb) - 8px)); padding: var(--s-6); }
 .poster-frame > .frame__img { position: absolute; inset: var(--s-6); width: calc(100% - 2 * var(--s-6)); height: calc(100% - 2 * var(--s-6)); object-fit: contain; }
 @media (max-width: 1023px) { .poster-frame { height: 440px; margin-top: var(--s-7); } }
-@media (max-width: 639px)  { .poster-frame { display: none; } }
+@media (max-width: 639px)  { .poster-frame { height: 360px; } }
 
 /* ---- the Mixcloud player at the foot, only once a mix is playing */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--p-inv-bg); border-top: 1px solid var(--line); }
@@ -86,3 +88,17 @@ html.has-player body { padding-bottom: 76px; }
 /* the focus ring on the hero's dark box and on the play control over the covers: the light ink, 2px, at once */
 .hero__over :focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 2px; }
 .hero__over .ly-play:focus-visible { outline-offset: 4px; box-shadow: 0 0 0 6px var(--p-inv-bg); border-radius: 999px; }
+
+/* the sphere's back words stay in the ink: depth shows in their size, never in a faint grey */
+.cloud .tagcloud--item { opacity: 1 !important; }
+/* a phone: no sphere; the styles as a flat cloud of words, each sized by its count and 44px tall to tap */
+.cloud-list { display: none; }
+@media (max-width: 639px) {
+  .frame.cloud-frame > .cloud { display: none; }
+  .frame.cloud-frame { padding: var(--s-5); align-items: flex-start; }
+  .frame.cloud-frame > .cloud-list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 var(--s-2); list-style: none; margin: 0; padding: 0; }
+  .cloud-list button { min-height: 44px; padding: 0 var(--s-2); border: 0; border-radius: var(--r-sm); background: none; color: var(--ink);
+                       font: var(--display-weight) var(--fs, 18px)/1 var(--font-display); letter-spacing: -0.01em; cursor: pointer; }
+  .cloud-list button.is-on { background: var(--action); color: var(--p-action-ink); }
+}
+.shop-rows__label { margin: 0 0 var(--s-2); }
