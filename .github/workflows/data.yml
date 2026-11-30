@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 4 * * *'   # every night
   workflow_dispatch:        # and by hand from the Actions tab
+  push:                     # and when the fetcher or its settings change
+    paths:
+      - 'scripts/fetch-data.mjs'
+      - 'data/config.json'
+      - '.github/workflows/data.yml'
 
 permissions:
   contents: write

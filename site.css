@@ -83,3 +83,6 @@ html.has-player body { padding-bottom: 76px; }
 
 /* the hero box keeps the page's one primary button colour (ochre), as in the nav and the close */
 .hero__over > :first-child { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+/* the focus ring on the hero's dark box and on the play control over the covers: the light ink, 2px, at once */
+.hero__over :focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 2px; }
+.hero__over .ly-play:focus-visible { outline-offset: 4px; box-shadow: 0 0 0 6px var(--p-inv-bg); border-radius: 999px; }
