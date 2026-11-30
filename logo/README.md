@@ -31,4 +31,4 @@ The wordmark **Plume**: "souldatov" on one line in the manner of 1960s ballroom 
 
 ## How it was made
 
-The letters were set in Bagel Fat One, squeezed tall, flared at the foot, bent under a rolling top edge, the "v" pinched to a point so it never reads as "u", and smoothed into curves (`scripts` for this live outside the repo). Trademark clearance has not been checked; do a search before registering the mark.
+The letters were set in Bagel Fat One, squeezed tall, flared at the foot, bent under a rolling top edge, the "v" pinched to a point so it never reads as "u", spaced so every pair touches at most at a point with even air between letters, and smoothed into curves (`scripts` for this live outside the repo). Trademark clearance has not been checked; do a search before registering the mark.
