@@ -1,0 +1,85 @@
+/* Page CSS for Souldatov: only what sits inside the visuals and the kit has no class for. */
+
+/* ---- hero: the wall of record covers in the film frame; app.js moves each column on scroll */
+.hero--film .hero__media { background: var(--p-inv-bg); overflow: clip; position: relative; }
+.cover-wall {
+  position: absolute; inset: 0; z-index: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--s-2); padding: 0 var(--s-2); align-items: start;
+}
+.cover-wall__col { display: grid; gap: var(--s-2); margin-top: -18%; will-change: transform; }
+.cover-wall__col:nth-child(even) { margin-top: -42%; }
+.cover-wall img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-sm); background: var(--p-inv-surface); }
+@media (max-width: 1023px) { .cover-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } .cover-wall__col:nth-child(n+6) { display: none; } }
+@media (max-width: 639px)  { .cover-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cover-wall__col:nth-child(n+4) { display: none; } }
+.ly-play { font-family: var(--font-text); }
+@media (max-width: 639px) { .hero--film .hero__over h1 { font-size: 32px; } }
+
+/* ---- records: the sphere of styles and six covers of the chosen style */
+.records__text { display: flex; flex-direction: column; }
+.records__style { margin-bottom: var(--s-3); }
+.covers { list-style: none; margin: 0 0 var(--s-6); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.cover { display: block; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 1; background: var(--surface); }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur) var(--ease); }
+.cover:hover img { transform: scale(1.03); }
+.cloud-frame { height: min(620px, calc(100svh - var(--padt) - var(--padb) - 8px)); padding: 0; }
+.frame.cloud-frame > .cloud { position: absolute; inset: 0; display: grid; place-items: center; font: var(--display-weight) 18px/1 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.cloud .tagcloud { font-size: 18px; }
+.cloud .tagcloud--item { padding: 4px 8px; border-radius: var(--r-sm); border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+                         transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.cloud .tagcloud--item:hover, .cloud .tagcloud--item:focus-visible { color: var(--action); border-color: var(--line-strong); opacity: 1 !important; z-index: 100 !important; }
+.cloud .tagcloud--item.is-on { color: var(--p-action-ink); background: var(--action); opacity: 1 !important; z-index: 101 !important; }
+@media (max-width: 1023px) { .cloud-frame { height: 480px; margin-top: var(--s-7); } .cloud { font-size: 15px; } .cloud .tagcloud { font-size: 15px; } }
+@media (max-width: 639px)  { .cloud-frame { height: 380px; } .cloud .tagcloud { font-size: 13px; } }
+
+/* ---- mixes: the pinned chapters' covers are square */
+#mixes .mo-pc__visual img { object-fit: cover; }
+.mix-meta { color: var(--muted); }
+.play-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- shop: the newest record big, the next six as ruled rows */
+.shop-feature { display: grid; gap: var(--s-4); color: inherit; text-decoration: none; }
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 2; width: 100%; background: var(--surface); }
+@media (max-width: 1023px) { .develop { aspect-ratio: 3 / 2; } }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-feature__row { display: flex; justify-content: space-between; align-items: start; gap: var(--s-5); }
+.shop-feature__text { display: grid; gap: var(--s-1); min-width: 0; }
+.shop-feature__price { font: var(--display-weight) var(--t-h3)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.shop-rows { list-style: none; margin: 0; padding: 0; }
+.shop-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding: var(--s-3) 0;
+            border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; min-height: 72px; }
+.shop-row img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-sm); background: var(--surface); }
+.shop-row .rows__name { font-weight: 500; overflow-wrap: anywhere; }
+.shop-row .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.shop-row .rows__value { grid-column: 3; }
+.shop-row:hover .rows__name { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1023px) { .shop-feature { margin-top: var(--s-7); } }
+
+/* ---- gigs: a ruled list; the frame shows the hovered gig's poster */
+.gigs { list-style: none; margin: 0; padding: 0; }
+.gig { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0;
+       border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; min-height: 64px; }
+.gig__year { font-variant-numeric: tabular-nums; color: var(--muted); }
+.gig__name { font: var(--display-weight) var(--t-card)/1.3 var(--font-display); }
+.gig__name small { display: block; margin-top: 2px; font: 400 var(--t-small)/1.5 var(--font-text); color: var(--muted); }
+a.gig:hover .gig__name { color: var(--action); }
+.poster-frame { height: min(620px, calc(100svh - var(--padt) - var(--padb) - 8px)); padding: var(--s-6); }
+.poster-frame > .frame__img { position: absolute; inset: var(--s-6); width: calc(100% - 2 * var(--s-6)); height: calc(100% - 2 * var(--s-6)); object-fit: contain; }
+@media (max-width: 1023px) { .poster-frame { height: 440px; margin-top: var(--s-7); } }
+@media (max-width: 639px)  { .poster-frame { display: none; } }
+
+/* ---- the Mixcloud player at the foot, only once a mix is playing */
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--p-inv-bg); border-top: 1px solid var(--line); }
+.player__in { display: flex; align-items: center; gap: var(--s-3); padding-block: var(--s-2); }
+.player iframe { flex: 1; height: 60px; border: 0; }
+.player__close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: none; color: var(--p-inv-ink); cursor: pointer; }
+html.has-player body { padding-bottom: 76px; }
+
+/* the mixes moment rests on a phone: hold it at exactly two phone screens, as the rhythm asks */
+@media (max-width: 639px) { main > #mixes[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); } }
+/* the hero's box: room for a 42-character name on three lines at 1440 */
+@media (min-width: 1024px) { .hero__over > :first-child { max-width: 680px; } .hero__over h1 { max-width: 17ch; } }
+/* a phone: the records' text and covers on screen one, the sphere alone on screen two */
+@media (max-width: 639px) { #records .cloud-frame { margin-top: 0; height: 100%; min-height: 420px; } }
+
+/* the hero box keeps the page's one primary button colour (ochre), as in the nav and the close */
+.hero__over > :first-child { --action: var(--p-action); --action-ink: var(--p-action-ink); }

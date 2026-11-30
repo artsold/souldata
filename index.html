@@ -1,175 +1,231 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-    <title>Soulatov</title>
-    <style>
-        ::after, ::before {
-            box-sizing: content-box;
-            }
-
-        .container {
-            max-width: 700px;
-        }
-
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            
-            height: 100vh;
-        }
-
-        .light {
-            background: #666;
-            color: #fff;
-        }
-
-        .content .tagcloud {
-            display: inline-block;
-            margin: 20px;
-        }
-
-        ul {
-            display: inline-block;
-        }
-
-        a {
-            color: #0366d6;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        iframe {
-            width: 100%; height: 120;
-        }
-    </style>
-    <!-- custom style -->
-    <style>
-        .tagcloud {
-            font-size: 2vh;
-        }
-
-        .tagcloud--item.active {
-            border: 1px solid #333;
-            border-radius: 2px;
-            font-weight: bold;
-        }
-
-        .tagcloud--item {
-            white-space: nowrap;
-            padding: 2px 4px;
-            background-color: transparent;
-            border: 1px solid transparent;
-            cursor: pointer;
-        }
-
-        .tagcloud--item:hover {
-            background-color: rgba(0, 0, 0, .1);
-            border: 1px solid #333;
-            -webkit-border-radius: 2px;
-            -moz-border-radius: 2px;
-            border-radius: 2px;
-            opacity: 1 !important;
-            z-index: 100 !important;
-        }
-
-        .light .tagcloud--item {
-            white-space: nowrap;
-            color: #fff;
-        }
-
-        .light .tagcloud--item:hover {
-            background-color: rgba(255, 255, 255, .1);
-            border: 1px solid #fff;
-        }
-    </style>
-<script src="https://code.jquery.com/jquery-3.5.0.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Souldatov: vinyl DJ for clubs and radio in Vilnius</title>
+<meta name="description" content="Dub, cumbia, Afro, soul and Soviet-era funk played from records. Mixes on Mixcloud, the record collection by style, and records for sale on Discogs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Souldatov: vinyl DJ for clubs and radio in Vilnius">
+<meta property="og:description" content="Mixes, the record collection by style and records for sale on Discogs.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe5">
+<!-- <link rel="canonical" href="https://[the site's domain]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f4efe5; --p-surface: #e7dfcf; --p-ink: #29251e; --p-muted: #675e51;
+  --p-accent: #8c6418; --p-accent-ink: #ffffff; --p-action: #8c6418; --p-action-ink: #ffffff;
+  --p-inv-bg: #29251e; --p-inv-surface: #35312a; --p-inv-ink: #f4efe5; --p-inv-muted: #a09b92;
+  --p-inv-accent: #f4efe5; --p-inv-accent-ink: #29251e; --p-inv-action: #f4efe5; --p-inv-action-ink: #29251e;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="stylesheet" href="site.css">
 </head>
-
 <body>
-    <div class="container">
-    <h1>Souldatov</h1>
-    <p class="status text-muted small"></p>
-    <div class="content"> </div>
+<!-- type: service (a DJ is hired: club nights, radio, festivals, private parties)
+     deal: hero film, nav nav-split, close close-type, footer footer-visit, rhythm space, buttons solid, mark wordmark,
+           palette limewash-ochre (warm sleeve-paper ground, ochre of old record labels), type schibsted
+     moments: pinned-chapters (#mixes), picture-develops (#shop, the newest record for sale)
+     asked by the client beyond the deal: the 3D tag cloud of the Discogs collection (#records) and a scroll
+     parallax on the hero's wall of record covers
+     data: data/site.json, written every night by scripts/fetch-data.mjs (.github/workflows/data.yml);
+     app.js falls back to the live Discogs and Mixcloud APIs while that file is missing -->
 
-    <div class="results"> 
-        <div class="mix" data-tags="Ambient|Trip Hop|Electronica|Downtempo"> 
-            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fendless-story%2F" frameborder="0" ></iframe>
-        </div>
-        <div class="mix" data-tags="House|Electronica|Disco"> 
-            <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fradioplato%2Fsouldatov-happy-new-year-2021%2F" frameborder="0" ></iframe>
-        </div>
-        <div class="mix" data-tags="World|Electronica|House"> 
-           <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fsouldatov-radio-plato-saturday-special20%2F" frameborder="0" ></iframe>
-        </div>
-        <div class="mix" data-tags="Soviet|World|Tropical"> 
-           <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fradioplato%2Fsouldatov-radio-plato-34mag-ny-2019-music-marathon%2F" frameborder="0" ></iframe>
-        </div>
-        <div class="mix" data-tags="Dub|Reggae|Roots Reggae"> 
-           <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fking-of-all-kings%2F" frameborder="0" ></iframe>
-        </div>
-        <div class="mix" data-tags="Beats|Dub|Breaks|Leftfield"> 
-           <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fsouldatov%2Fsouldatov-kult%C5%ABros-naktis-tiltas-po-tiltu%2F" frameborder="0" ></iframe>
-        </div>
-        <div class="mix" data-tags="Cumbia|Dub|Tropical"> 
-           <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=%2Fneringafm%2Fneringa-fm-beachball-fest16-promo-mix-3-souldatov%2F" frameborder="0" ></iframe>
-        </div>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Souldatov</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#records">Records</a></div>
+      <div class="nav__item"><a class="nav__link" href="#mixes">Mixes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#shop">Shop</a></div>
+      <div class="nav__item"><a class="nav__link" href="#posters">Gigs</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:booking@souldatov.example?subject=DJ%20set">Book a DJ set</a>
     </div>
-    </div> <!-- .container -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js" integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="./TagCloud.min.js"></script>
-    <script type="text/javascript" src="./index.js"></script>
-    <script type="text/javascript" src="./discogs.js"></script>
-    <script>
-        // Used if Discogs can't be reached (private collection, rate limit, offline)
-        var fallbackTags = [
-            'African', 'Ambient', 'Beats', 'Breaks', 'Cumbia', 'Disco', 'Downtempo', 'Dub', 'Electronica',
-            'Experimental', 'Funk', 'Jazz', 'Hip Hop', 'House', 'Leftfield', 'Reggae',
-            'Soul', 'Soviet', 'Trip Hop', 'Tropical', 'World'
-        ];
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-        var cloudOptions = {
-            radius: 170,            // px
-            maxSpeed: 'normal',     // slow | normal | fast
-            initSpeed: 'normal',
-            direction: 135,         // 0 = top, 90 = left, 135 = right-bottom
-            keep: true
-        };
+<main id="top">
+  <!-- HERO (film): the frame holds a wall of record covers from the collection; its columns drift at different
+       speeds as the page scrolls (the parallax). The play control plays the newest mix. -->
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <div class="cover-wall" data-cover-wall aria-hidden="true"></div>
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h">Souldatov, vinyl DJ for clubs and radio</h1>
+            <p class="hero__lead">Based in Vilnius. Dub, cumbia, Afro, soul and Soviet-era funk played from records, at club nights, on radio and at festivals since 2009.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="mailto:booking@souldatov.example?subject=DJ%20set">Book a DJ set</a><a class="btn btn--secondary" href="#records">See the records</a></div>
+          </div>
+          <a class="ly-play" href="https://www.mixcloud.com/souldatov/king-of-all-kings/" data-play-latest data-play="/souldatov/king-of-all-kings/">
+            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
+            <span class="ly-play__label">Play the newest mix<small data-latest-name>King of all kings</small></span>
+          </a>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-        var statusEl = document.querySelector('.status');
+  <!-- RECORDS: the collection by style. The sphere is TagCloud.js; each style's size follows how many records
+       carry it. A click shows six records of that style on the left. -->
+  <section class="section g2m" id="records" aria-labelledby="records-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 records__text">
+        <div class="section-head">
+          <h2 id="records-h">Record collection by style</h2>
+          <p><span data-total>The whole collection</span> on Discogs, counted by style. Pick a style in the sphere to see records from it.</p>
+        </div>
+        <p class="t-label records__style" aria-live="polite"><span data-style-name>Newest in the collection</span></p>
+        <ul class="covers" data-style-records></ul>
+        <a class="link" data-collection-link href="https://www.discogs.com/user/souldatov/collection">Open the collection on Discogs</a>
+      </div>
+      <div class="span-6 start-7 frame cloud-frame">
+        <div class="cloud" data-cloud role="group" aria-label="Styles in the collection"></div>
+      </div>
+    </div>
+  </section>
 
-        function drawCloud(tags) {
-            var names = tags.map(function (t) { return t.tag; });
-            TagCloud('.content', names, cloudOptions);
-            // size each tag by how many releases carry it
-            document.querySelectorAll('.tagcloud--item').forEach(function (el, i) {
-                var t = tags[i];
-                if (!t || t.size == null) return;
-                el.style.fontSize = t.size.toFixed(2) + 'em';
-                el.title = t.n + (t.n === 1 ? ' release' : ' releases');
-            });
-        }
+  <!-- MIXES: pinned-chapters. Four mixes; the frame on the right changes to each one's cover. The names and the
+       pictures come from Mixcloud (app.js fills the covers, dates and lengths). -->
+  <section class="section" id="mixes" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="mixes-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="mixes-h">Mixes on Mixcloud</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step" data-mix="/souldatov/king-of-all-kings/">
+            <h3>King of all kings</h3>
+            <p>Dub and roots reggae from records. <button class="link play-link" type="button" data-play="/souldatov/king-of-all-kings/">Play this mix</button></p>
+            <figure class="mo-pc__visual"><img src="" alt="Cover of the mix King of all kings" width="1024" height="1024" data-mix-cover="/souldatov/king-of-all-kings/"></figure>
+          </li>
+          <li class="mo-pc__step" data-mix="/neringafm/neringa-fm-beachball-fest16-promo-mix-3-souldatov/">
+            <h3>Beachball Fest 2016 mix</h3>
+            <p>Cumbia, dub and tropical records, made for Neringa FM. <button class="link play-link" type="button" data-play="/neringafm/neringa-fm-beachball-fest16-promo-mix-3-souldatov/">Play this mix</button></p>
+            <figure class="mo-pc__visual"><img src="" alt="Cover of the Beachball Fest 2016 mix" width="1024" height="1024" data-mix-cover="/neringafm/neringa-fm-beachball-fest16-promo-mix-3-souldatov/"></figure>
+          </li>
+          <li class="mo-pc__step" data-mix="/radioplato/souldatov-radio-plato-34mag-ny-2019-music-marathon/">
+            <h3>New Year 2019 marathon</h3>
+            <p>Soviet, world and tropical records for Radio Plato and 34mag. <button class="link play-link" type="button" data-play="/radioplato/souldatov-radio-plato-34mag-ny-2019-music-marathon/">Play this mix</button></p>
+            <figure class="mo-pc__visual"><img src="" alt="Cover of the New Year 2019 marathon mix" width="1024" height="1024" data-mix-cover="/radioplato/souldatov-radio-plato-34mag-ny-2019-music-marathon/"></figure>
+          </li>
+          <li class="mo-pc__step" data-mix="/souldatov/endless-story/">
+            <h3>Endless story</h3>
+            <p>Ambient, trip hop and slow electronica. <button class="link play-link" type="button" data-play="/souldatov/endless-story/">Play this mix</button></p>
+            <figure class="mo-pc__visual"><img src="" alt="Cover of the mix Endless story" width="1024" height="1024" data-mix-cover="/souldatov/endless-story/"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
 
-        DiscogsTags.load(function (page, pages) {
-            statusEl.textContent = 'Loading Discogs collection… ' + page + ' / ' + pages;
-        }).then(function (res) {
-            statusEl.innerHTML = 'Styles from <a href="https://www.discogs.com/user/' +
-                encodeURIComponent(res.user) + '/collection" target="_blank" rel="noopener">' +
-                res.user + '’s Discogs collection</a>';
-            drawCloud(res.tags);
-        }).catch(function (err) {
-            console.warn(err);
-            statusEl.textContent = '';
-            drawCloud(fallbackTags.map(function (t) { return { tag: t }; }));
-        });
-    </script>
+  <!-- SHOP: the newest listing big (picture-develops), the next ones as ruled rows; every row opens the listing
+       on Discogs, where the record is paid for and shipped. -->
+  <section class="section" id="shop" style="--hm: 2" aria-labelledby="shop-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="shop-h">Records for sale on Discogs</h2>
+          <p><span data-shop-total>Records</span> from the collection, each sold and shipped through Discogs.</p>
+        </div>
+        <a class="link" data-shop-link href="https://www.discogs.com/seller/souldatov/profile">See the whole shop</a>
+      </div>
+      <div class="grid grid--top">
+        <ul class="shop-rows span-6" data-shop-rows></ul>
+        <a class="shop-feature span-6 start-7" data-shop-feature href="https://www.discogs.com/seller/souldatov/profile">
+          <figure class="develop" data-moment="picture-develops"><img src="" alt="" width="600" height="600" loading="lazy" data-feature-img></figure>
+          <span class="shop-feature__row"><span class="shop-feature__text"><span class="t-card" data-feature-title>Newest listing</span><span class="muted" data-feature-meta></span></span>
+          <span class="shop-feature__price" data-feature-price></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIGS: data/posters.json, newest first. The frame shows the hovered gig's poster, or its mix cover when no
+       poster file is there yet. -->
+  <section class="section" id="posters" aria-labelledby="posters-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="posters-h">Gigs and posters</h2>
+          <p>Club nights, radio shows and festivals, newest first.</p>
+        </div>
+        <ol class="gigs" data-gigs></ol>
+      </div>
+      <div class="span-6 start-7 frame poster-frame">
+        <img class="frame__img" src="" alt="" data-poster-img>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Book a DJ set</h2>
+        <p>For club nights, bars, radio shows and private parties. Write the date, the place and the sound you want.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:booking@souldatov.example?subject=DJ%20set">Book a DJ set<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">Vilnius, Lithuania</address>
+          <p class="footer__lede">Mixes on Mixcloud, the collection and the shop on Discogs.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Listen</h3><ul><li><a href="https://www.mixcloud.com/souldatov/">Mixcloud</a></li><li><a href="#mixes">Mixes on this page</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Records</h3><ul><li><a href="https://www.discogs.com/user/souldatov/collection">Discogs collection</a></li><li><a href="https://www.discogs.com/seller/souldatov/profile">Discogs shop</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Souldatov &nbsp; <a href="https://souldatov.com/">Design and motion work</a></span>
+        <span class="credits">Record covers via Discogs, mix covers via Mixcloud</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="player" data-player hidden>
+  <div class="wrap player__in">
+    <iframe title="Mixcloud player" data-player-frame allow="autoplay" loading="lazy"></iframe>
+    <button class="player__close" type="button" data-player-close aria-label="Close the player">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="TagCloud.min.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="app.js"></script>
 </body>
-
 </html>
