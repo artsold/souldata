@@ -2,7 +2,7 @@
  * Souldatov: fills the page from data/site.json (written nightly by scripts/fetch-data.mjs).
  * While that file is missing it asks the Discogs and Mixcloud APIs directly from the browser.
  */
-const CONFIG = { discogs: 'souldatov', mixcloud: 'souldatov', maxTags: 40, shopItems: 9 };
+const CONFIG = { discogs: 'souldatov', mixcloud: 'souldatov', maxTags: 16 };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,32 +16,12 @@ const fmt = n => n.toLocaleString('en-GB');
 
 /* ------------------------------------------------------------ data: the nightly file, else the APIs */
 const live = {
-  async collection(user) {
-    const counts = {}, byStyle = {}, recent = [];
-    let page = 1, pages = 1, total = 0;
-    do {
-      const d = await getJSON(`https://api.discogs.com/users/${encodeURIComponent(user)}/collection/folders/0/releases?per_page=100&page=${page}&sort=added&sort_order=desc`);
-      pages = Math.min(d.pagination.pages, 20); total = d.pagination.items;
-      for (const rel of d.releases) {
-        const b = rel.basic_information || {};
-        const rec = { artist: (b.artists || []).map(a => a.name.replace(/ \(\d+\)$/, '')).join(', '), title: b.title,
-                      year: b.year || null, cover: b.cover_image || b.thumb, url: `https://www.discogs.com/release/${b.id}` };
-        if (recent.length < 48 && rec.cover) recent.push(rec);
-        for (const s of b.styles || []) {
-          counts[s] = (counts[s] || 0) + 1;
-          (byStyle[s] ||= []).length < 14 && rec.cover && byStyle[s].push(rec);
-        }
-      }
-    } while (++page <= pages);
-    const styles = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, CONFIG.maxTags).map(([name, count]) => ({ name, count }));
-    return { user, total, styles, records: byStyle, recent };
-  },
   async shop(user) {
-    const d = await getJSON(`https://api.discogs.com/users/${encodeURIComponent(user)}/inventory?status=For%20Sale&per_page=${CONFIG.shopItems}&sort=listed&sort_order=desc`);
+    const d = await getJSON(`https://api.discogs.com/users/${encodeURIComponent(user)}/inventory?status=For%20Sale&per_page=100&sort=listed&sort_order=desc`);
     return {
       user, total: d.pagination.items, url: `https://www.discogs.com/seller/${encodeURIComponent(user)}/profile`,
       items: d.listings.map(l => ({ artist: l.release?.artist || '', title: l.release?.title || '', format: l.release?.format || '',
-        year: l.release?.year || null, media: l.condition, sleeve: l.sleeve_condition, price: l.price?.value, currency: l.price?.currency,
+        year: l.release?.year || null, styles: [], media: l.condition, sleeve: l.sleeve_condition, price: l.price?.value, currency: l.price?.currency,
         url: l.uri, cover: l.release?.thumbnail || '' })),
     };
   },
@@ -59,35 +39,10 @@ const live = {
 };
 
 
-/* ------------------------------------------------------------ without the collection (a private one needs
-   DISCOGS_TOKEN): styles from the mixes' Mixcloud tags, the wall from the shop's and the mixes' covers */
-const NOT_STYLES = /neringa ?fm|vinyl|radio|records|recordings|dj food|satta outside|genn bo|crate|female vocals|dubartis|club tropicana|oldies|retro|eclectic|groove|deep|lithuanian/i;
-const STYLE_NAME = { 'trip hop': 'Trip Hop', 'trip-hop': 'Trip Hop', 'hip hop': 'Hip Hop', 'hiphop': 'Hip Hop', 'world music': 'World', 'latino': 'Latin', 'afro': 'Afrobeat', 'breakbeat': 'Breaks' };
-function styleNames(tag) {
-  return tag.split(/\s+-\s+|,/).map(t => t.trim()).filter(Boolean).filter(t => !NOT_STYLES.test(t) && t.split(/\s+/).length <= 2)
-    .map(t => STYLE_NAME[t.toLowerCase()] || t.replace(/\b\w/g, c => c.toUpperCase()));
-}
-function fromMixes(mixes, shop) {
-  const counts = {}, byStyle = {};
-  for (const m of mixes?.items || []) {
-    const seen = new Set();
-    for (const tag of m.tags) for (const s of styleNames(tag)) {
-      if (seen.has(s)) continue; seen.add(s);
-      counts[s] = (counts[s] || 0) + 1;
-      if (m.cover) (byStyle[s] ||= []).push({ artist: 'Mix', title: m.name, cover: m.cover, url: m.url });
-    }
-  }
-  const styles = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, CONFIG.maxTags).map(([name, count]) => ({ name, count }));
-  const covers = [...(shop?.items || []), ...(mixes?.items || [])].filter(x => x.cover)
-    .map(x => ({ artist: x.artist || 'Mix', title: x.title || x.name, cover: x.cover, url: x.url }));
-  return { fromMixes: true, total: mixes?.items.length || 0, styles, records: byStyle, recent: covers };
-}
-
 async function loadData() {
   const site = await getJSON('data/site.json').catch(() => ({}));
   const mixKeys = $$('[data-mix]').map(n => n.dataset.mix);
   const jobs = [
-    ['collection', () => live.collection(CONFIG.discogs)],
     ['shop', () => live.shop(CONFIG.discogs)],
     ['mixes', () => live.mixes(CONFIG.mixcloud, mixKeys)],
   ];
@@ -95,7 +50,6 @@ async function loadData() {
     if (!site[k]) site[k] = await run().catch(e => (console.warn(k, e), null));
   }));
   site.posters = await getJSON('data/posters.json').catch(() => []);
-  if (!site.collection?.styles?.length) site.collection = fromMixes(site.mixes, site.shop);
   return site;
 }
 
@@ -121,24 +75,26 @@ document.addEventListener('click', e => {
   if (b) { e.preventDefault(); play(b.dataset.play); }
 });
 
-/* ------------------------------------------------------------ the crate */
+/* ------------------------------------------------------------ the crate: the records for sale, by style */
 // divider colours: card stock, one per style; light stock carries ink, dark stock carries paper
 const STOCK = [
   ['var(--tab-tomato)', 'var(--sleeve)'], ['var(--tab-marigold)', 'var(--ink)'], ['var(--tab-moss)', 'var(--sleeve)'],
   ['var(--tab-pink)', 'var(--ink)'], ['var(--tab-cobalt)', 'var(--sleeve)'], ['var(--tab-lime)', 'var(--ink)'],
   ['var(--tab-teal)', 'var(--sleeve)'], ['var(--tab-sky)', 'var(--ink)'],
 ];
-const noun = (col, n) => col.fromMixes ? (n === 1 ? 'mix' : 'mixes') : (n === 1 ? 'record' : 'records');
-const label = r => r.artist === 'Mix' ? `Mix: ${r.title}` : `${r.artist} – ${r.title}`;
+const price = it => it.price == null ? '' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: it.currency || 'EUR', maximumFractionDigits: it.price % 1 ? 2 : 0 }).format(it.price);
+const grade = s => (s || '').match(/\(([^)]+)\)/)?.[1] || s || '';
+const records = n => `${fmt(n)} ${n === 1 ? 'record' : 'records'}`;
+const label = r => `${r.artist} – ${r.title}`;
 const SHOWN = 5;   // the front sleeve and four edges behind it
 
-function bay(col, name, count, recs, stock) {
+function bay(name, recs, stock) {
   const [c, on] = stock;
   const b = el('div', { className: 'bay' });
   b.setAttribute('role', 'listitem');
   b.style.setProperty('--c', c); b.style.setProperty('--on', on);
-  const tab = el('button', { className: 'tab', type: 'button' }, [name, el('small', { textContent: fmt(count) })]);
-  tab.setAttribute('aria-label', `${name}: ${fmt(count)} ${noun(col, count)}. Flip to the next one`);
+  const tab = el('button', { className: 'tab', type: 'button' }, [name, el('small', { textContent: fmt(recs.length) })]);
+  tab.setAttribute('aria-label', `${name}: ${records(recs.length)} for sale. Flip to the next one`);
   const inner = el('div', { className: 'stack__in' });
   b.append(tab, el('div', { className: 'stack' }, inner));
   let order = recs.slice();
@@ -146,13 +102,18 @@ function bay(col, name, count, recs, stock) {
     inner.replaceChildren(...order.slice(0, SHOWN).map((r, k) => {
       const d = el('div', { className: 'rec' });
       d.dataset.k = k; d.style.setProperty('--k', k);
-      const img = el('img', { src: r.cover, alt: k ? '' : (r.artist === 'Mix' ? `Cover of the mix ${r.title}` : `${r.artist}, ${r.title}`), loading: 'lazy', decoding: 'async' });
-      if (k === 0) { const a = el('a', { href: r.url, title: label(r) }, img); d.append(a); }
-      else { const s = el('span', {}, img); s.setAttribute('aria-hidden', 'true'); d.append(s); }
+      const img = el('img', { src: r.cover, alt: k ? '' : `${r.artist}, ${r.title}`, loading: 'lazy', decoding: 'async' });
+      if (k === 0) {
+        d.append(el('a', { href: r.url, title: `${label(r)}, ${price(r)} on Discogs` }, img));
+        if (r.price != null) d.append(el('span', { className: 'rec__sticker', textContent: price(r) }));
+      } else { const s = el('span', {}, img); s.setAttribute('aria-hidden', 'true'); d.append(s); }
       return d;
     }));
   };
-  const caption = () => $('[data-bin-caption]').textContent = `${name}, ${fmt(count)} ${noun(col, count)}. In front: ${label(order[0])}.`;
+  const caption = () => {
+    const r = order[0];
+    $('[data-bin-caption]').textContent = `${name}, ${records(recs.length)} for sale. In front: ${label(r)}, ${[r.format, r.media && `record ${grade(r.media)}`].filter(Boolean).join(', ')}, ${price(r)}.`;
+  };
   tab.addEventListener('click', () => {
     if (order.length < 2) { caption(); return; }
     const front = inner.querySelector('.rec[data-k="0"]');
@@ -167,19 +128,24 @@ function bay(col, name, count, recs, stock) {
   return b;
 }
 
-function crate(col) {
-  if (!col) return;
-  const styles = col.styles.filter(s => (col.records[s.name] || []).length).slice(0, 16);
-  const max = Math.log(styles[0]?.count || 1), min = Math.log(styles[styles.length - 1]?.count || 1);
-  const k = s => max === min ? .5 : (Math.log(s.count) - min) / (max - min);
-  const bays = [];
-  // the first compartment holds what came in last: the newest records in the collection, or the shop and the mixes
-  bays.push(bay(col, 'New in', col.recent.length, col.recent.slice(0, 14), ['var(--ink)', 'var(--sleeve)']));
-  styles.forEach((s, i) => {
-    const b = bay(col, s.name, s.count, col.records[s.name], STOCK[i % STOCK.length]);
+function crate(shop) {
+  const items = (shop?.items || []).filter(it => it.cover);
+  if (!items.length) return;
+  $('[data-shop-link]').href = shop.url;
+  $('[data-shop-link]').textContent = `All ${records(shop.total)} on Discogs`;
+  // each record files under every style of its release; a release without styles files under its genre
+  const byStyle = {};
+  for (const it of items) for (const s of (it.styles?.length ? it.styles : it.genres || [])) (byStyle[s] ||= []).push(it);
+  const styles = Object.entries(byStyle).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, CONFIG.maxTags);
+  const counts = styles.map(([, l]) => l.length);
+  const max = Math.log(Math.max(1, ...counts)), min = Math.log(Math.max(1, Math.min(...counts, 1e9)));
+  const k = n => max === min ? .5 : (Math.log(n) - min) / (max - min);
+  const bays = [bay('New in', items.slice(0, 14), ['var(--ink)', 'var(--sleeve)'])];
+  styles.forEach(([name, list], i) => {
+    const b = bay(name, list, STOCK[i % STOCK.length]);
     const tab = b.querySelector('.tab');
-    tab.style.setProperty('--h', `${Math.round(44 + k(s) * 30)}px`);
-    tab.style.setProperty('--fs', `${(16 + k(s) * 6).toFixed(1)}px`);
+    tab.style.setProperty('--h', `${Math.round(44 + k(list.length) * 30)}px`);
+    tab.style.setProperty('--fs', `${(16 + k(list.length) * 6).toFixed(1)}px`);
     bays.push(b);
   });
   $('[data-bays]').replaceChildren(...bays);
@@ -250,21 +216,6 @@ function mixes(data) {
   return byKey;
 }
 
-/* ------------------------------------------------------------ shop */
-const price = it => it.price == null ? '' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: it.currency || 'EUR', maximumFractionDigits: it.price % 1 ? 2 : 0 }).format(it.price);
-const grade = s => (s || '').match(/\(([^)]+)\)/)?.[1] || s || '';
-function shop(data) {
-  if (!data) return;
-  $('[data-shop-total]').textContent = `${fmt(data.total)} records`;
-  $('[data-shop-link]').textContent = `See all ${fmt(data.total)} on Discogs`;
-  $('[data-shop-link]').href = data.url;
-  $('[data-shelf]').replaceChildren(...data.items.slice(0, 8).map(it => el('li', {}, el('a', { className: 'lp', href: it.url }, [
-    el('span', { className: 'lp__art' }, el('img', { src: it.cover, alt: `${it.artist}, ${it.title}`, loading: 'lazy' })),
-    el('span', { className: 'lp__sticker', textContent: price(it) }),
-    el('span', { className: 'lp__name' }, [`${it.artist} – ${it.title}`, el('small', { textContent: [it.format, it.media && `record ${grade(it.media)}`, it.sleeve && `sleeve ${grade(it.sleeve)}`].filter(Boolean).join(' · ') })]),
-  ]))));
-}
-
 /* ------------------------------------------------------------ events: the card file */
 function events(list, byKey) {
   const mixOf = g => byKey[g.mix] || byKey[decodeURIComponent(g.mix || '')];
@@ -284,8 +235,7 @@ function events(list, byKey) {
 
 /* ------------------------------------------------------------ go */
 const site = await loadData();
-crate(site.collection);
+crate(site.shop);
 const byKey = mixes(site.mixes);
-shop(site.shop);
 events(site.posters || [], byKey);
 document.documentElement.dataset.siteReady = '1';

@@ -11,7 +11,7 @@ Secondary: record buyers browsing the Discogs shop, and listeners who come for t
 
 ## Product Purpose
 
-The DJ site of Souldatov (Artiom Soldatov), a vinyl DJ in Vilnius. It shows the sound (styles from the record collection, or from the mixes while the collection is private), plays the Mixcloud mixes, lists the records for sale on Discogs and the past events, and asks for one thing: book a DJ set.
+The DJ site of Souldatov (Artiom Soldatov), a vinyl DJ in Vilnius. It lets visitors dig through the records for sale on Discogs by style, plays the Mixcloud mixes, lists past events, and asks for one thing: book a DJ set. The personal record collection is deliberately not shown.
 
 ## Facts on hand
 

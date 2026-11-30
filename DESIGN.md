@@ -95,7 +95,7 @@ The site is a record bin you dig through, in a light, organic register the clien
 - **Marigold** also marks price stickers, the selection colour, the play glyph and the close.
 
 ### Neutral
-- **Sleeve** (#f5f0e6) is for reading surfaces only: the tracklist, the shop band, index cards. **Ink** (#1d1913) for text, rules and the filled button; **ink soft** (#3d3226) for secondary text, 7:1 on sleeve and over 4.5:1 on kraft.
+- **Sleeve** (#f5f0e6) is for reading surfaces only: the tracklist, index cards. **Ink** (#1d1913) for text, rules and the filled button; **ink soft** (#3d3226) for secondary text, 7:1 on sleeve and over 4.5:1 on kraft.
 
 ### Named Rules
 - **One stock per thing.** A divider, a card's tab and its compartment share one stock colour; colours never blend or gradient.
@@ -113,7 +113,7 @@ One family, Bricolage Grotesque, self-hosted (weight 200 to 800, width 75 to 100
 
 ## Layout
 
-Full-bleed sections on one gutter (16 to 56px). The crate fills the first screen under the name and runs off the right edge as a horizontal scroll of compartments, one per style, each 190 to 260px wide (64vw on a phone). Section spacing 72 to 140px. The mixes sit as a sticky cover beside the sleeve-back tracklist from 900px; below that, one column.
+Full-bleed sections on one gutter (16 to 56px). The crate (the records for sale) fills the first screen under the name and runs off the right edge as a horizontal scroll of compartments, one per style, each 190 to 260px wide (64vw on a phone). Section spacing 72 to 140px. The mixes sit as a sticky cover beside the sleeve-back tracklist from 900px; below that, one column.
 
 ## Elevation & Depth
 
@@ -134,7 +134,7 @@ Sleeves and cards have near-square corners (3 to 4px). Dividers and index tabs a
 
 ### Cards / Containers
 - **Index card:** sleeve paper with a stock-coloured tab cut above its top edge, year at display size, a small mix cover at its foot.
-- **Price sticker:** marigold circle, rotated 9 degrees, straightening on hover.
+- **Price sticker:** a circle on the front record of each compartment, marigold (sleeve paper on every fourth compartment's stock), rotated 9 degrees, straightening on hover.
 
 ## Do's and Don'ts
 

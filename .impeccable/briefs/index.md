@@ -3,8 +3,8 @@
 Mode: Persuade (book a DJ set) with Experience leanings (the records and mixes lead).
 Audience: promoters, bar and club owners, radio hosts, record buyers in Vilnius; they decide on taste.
 Action: Book a DJ set (mailto stand-in until the client gives an address); play a mix; buy a record on Discogs.
-Proof: the real Mixcloud archive (33 mixes since 2009), the real Discogs shop listings, real event names.
-Constraints: static page on GitHub Pages; data from data/site.json (nightly Action), live API fallback; the Discogs collection is private until a token is added, so styles come from mix tags meanwhile.
+Proof: the real Mixcloud archive (33 mixes since 2009), the real Discogs shop listings, which the crate is built from, real event names.
+Constraints: static page on GitHub Pages; data from data/site.json (nightly Action), live API fallback; the personal collection is never shown; the crate holds only records for sale.
 
 ## Direction contract
 

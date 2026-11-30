@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 /*
  * Pulls the site's data into data/site.json and the cover pictures into data/img/.
- *   - Discogs collection: style counts for the tag cloud, a few records per style, the newest covers
- *   - Discogs shop: records for sale (marketplace inventory)
+ *   - Discogs shop: every record for sale, with the styles of its release (the crate's dividers)
  *   - Mixcloud: the mixes on the account, plus the extra mixes listed in data/config.json
  *
  * Run: node scripts/fetch-data.mjs            (Node 18+; no packages)
- * Optional env: DISCOGS_TOKEN (a personal token from discogs.com/settings/developers: higher rate limit,
- * and it reads a private collection of the token's owner).
+ * Optional env: DISCOGS_TOKEN (a personal token from discogs.com/settings/developers: a higher rate limit).
  * The GitHub Action in .github/workflows/data.yml runs it every night and commits the result.
  */
 import { mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises';
@@ -56,54 +54,40 @@ async function saveImage(url) {
 
 const artistName = a => (a || []).map(x => x.name.replace(/ \(\d+\)$/, '')).join(', ');
 
-async function collection(user) {
-  const counts = {}, byStyle = {}, recent = [];
-  let page = 1, pages = 1, total = 0;
-  do {
-    const d = await discogs(`/users/${encodeURIComponent(user)}/collection/folders/0/releases?per_page=100&page=${page}&sort=added&sort_order=desc`);
-    pages = d.pagination.pages; total = d.pagination.items;
-    for (const rel of d.releases) {
-      const b = rel.basic_information || {};
-      const rec = { id: b.id, artist: artistName(b.artists), title: b.title, year: b.year || null,
-                    cover: b.cover_image || b.thumb || '', url: `https://www.discogs.com/release/${b.id}` };
-      if (recent.length < 48 && rec.cover) recent.push(rec);
-      for (const s of b.styles || []) {
-        counts[s] = (counts[s] || 0) + 1;
-        (byStyle[s] ||= []).length < 14 && rec.cover && byStyle[s].push(rec);
-      }
-    }
-    console.log(`collection page ${page}/${pages}`);
-  } while (++page <= pages);
+// release details per Discogs release id (styles, genres, full cover), kept between runs so the nightly
+// refresh only asks Discogs about records listed since the last one
+const CACHE = path.join(DATA, 'releases.json');
+const releases = JSON.parse(await readFile(CACHE, 'utf8').catch(() => '{}'));
 
-  const styles = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, config.maxTags || 40)
-    .map(([name, count]) => ({ name, count }));
-  for (const r of recent) r.cover = await saveImage(r.cover);
-  const records = {};
-  for (const s of styles) {
-    records[s.name] = [];
-    for (const r of byStyle[s.name] || []) records[s.name].push({ ...r, cover: await saveImage(r.cover) });
-  }
-  return { user, total, styles, records, recent };
+async function release(id) {
+  if (releases[id]) return releases[id];
+  const r = await discogs(`/releases/${id}`);
+  return (releases[id] = { styles: r.styles || [], genres: r.genres || [], cover: r.images?.[0]?.uri || '' });
 }
 
+// every record for sale, newest listing first, each with its release's styles
 async function shop(user) {
-  const d = await discogs(`/users/${encodeURIComponent(user)}/inventory?status=For%20Sale&per_page=${config.shopItems || 9}&sort=listed&sort_order=desc`);
   const items = [];
-  for (const l of d.listings) {
-    const rel = l.release || {};
-    let cover = rel.thumbnail || '';
-    try {   // the inventory only carries a 150px thumbnail; the release has the full cover
-      const full = await discogs(`/releases/${rel.id}`);
-      cover = full.images?.[0]?.uri || cover;
-    } catch {}
-    items.push({
-      artist: rel.artist || '', title: rel.title || '', format: rel.format || '', year: rel.year || null,
-      media: l.condition || '', sleeve: l.sleeve_condition || '',
-      price: l.price?.value ?? null, currency: l.price?.currency || '',
-      url: l.uri, cover: await saveImage(cover),
-    });
-  }
-  return { user, total: d.pagination.items, url: `https://www.discogs.com/seller/${encodeURIComponent(user)}/profile`, items };
+  let page = 1, pages = 1, total = 0;
+  do {
+    const d = await discogs(`/users/${encodeURIComponent(user)}/inventory?status=For%20Sale&per_page=100&page=${page}&sort=listed&sort_order=desc`);
+    pages = d.pagination.pages; total = d.pagination.items;
+    for (const l of d.listings) {
+      const rel = l.release || {};
+      let info = { styles: [], genres: [], cover: '' };
+      try { info = await release(rel.id); } catch (e) { console.warn('release', rel.id, e.message); }
+      items.push({
+        artist: (rel.artist || '').replace(/ \(\d+\)$/, ''), title: rel.title || '', format: rel.format || '', year: rel.year || null,
+        styles: info.styles, genres: info.genres,
+        media: l.condition || '', sleeve: l.sleeve_condition || '',
+        price: l.price?.value ?? null, currency: l.price?.currency || '',
+        url: l.uri, cover: await saveImage(info.cover || rel.thumbnail || ''),
+      });
+    }
+    console.log(`shop page ${page}/${pages}`);
+  } while (++page <= pages);
+  await writeFile(CACHE, JSON.stringify(releases));
+  return { user, total, url: `https://www.discogs.com/seller/${encodeURIComponent(user)}/profile`, items };
 }
 
 async function mixes(user, extraKeys) {
@@ -128,7 +112,6 @@ await mkdir(IMG, { recursive: true });
 const prev = await readFile(path.join(DATA, 'site.json'), 'utf8').then(JSON.parse).catch(() => ({}));
 const site = { updated: new Date().toISOString() };
 for (const [key, run] of [
-  ['collection', () => collection(config.discogs)],
   ['shop', () => shop(config.discogs)],
   ['mixes', () => mixes(config.mixcloud, config.extraMixes)],
 ]) {
