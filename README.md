@@ -24,7 +24,7 @@ While `data/site.json` is missing, `app.js` asks the Discogs and Mixcloud APIs s
 
 - `data/config.json`: the Discogs and Mixcloud usernames, the number of tags and shop items, and any mixes posted on other accounts (Radio Plato, Neringa FM).
 - `data/posters.json`: one entry per gig: `year`, `title`, `place`, `mix` (the Mixcloud key, e.g. `/souldatov/king-of-all-kings/`), `poster` (a path such as `posters/2019-34mag.jpg`) and an optional `link`.
-- The four mixes in `#mixes` are written in `index.html`. Change the `data-mix` keys and the titles there.
+- Every mix on the Mixcloud account appears in `#mixes` by itself; side B collects the Neringa FM radio shows.
 - The booking address: replace `booking@souldatov.example` in `index.html` (it appears three times).
 
 ## Design
