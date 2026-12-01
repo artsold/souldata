@@ -79,7 +79,7 @@ components:
 
 ## Logo
 
-`logo/souldatov.svg` (the **Plume** wordmark, chosen from three concepts made with the logo-design skill): "souldatov" on one line, in the manner of 1960s ballroom posters. Bagel Fat One outlines squeezed tall, flared at the foot, under a rolling top edge like rising smoke; the "v" pinched to a point so it never reads as "u"; smoothed into curves. Each letter carries its own sun-yellow and pink echo, drawn right to left so every echo separates a letter from its neighbour. No ground of its own: kraft at the top of the first screen and in the bar, ink in the footer; one-colour ink and cream versions for other grounds. The small mark is a single "s" in the same letter (favicon and app icons in `logo/icons/`). Usage rules: `logo/README.md`. On the first screen a slow turbulence moves the outline like smoke (off under reduced motion).
+`logo/souldatov.svg` (the **Haze cloud** logo, made with the make-logo skill): three rows of dots shrinking to the right like fog drifting off, beside "souldatov" on one line in tall Chango outlines, flared at the foot under a top of soft puffs, evenly spaced and smoothed into curves. One colour: ink on kraft (the bar and the first screen), cream on the ink footer. The dots alone are the small mark (favicon and app icons in `logo/icons/`, cream dots on an ink tile). Usage rules: `logo/README.md`. On the first screen a slow turbulence moves the outline like smoke (off under reduced motion).
 
 ## Overview
 
@@ -102,7 +102,7 @@ The site is a record bin you dig through, in a light, organic register the clien
 
 ## Typography
 
-Two faces, both self-hosted. **Bagel Fat One**, the logo's face, speaks loudly: section headings, divider tabs, price stickers, track positions, event years, the footer's place. **Bricolage Grotesque** carries everything people read: leads, body, buttons, captions.
+Two faces, both self-hosted. **Bagel Fat One** speaks loudly: section headings, divider tabs, price stickers, track positions, event years, the footer's place. **Bricolage Grotesque** carries everything people read: leads, body, buttons, captions.
 
 ### Hierarchy
 - **Name:** the logo itself, never set as text.

@@ -28,4 +28,4 @@ While `data/site.json` is missing, `app.js` asks the Discogs and Mixcloud APIs s
 
 ## Design
 
-The design system is written down in `DESIGN.md`: kraft board, sleeve paper, ink and divider stock; the one-line 1960s-poster logo and its icons in `logo/` (usage rules in `logo/README.md`); Bagel Fat One for the loud parts and Bricolage Grotesque for reading, both self-hosted in `fonts/` under the SIL Open Font License. Product facts are in `PRODUCT.md`.
+The design system is written down in `DESIGN.md`: kraft board, sleeve paper, ink and divider stock; the one-colour Haze cloud logo (dots of fog and the word on one line) and its icons in `logo/` (usage rules in `logo/README.md`); Bagel Fat One for the loud parts and Bricolage Grotesque for reading, both self-hosted in `fonts/` under the SIL Open Font License. Product facts are in `PRODUCT.md`.

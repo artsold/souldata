@@ -26,8 +26,8 @@
   --tab-moss: #3f6b3a; --tab-cobalt: #2747a6; --tab-tomato: #c23b20; --tab-teal: #1b7b76;
   --tab-marigold: #eaa922; --tab-pink: #ec86a9; --tab-sky: #8fbfe3; --tab-lime: #c4d24a;
   --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
-  --poster: "Bagel Fat One", "Bricolage Grotesque", sans-serif;   /* the wordmark's face */
-  --sun: #f4cf3f; --cream: #f5efe1;   /* the wordmark's echo and fill */
+  --poster: "Bagel Fat One", "Bricolage Grotesque", sans-serif;
+  --sun: #f4cf3f; --cream: #f5efe1;
   --text: "Bricolage Grotesque", system-ui, sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
   --gut: clamp(16px, 4vw, 56px);
@@ -96,22 +96,23 @@ p { margin: 0; }
 
 /* ---------------------------------------------------------------- the crate: the gig poster and the bin */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.lg-pink { fill: var(--tab-pink); } .lg-sun { fill: var(--sun); } .lg-cream { fill: var(--cream); }
+#lg { fill: currentColor; }
 .smoke { filter: url(#smoke); }
 @media (prefers-reduced-motion: reduce) { .smoke { filter: none; } }
-/* the wordmark, on its own: no ground, the echoes carry its edge */
-.mark { display: block; line-height: 0; }
-.mark svg { display: block; height: 46px; width: auto; overflow: visible; }
-.mark--foot svg { height: 72px; }
+/* the logo, one colour: ink on kraft, cream on the ink footer */
+.mark { display: block; line-height: 0; color: var(--ink); }
+.mark--foot { color: var(--cream); }
+.mark svg { display: block; height: 38px; width: auto; overflow: visible; }
+.mark--foot svg { height: 60px; }
 
 .crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
-.logo { margin: 0 0 0 -0.6%; line-height: 0; }
-.logo svg { display: block; height: min(34svh, 30vw); width: auto; max-width: 100%; overflow: visible; }
+.logo { margin: 0; line-height: 0; color: var(--ink); }
+.logo svg { display: block; height: min(30svh, 22vw); width: auto; max-width: 100%; overflow: visible; }
 .crate__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
 .crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; }
 .crate__lead strong { font-weight: 700; }
 .crate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 640px) { .mark svg { height: 34px; } .logo svg { height: auto; width: 100%; } }
+@media (max-width: 640px) { .mark svg { height: 28px; } .logo svg { height: auto; width: 100%; } }
 
 /* the bin: one compartment per style, side by side, each behind its own divider tab */
 .bin { margin-top: auto; padding-top: 6px; }
