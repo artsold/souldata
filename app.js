@@ -3,7 +3,8 @@
  * Discogs for the shop as it is now, so a record listed, sold or repriced shows on the next visit.
  * While that file is missing it asks the Discogs and Mixcloud APIs for everything.
  */
-const CONFIG = { discogs: 'souldatov', mixcloud: 'souldatov', maxTags: 16 };
+// shopApi: the Worker in worker/discogs.js, which holds the Discogs key (Discogs no longer shows a shop without one)
+const CONFIG = { discogs: 'souldatov', mixcloud: 'souldatov', maxTags: 16, shopApi: 'https://souldatov-discogs.artiom-soldatov.workers.dev' };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,14 +20,14 @@ const fmt = n => n.toLocaleString('en-GB');
 const live = {
   // the shop as it is now: one inventory request per 100 listings. Styles and saved covers come from the
   // nightly snapshot (matched by listing) and data/releases.json (by release); only a release neither knows
-  // is asked about, a few at most, so a visitor stays well inside Discogs's 25 requests a minute.
+  // is asked about, a few at most, and the Worker keeps answers for two minutes.
   async shop(user, snap) {
     const known = new Map((snap?.items || []).map(it => [it.url, it]));
     const cache = await getJSON('data/releases.json').catch(() => ({}));
     const listings = [];
     let page = 1, pages = 1, total = 0;
     do {
-      const d = await getJSON(`https://api.discogs.com/users/${encodeURIComponent(user)}/inventory?status=For%20Sale&per_page=100&page=${page}&sort=listed&sort_order=desc`);
+      const d = await getJSON(`${CONFIG.shopApi}/inventory?page=${page}`);
       pages = d.pagination.pages; total = d.pagination.items; listings.push(...d.listings);
     } while (++page <= Math.min(pages, 5));
     let asks = 0;
@@ -36,7 +37,7 @@ const live = {
       let info = cache[rel.id];
       if (!old && !info && asks < 6) {
         asks++;
-        info = await getJSON(`https://api.discogs.com/releases/${rel.id}`)
+        info = await getJSON(`${CONFIG.shopApi}/releases/${rel.id}`)
           .then(r => ({ styles: r.styles || [], genres: r.genres || [], cover: r.images?.[0]?.uri || '' })).catch(() => null);
       }
       items.push({
