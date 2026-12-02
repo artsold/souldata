@@ -107,7 +107,7 @@ p { margin: 0; }
 
 .crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
 .logo { margin: 0; line-height: 0; color: var(--ink); }
-.logo svg { display: block; height: min(30svh, 22vw); width: auto; max-width: 100%; overflow: visible; }
+.logo svg { display: block; height: min(28svh, 18vw); width: auto; max-width: 100%; overflow: visible; }
 .crate__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
 .crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; }
 .crate__lead strong { font-weight: 700; }
