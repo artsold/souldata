@@ -18,7 +18,6 @@ const IMG = path.join(DATA, 'img');
 const config = JSON.parse(await readFile(path.join(DATA, 'config.json'), 'utf8'));
 const UA = 'SouldatovSite/1.0 +https://github.com/artsold/souldata';
 const TOKEN = process.env.DISCOGS_TOKEN || '';
-const SHOP_API = process.env.SHOP_API || 'https://souldatov-discogs.artiom-soldatov.workers.dev';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -35,12 +34,7 @@ async function getJSON(url, headers = {}) {
 function discogs(pathAndQuery) {
   const headers = TOKEN ? { Authorization: `Discogs token=${TOKEN}` } : {};
   // 25 requests a minute without a token, 60 with one
-  // without a key of its own, ask the site's Worker (worker/discogs.js), which holds one: Discogs shows no shop without a key
-  if (!TOKEN) {
-    const [p, q] = pathAndQuery.split('?'), page = new URLSearchParams(q || '').get('page') || '1';
-    const via = p.startsWith('/releases/') ? p : `/inventory?page=${page}`;
-    return sleep(1100).then(() => getJSON(`${SHOP_API}${via}`));
-  }
+  if (!TOKEN) throw new Error('DISCOGS_TOKEN is not set: Discogs shows a shop only to requests with a key');
   return sleep(1100).then(() => getJSON(`https://api.discogs.com${pathAndQuery}`, headers));
 }
 

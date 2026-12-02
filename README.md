@@ -11,17 +11,16 @@ One static page (`index.html`, `site.css`, `app.js`, no build step) built as a r
 `scripts/fetch-data.mjs` writes `data/site.json`, saves the covers in `data/img/` and keeps each listed release's styles in `data/releases.json`, so a nightly run only asks Discogs about records listed since the last one. Nothing needs installing: it runs on Node 18 or newer.
 
 ```bash
-node scripts/fetch-data.mjs                  # the shop through the Worker
-DISCOGS_TOKEN=xxxx node scripts/fetch-data.mjs   # straight to Discogs with your own key instead of the Worker
+DISCOGS_TOKEN=xxxx node scripts/fetch-data.mjs   # needs your Discogs key
 ```
 
-The GitHub Action in `.github/workflows/data.yml` runs it every 15 minutes and commits the result. To start it by hand, open the Actions tab and run "Refresh Discogs and Mixcloud data". If you want the token, add it as a repository secret named `DISCOGS_TOKEN` (create one at discogs.com/settings/developers).
+The GitHub Action in `.github/workflows/data.yml` runs it every 15 minutes and commits the result.
 
-The page draws the crate from `data/site.json` at once, then asks for the shop as it is now and redraws it if anything changed: a record listed, sold or repriced on Discogs shows on the next visit (within two minutes). Discogs shows a shop only to requests with a key, and a key can't sit in a public page, so the page asks a small Cloudflare Worker that holds it: `worker/discogs.js`, deployed as `souldatov-discogs` at `https://souldatov-discogs.artiom-soldatov.workers.dev`. It answers only for this shop, only with what a buyer sees on Discogs, and keeps answers for two minutes. Styles come from the snapshot and `data/releases.json`; only a release neither knows is looked up (at most six per visit), and its cover loads from Discogs until the nightly run saves it. If the Worker doesn't answer, the snapshot stays.
+Discogs shows a shop only to requests with a key, and a key can't sit in a public page, so the shop comes only from `data/site.json`: a record listed, sold or repriced on Discogs shows on the site within about 15 to 20 minutes (GitHub sometimes starts scheduled runs late). To refresh at once, open the Actions tab and run "Refresh Discogs and Mixcloud data".
 
-**The key:** create a personal access token at discogs.com/settings/developers, then in the Cloudflare dashboard open Workers & Pages, `souldatov-discogs`, Settings, Variables and Secrets, and add a **Secret** named `DISCOGS_TOKEN`. The nightly script uses the same Worker when the repository has no `DISCOGS_TOKEN` secret of its own.
+**The key:** a personal access token from discogs.com/settings/developers, saved as the repository secret `DISCOGS_TOKEN` (Settings, Secrets and variables, Actions). The schedule runs from `master`, the default branch; the run checks out and updates `gh-pages`, the branch GitHub Pages serves.
 
-While `data/site.json` is missing, `app.js` asks the Discogs and Mixcloud APIs for everything. That works, but it is slower, and Discogs only allows 25 requests a minute without a token.
+While `data/site.json` is missing, `app.js` asks the Mixcloud API for the mixes; the crate stays empty until the first run.
 
 ## What to edit
 

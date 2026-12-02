@@ -1,10 +1,9 @@
 /*
- * Souldatov: fills the page from data/site.json (written nightly by scripts/fetch-data.mjs), then asks
- * Discogs for the shop as it is now, so a record listed, sold or repriced shows on the next visit.
- * While that file is missing it asks the Discogs and Mixcloud APIs for everything.
+ * Souldatov: fills the page from data/site.json, which scripts/fetch-data.mjs rewrites every 15 minutes
+ * (Discogs shows a shop only to requests with a key, so the shop comes only from that file).
+ * While that file is missing it asks the Mixcloud API for the mixes.
  */
-// shopApi: the Worker in worker/discogs.js, which holds the Discogs key (Discogs no longer shows a shop without one)
-const CONFIG = { discogs: 'souldatov', mixcloud: 'souldatov', maxTags: 16, shopApi: 'https://souldatov-discogs.artiom-soldatov.workers.dev' };
+const CONFIG = { discogs: 'souldatov', mixcloud: 'souldatov', maxTags: 16 };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,39 +15,8 @@ const el = (tag, props = {}, kids = []) => {
 const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); });
 const fmt = n => n.toLocaleString('en-GB');
 
-/* ------------------------------------------------------------ data: the nightly file, else the APIs */
+/* ------------------------------------------------------------ data: the file, else the Mixcloud API */
 const live = {
-  // the shop as it is now: one inventory request per 100 listings. Styles and saved covers come from the
-  // nightly snapshot (matched by listing) and data/releases.json (by release); only a release neither knows
-  // is asked about, a few at most, and the Worker keeps answers for two minutes.
-  async shop(user, snap) {
-    const known = new Map((snap?.items || []).map(it => [it.url, it]));
-    const cache = await getJSON('data/releases.json').catch(() => ({}));
-    const listings = [];
-    let page = 1, pages = 1, total = 0;
-    do {
-      const d = await getJSON(`${CONFIG.shopApi}/inventory?page=${page}`);
-      pages = d.pagination.pages; total = d.pagination.items; listings.push(...d.listings);
-    } while (++page <= Math.min(pages, 5));
-    let asks = 0;
-    const items = [];
-    for (const l of listings) {
-      const rel = l.release || {}, old = known.get(l.uri);
-      let info = cache[rel.id];
-      if (!old && !info && asks < 6) {
-        asks++;
-        info = await getJSON(`${CONFIG.shopApi}/releases/${rel.id}`)
-          .then(r => ({ styles: r.styles || [], genres: r.genres || [], cover: r.images?.[0]?.uri || '' })).catch(() => null);
-      }
-      items.push({
-        artist: (rel.artist || '').replace(/ \(\d+\)$/, ''), title: rel.title || '', format: rel.format || '', year: rel.year || null,
-        styles: old?.styles || info?.styles || [], genres: old?.genres || info?.genres || [],
-        media: l.condition || '', sleeve: l.sleeve_condition || '', price: l.price?.value ?? null, currency: l.price?.currency || '',
-        url: l.uri, cover: old?.cover || info?.cover || rel.thumbnail || '',
-      });
-    }
-    return { user, total, url: `https://www.discogs.com/seller/${encodeURIComponent(user)}/profile`, items };
-  },
   async mixes(user, keys) {
     const own = await getJSON(`https://api.mixcloud.com/${encodeURIComponent(user)}/cloudcasts/?limit=100`).then(d => d.data).catch(() => []);
     const list = [...own];
@@ -65,10 +33,8 @@ const live = {
 
 async function loadData() {
   const site = await getJSON('data/site.json').catch(() => ({}));
-  site.fromFile = { shop: !!site.shop };
   const mixKeys = $$('[data-mix]').map(n => n.dataset.mix);
   const jobs = [
-    ['shop', () => live.shop(CONFIG.discogs)],
     ['mixes', () => live.mixes(CONFIG.mixcloud, mixKeys)],
   ];
   await Promise.all(jobs.map(async ([k, run]) => {
@@ -266,11 +232,6 @@ function events(list, byKey) {
 /* ------------------------------------------------------------ go */
 const site = await loadData();
 crate(site.shop);
-// then the shop as it is now; redrawn only when a listing or a price changed, and kept as it is if Discogs doesn't answer
-const sig = shop => (shop?.items || []).map(it => `${it.url} ${it.price}`).join('|');
-if (site.fromFile?.shop) live.shop(CONFIG.discogs, site.shop)
-  .then(now => { if (now.items.length && sig(now) !== sig(site.shop)) { site.shop = now; crate(now); } })
-  .catch(e => console.warn('shop', e));
 const byKey = mixes(site.mixes);
 events(site.posters || [], byKey);
 document.documentElement.dataset.siteReady = '1';
