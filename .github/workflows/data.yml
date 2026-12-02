@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: gh-pages   # the branch GitHub Pages serves dj.souldatov.com from
       - uses: actions/setup-node@v4
         with:
           node-version: 22
