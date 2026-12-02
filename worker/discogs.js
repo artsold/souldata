@@ -13,10 +13,13 @@ const json = (body, status = 200, maxAge = 0) => new Response(JSON.stringify(bod
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}`, ...CORS } });
 
 async function discogs(path, env) {
-  const r = await fetch(`https://api.discogs.com${path}`, { headers: { 'User-Agent': UA, Authorization: `Discogs token=${env.DISCOGS_TOKEN}` } });
+  const r = await fetch(`https://api.discogs.com${path}`, { headers: { 'User-Agent': UA, Authorization: `Discogs token=${token(env)}` } });
   if (!r.ok) throw Object.assign(new Error(`Discogs ${r.status}`), { status: r.status });
   return r.json();
 }
+
+// the key: secret DISCOGS_TOKEN (also read under the name it was first saved with)
+const token = env => env.DISCOGS_TOKEN || env['Discogs-token'] || '';
 
 const memo = new Map();
 
@@ -48,7 +51,7 @@ export default {
     for (const [re, maxAge, run] of routes) {
       const m = url.pathname.match(re);
       if (!m) continue;
-      if (!env.DISCOGS_TOKEN) return json({ message: 'DISCOGS_TOKEN is not set on this Worker' }, 503);
+      if (!token(env)) return json({ message: 'DISCOGS_TOKEN is not set on this Worker' }, 503);
       // kept in this Worker's memory (the Cache API does nothing on workers.dev), so a busy minute costs Discogs one request
       const key = `${url.pathname}?${url.searchParams.get('page') || ''}`, hit = memo.get(key);
       if (hit && Date.now() - hit.at < maxAge * 1000) return json(hit.body, 200, maxAge);
