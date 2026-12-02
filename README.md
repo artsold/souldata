@@ -17,7 +17,9 @@ DISCOGS_TOKEN=xxxx node scripts/fetch-data.mjs   # faster (a higher Discogs rate
 
 The GitHub Action in `.github/workflows/data.yml` runs it every night and commits the result. To start it by hand, open the Actions tab and run "Refresh Discogs and Mixcloud data". If you want the token, add it as a repository secret named `DISCOGS_TOKEN` (create one at discogs.com/settings/developers).
 
-While `data/site.json` is missing, `app.js` asks the Discogs and Mixcloud APIs straight from the browser. That works, but it is slower, and Discogs only allows 25 requests a minute without a token.
+The page draws the crate from `data/site.json` at once, then asks Discogs for the shop as it is now (one request per 100 listings) and redraws it if anything changed. A record listed, sold or repriced on Discogs shows on the next visit, without waiting for the nightly run. Styles come from the snapshot and `data/releases.json`; only a release neither knows is looked up from the browser (at most six per visit), and its cover loads from Discogs until the nightly run saves it. If Discogs doesn't answer, the snapshot stays.
+
+While `data/site.json` is missing, `app.js` asks the Discogs and Mixcloud APIs for everything. That works, but it is slower, and Discogs only allows 25 requests a minute without a token.
 
 ## What to edit
 
