@@ -14,7 +14,10 @@ const json = (body, status = 200, maxAge = 0) => new Response(JSON.stringify(bod
 
 async function discogs(path, env) {
   const r = await fetch(`https://api.discogs.com${path}`, { headers: { 'User-Agent': UA, Authorization: `Discogs token=${token(env)}` } });
-  if (!r.ok) throw Object.assign(new Error(`Discogs ${r.status}`), { status: r.status });
+  if (!r.ok) {
+    const h = ['retry-after', 'x-discogs-ratelimit', 'x-discogs-ratelimit-remaining'].map(k => r.headers.get(k) && `${k}: ${r.headers.get(k)}`).filter(Boolean);
+    throw Object.assign(new Error(`Discogs ${r.status}${h.length ? ` (${h.join(', ')})` : ''}: ${(await r.text()).slice(0, 120)}`), { status: r.status });
+  }
   return r.json();
 }
 
