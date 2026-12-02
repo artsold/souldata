@@ -15,7 +15,7 @@ node scripts/fetch-data.mjs                  # the shop through the Worker
 DISCOGS_TOKEN=xxxx node scripts/fetch-data.mjs   # straight to Discogs with your own key instead of the Worker
 ```
 
-The GitHub Action in `.github/workflows/data.yml` runs it every night and commits the result. To start it by hand, open the Actions tab and run "Refresh Discogs and Mixcloud data". If you want the token, add it as a repository secret named `DISCOGS_TOKEN` (create one at discogs.com/settings/developers).
+The GitHub Action in `.github/workflows/data.yml` runs it every 15 minutes and commits the result. To start it by hand, open the Actions tab and run "Refresh Discogs and Mixcloud data". If you want the token, add it as a repository secret named `DISCOGS_TOKEN` (create one at discogs.com/settings/developers).
 
 The page draws the crate from `data/site.json` at once, then asks for the shop as it is now and redraws it if anything changed: a record listed, sold or repriced on Discogs shows on the next visit (within two minutes). Discogs shows a shop only to requests with a key, and a key can't sit in a public page, so the page asks a small Cloudflare Worker that holds it: `worker/discogs.js`, deployed as `souldatov-discogs` at `https://souldatov-discogs.artiom-soldatov.workers.dev`. It answers only for this shop, only with what a buyer sees on Discogs, and keeps answers for two minutes. Styles come from the snapshot and `data/releases.json`; only a release neither knows is looked up (at most six per visit), and its cover loads from Discogs until the nightly run saves it. If the Worker doesn't answer, the snapshot stays.
 
