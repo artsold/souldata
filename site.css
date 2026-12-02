@@ -1,0 +1,271 @@
+/* Souldatov: the crate. Kraft board, sleeve paper, ink, and divider tabs cut from coloured card stock. */
+
+/* Bricolage Grotesque (SIL OFL, fonts/OFL-bricolage-grotesque.txt), self-hosted: weight and width axes */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800; font-stretch: 75% 100%;
+  src: url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; font-weight: 200 800; font-stretch: 75% 100%;
+  src: url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Bagel Fat One (SIL OFL, fonts/OFL-bagel-fat-one.txt): the wordmark's face, for headings, dividers, stickers and years */
+@font-face { font-family: "Bagel Fat One"; font-style: normal; font-display: swap; font-weight: 400;
+  src: url(fonts/bagel-fat-one-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bagel Fat One"; font-style: normal; font-display: swap; font-weight: 400;
+  src: url(fonts/bagel-fat-one-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --kraft: #c9a473;          /* the bin's board: the page's main field */
+  --kraft-deep: #a98252;     /* the bin's walls, in shade */
+  --kraft-edge: #8c6a40;
+  --sleeve: #f5f0e6;         /* paper of an inner sleeve: reading surfaces */
+  --ink: #1d1913;
+  --ink-soft: #3d3226;       /* secondary text on kraft and sleeve (>= 7:1 on sleeve, >= 4.5:1 on kraft) */
+  --tab-moss: #3f6b3a; --tab-cobalt: #2747a6; --tab-tomato: #c23b20; --tab-teal: #1b7b76;
+  --tab-marigold: #eaa922; --tab-pink: #ec86a9; --tab-sky: #8fbfe3; --tab-lime: #c4d24a;
+  --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --poster: "Bagel Fat One", "Bricolage Grotesque", sans-serif;
+  --sun: #f4cf3f; --cream: #f5efe1;
+  --text: "Bricolage Grotesque", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --gut: clamp(16px, 4vw, 56px);
+  --r: 6px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; scrollbar-color: var(--kraft-edge) var(--sleeve); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--kraft); color: var(--ink);
+  font: 400 17px/1.55 var(--text);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  /* the board's own fibre: a fine noise in the kraft, drawn once */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--tab-marigold); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 760; line-height: .95; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--ink); color: var(--sleeve); border-radius: var(--r); }
+.skip:focus { top: 12px; }
+
+/* ---------------------------------------------------------------- buttons and links */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; border: 2px solid var(--ink); font: 650 16px/1.1 var(--text); text-decoration: none; cursor: pointer;
+  transition: transform .35s var(--ease), background-color .2s, color .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--ink { background: var(--ink); color: var(--sleeve); }
+.btn--ink:hover { background: #000; }
+.btn--play { background: var(--sleeve); color: var(--ink); padding-left: 8px; min-height: 60px; }
+.btn--play span { display: grid; gap: 2px; text-align: left; }
+.btn--play small { font-weight: 400; font-size: 13px; color: var(--ink-soft); max-width: 26ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn--play .disc { width: 44px; height: 44px; flex: none; }
+.btn--play .disc circle { fill: var(--ink); }
+.btn--play .disc path { fill: var(--tab-marigold); }
+.btn--play:hover .disc { animation: spin 1.6s linear infinite; }
+.btn--big { min-height: 64px; padding: 0 34px; font-size: 20px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.link { font-weight: 650; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+.link:hover { text-decoration-color: currentColor; }
+
+/* ---------------------------------------------------------------- top bar */
+.top {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px;
+  padding: 14px var(--gut); background: var(--kraft); border-bottom: 2px solid var(--ink);
+}
+.wordmark { font: 800 32px/1 var(--display); font-stretch: 92%; letter-spacing: -0.02em; text-decoration: none; }
+.top__nav { display: flex; gap: 22px; margin-left: auto; font-weight: 600; }
+.top__nav a { text-decoration: none; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .35s var(--ease); }
+.top__nav a:hover { background-size: 100% 2px; }
+@media (max-width: 760px) {
+  .top { gap: 4px 12px; flex-wrap: wrap; padding-bottom: 4px; }
+  .top__nav { order: 3; width: 100%; margin-left: 0; gap: 22px; font-size: 16px; }
+  .top__nav a { padding: 12px 0; }
+  .top__book { margin-left: auto; min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .wordmark { font-size: 28px; }
+}
+
+/* ---------------------------------------------------------------- the crate: the gig poster and the bin */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+#lg { fill: currentColor; }
+.smoke { filter: url(#smoke); }
+@media (prefers-reduced-motion: reduce) { .smoke { filter: none; } }
+/* the logo, one colour: ink on kraft, cream on the ink footer */
+.mark { display: block; line-height: 0; color: var(--ink); }
+.mark--foot { color: var(--cream); }
+.mark svg { display: block; height: 38px; width: auto; overflow: visible; }
+.mark--foot svg { height: 60px; }
+
+.crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
+.logo { margin: 0; line-height: 0; color: var(--ink); }
+.logo svg { display: block; height: min(28svh, 18vw); width: auto; max-width: 100%; overflow: visible; }
+.crate__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; }
+.crate__lead strong { font-weight: 700; }
+.crate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 640px) { .mark svg { height: 28px; } .logo svg { height: auto; width: 100%; } }
+
+/* the bin: one compartment per style, side by side, each behind its own divider tab */
+.bin { margin-top: auto; padding-top: 6px; }
+.bin__row {
+  display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: thin;
+  margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut);
+}
+.bay { --w: clamp(190px, 17vw, 260px); flex: none; width: var(--w); scroll-snap-align: start; display: flex; flex-direction: column; }
+.bay + .bay { margin-left: 10px; }
+
+/* the divider: card stock cut with a tab; the more records behind it, the taller it stands */
+.tab {
+  --h: 48px; position: relative; z-index: 1; align-self: flex-start; height: var(--h); min-width: 78%; max-width: 100%;
+  padding: 10px 16px 0; border: 0; cursor: pointer; text-align: left;
+  border-radius: 14px 14px 0 0; background: var(--c); color: var(--on);
+  font: 400 var(--fs, 17px)/1 var(--poster); letter-spacing: 0;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: auto;
+  transition: translate .45s var(--ease);
+}
+.bay:nth-child(even) .tab { align-self: flex-end; }
+.tab small { font: 600 12px/1.25 var(--text); opacity: .85; margin-top: 2px; }
+.tab:hover { translate: 0 -5px; }
+.tab:focus-visible { outline-offset: -6px; outline-color: currentColor; }
+
+/* the stack: the front sleeve whole, the next ones' top edges behind it */
+.stack { position: relative; height: calc(var(--w) * 1.04); margin-top: -2px; background: var(--c); border-radius: 0 0 0 0; }
+.stack__in { position: absolute; inset: 12px 10px 0; }
+.rec {
+  position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; transform-origin: 50% 100%;
+  translate: 0 calc(var(--k) * var(--fan, -12px)); scale: calc(1 - var(--k) * .035);
+  z-index: calc(20 - var(--k)); transition: translate .55s var(--ease), scale .55s var(--ease), rotate .55s var(--ease), filter .4s;
+  filter: brightness(calc(1 - var(--k) * .09));
+}
+.rec a, .rec span { display: block; height: 100%; border-radius: 3px; overflow: hidden; background: var(--sleeve); box-shadow: 0 -1px 0 rgba(255,255,255,.35) inset, 0 -6px 14px -8px rgba(0,0,0,.55); }
+.rec img { width: 100%; height: 100%; object-fit: cover; }
+.rec[data-k="0"] a:hover img { scale: 1.03; }
+.rec img { transition: scale .5s var(--ease); }
+/* the price sticker on the front record of every compartment */
+.rec .rec__sticker {
+  position: absolute; right: -8px; top: -10px; z-index: 2; width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center; overflow: visible; background: var(--tab-marigold); color: var(--ink); rotate: 9deg; pointer-events: none;
+  font: 400 16px/1 var(--poster); box-shadow: 0 6px 12px -6px rgba(0,0,0,.45); transition: rotate .5s var(--ease);
+}
+.bay:nth-child(4n+2) .rec .rec__sticker { background: var(--sleeve); }
+.bay:hover .rec .rec__sticker { rotate: -4deg; }
+.rec.is-flipping .rec__sticker { opacity: 0; }
+/* pulling the front record forward to flip past it */
+.rec.is-flipping { rotate: x -78deg; translate: 0 18px; filter: brightness(.7); }
+.bay:hover .rec { translate: 0 calc(var(--k) * -22px); }
+/* the bin's front board in front of every compartment, with a hand-hold */
+.bin__front {
+  position: relative; z-index: 30; height: clamp(60px, 6vw, 84px); margin: -34px calc(var(--gut) * -1) 0; padding-inline: var(--gut);
+  background: var(--kraft-deep); border-top: 2px solid var(--kraft-edge); box-shadow: 0 -16px 26px -14px rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.bin__caption { font-weight: 600; font-size: 15px; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bin__all { flex: none; padding: 12px 0; }
+@media (prefers-reduced-motion: reduce) { .rec, .tab, .btn { transition: none; } .btn--play:hover .disc { animation: none; } }
+@media (max-width: 640px) {
+  .bay { --w: 64vw; }
+  .bin { margin-top: 8px; }
+  .tab { font-size: 15px !important; padding: 9px 12px 0; }
+  .bin__front { margin-top: -28px; }
+  .bin__caption { white-space: normal; font-size: 14px; }
+  .bin__front { flex-wrap: wrap; height: auto; padding-block: 12px; gap: 0 16px; }
+}
+
+/* ---------------------------------------------------------------- mixes: the back of a sleeve */
+.mixes { padding: clamp(72px, 10vw, 140px) var(--gut); }
+.band { position: relative; background: var(--tab-moss); margin-block: 72px; }
+.band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; height: 48px; background-repeat: repeat-x; background-size: 640px 48px; }
+.band::before { bottom: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48'%3E%3Cpath d='M0 48V30C80 30 80 6 160 6s80 24 160 24 80-24 160-24 80 24 160 24v18z' fill='%233f6b3a'/%3E%3C/svg%3E"); }
+.band::after { top: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 48'%3E%3Cpath d='M0 0v18c80 0 80 24 160 24s80-24 160-24 80 24 160 24 80-24 160-24V0z' fill='%233f6b3a'/%3E%3C/svg%3E"); }
+.mixes__sleeve { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.mixes__cover { position: sticky; top: 96px; margin: 0; aspect-ratio: 1; }
+.mixes__cover img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 50px -24px rgba(0,0,0,.55); background: var(--kraft-deep); }
+/* the record inside the sleeve, drawn in its own grooves; it slides out while a mix is chosen */
+.mixes__disc {
+  position: absolute; inset: 3%; z-index: 1; border-radius: 50%;
+  /* drawn flat: the black disc, its marigold centre label and spindle hole */
+  background: radial-gradient(circle, var(--kraft) 0 2.2%, var(--tab-marigold) 2.4% 17%, var(--ink) 17.2%);
+  box-shadow: 0 20px 40px -20px rgba(0,0,0,.6);
+  transform: translateX(var(--out, 18%)) rotate(var(--turn, 0deg));
+  transition: transform 1.1s var(--ease);
+}
+.mixes__sleeve.is-out .mixes__disc { --out: 40%; --turn: 160deg; }
+.mixes__back { background: var(--sleeve); border-radius: 4px; padding: clamp(24px, 4vw, 56px); box-shadow: 0 30px 50px -30px rgba(0,0,0,.45); }
+.mixes h2, .events h2 { font: 400 clamp(46px, 6.4vw, 92px)/.95 var(--poster); letter-spacing: -0.01em; }
+.mixes__lead { margin: 18px 0 32px; font-size: 19px; max-width: 46ch; color: var(--ink-soft); }
+.side { margin-bottom: 28px; }
+.side h3 { font: 700 15px/1 var(--text); letter-spacing: 0; margin-bottom: 6px; color: var(--ink-soft); }
+.tracks { list-style: none; margin: 0; padding: 0; }
+.track { display: grid; grid-template-columns: 36px 48px minmax(0, 1fr) auto 48px; gap: 4px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); }
+.track__pos { font: 400 15px/1 var(--poster); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.track__art { width: 48px; height: 48px; border-radius: 3px; object-fit: cover; background: var(--kraft); }
+.track__name { font-weight: 600; line-height: 1.3; }
+.track__name small { display: block; font-weight: 400; font-size: 14px; color: var(--ink-soft); }
+.track__len { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 15px; }
+.track__play { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, color .2s, transform .35s var(--ease); }
+.track__play svg { width: 14px; height: 14px; fill: currentColor; margin-left: 2px; }
+.track__play:hover, .track.is-playing .track__play { background: var(--ink); color: var(--tab-marigold); }
+.track:hover .track__name { text-decoration: underline; text-decoration-thickness: 1.5px; }
+.side--more .track:nth-child(n+7) { display: none; }
+.side--more.is-open .track:nth-child(n+7) { display: grid; }
+.more { margin-top: 12px; background: none; border: 0; padding: 10px 0; font: 650 16px/1 var(--text); color: var(--ink); text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+@media (max-width: 900px) {
+  .mixes__sleeve { grid-template-columns: 1fr; }
+  .mixes__cover { position: relative; top: 0; width: min(72%, 400px); }
+  .side--more .track:nth-child(n+4) { display: none; }
+  .side--more.is-open .track:nth-child(n+4) { display: grid; }
+  .track { grid-template-columns: 30px 44px minmax(0, 1fr) 44px; }
+  .track__art { width: 44px; height: 44px; }
+  .track__len { display: none; }
+}
+
+/* ---------------------------------------------------------------- events: a card file */
+.events { padding: clamp(72px, 10vw, 140px) var(--gut); }
+.events h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.cards { gap: 22px; }
+.card {
+  display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; height: 100%; padding: 14px 14px 18px; border-radius: 6px;
+  background: var(--c); color: var(--on); text-decoration: none; box-shadow: 0 16px 26px -20px rgba(0,0,0,.6);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.card:hover { transform: translateY(-4px) rotate(-.8deg); box-shadow: 0 26px 34px -20px rgba(0,0,0,.6); }
+.card__art { aspect-ratio: 1; border-radius: 3px; overflow: hidden; background: rgba(0,0,0,.15); }
+.card__art img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease); }
+.card:hover .card__art img { scale: 1.04; }
+.card__year { font: 400 46px/.95 var(--poster); padding-inline: 4px; }
+.card__name { font-weight: 650; font-size: 18px; line-height: 1.25; padding-inline: 4px; }
+.card__place { font-size: 15px; padding-inline: 4px; opacity: .9; }
+@media (max-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .card__year { font-size: 34px; } .card__name { font-size: 16px; } }
+
+/* ---------------------------------------------------------------- the close */
+.book { padding: 0 var(--gut) clamp(72px, 10vw, 140px); }
+.book__tab { position: relative; background: var(--tab-marigold); border-radius: 0 28px 6px 6px; padding: clamp(36px, 6vw, 88px); margin-top: 64px; }
+.book__tab::before { content: ""; position: absolute; left: 0; bottom: 100%; width: min(44%, 420px); height: 56px; background: var(--tab-marigold); border-radius: 22px 22px 0 0; }
+.book h2 { font: 400 clamp(52px, 9vw, 136px)/.92 var(--poster); letter-spacing: -0.01em; margin-bottom: 20px; }
+.book p { font-size: clamp(18px, 1.6vw, 22px); max-width: 44ch; margin-bottom: 32px; }
+
+/* ---------------------------------------------------------------- footer and the deck */
+.foot { padding: 40px var(--gut) 44px; background: var(--ink); color: var(--cream); display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: center; }
+.foot a:focus-visible { outline-color: var(--cream); }
+.badge--foot { --h: 92px; }
+.foot__where { font: 400 30px/1 var(--poster); }
+.foot__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600; }
+.foot__links a { display: inline-block; padding: 10px 0; }
+.foot__note { width: 100%; font-size: 14px; color: color-mix(in oklab, var(--cream) 72%, var(--ink)); }
+.deck { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 8px var(--gut); background: var(--ink); }
+.deck[hidden] { display: none; }
+.deck iframe { flex: 1; height: 60px; border: 0; }
+.deck__close { width: 44px; height: 44px; border: 0; background: none; color: var(--sleeve); cursor: pointer; display: grid; place-items: center; }
+.deck__close svg { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.deck__close:focus-visible { outline-color: var(--sleeve); }
+html.has-player body { padding-bottom: 76px; }
