@@ -121,7 +121,7 @@ p { margin: 0; }
 .logo { margin: 0; line-height: 0; color: var(--ink); }
 .logo svg { display: block; height: min(21svh, 16vw); width: auto; max-width: 100%; overflow: visible; }
 .crate__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
-.crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; }
+.crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; text-wrap: pretty; }
 .crate__lead strong { font-weight: 700; }
 .crate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .crate__h { font: 400 clamp(30px, min(3.4vw, 5.2svh), 48px)/.95 var(--poster); letter-spacing: -0.01em; margin-top: auto; padding-top: 4px; }
