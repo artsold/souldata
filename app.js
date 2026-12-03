@@ -158,20 +158,6 @@ function crate(shop) {
 /* ------------------------------------------------------------ the lead: the biggest styles in the collection */
 // "Dub, cumbia, afrobeat, soul and funk, played from records since 2009." Words kept as Discogs writes them
 // where a capital carries meaning (UK, DJ, a place).
-// The lead names the biggest *listening* styles in the collection: the set is about horizontal clubbing,
-// so club styles (house, techno, disco...) are left out even where there are more of those records.
-const LISTENING = new Set(['Downtempo', 'Dub', 'Future Jazz', 'Trip Hop', 'Ambient', 'Dub Techno', 'Abstract', 'Leftfield',
-  'Soul', 'Jazz-Funk', 'Jazz', 'Balearic', 'Easy Listening', 'Library', 'Soundtrack', 'Bossa Nova', 'Spiritual Jazz',
-  'Afrobeat', 'Reggae', 'Roots Reggae', 'Lovers Rock', 'Psychedelic', 'Folk', 'Cumbia', 'Exotica', 'Modal', 'Fusion']);
-function lead(col) {
-  const names = (col?.styles || []).filter(s => LISTENING.has(s.name)).slice(0, 5).map(s => s.name);
-  const p = $('[data-lead-styles]');
-  if (names.length < 3 || !p) return;
-  const word = (n, i) => i === 0 ? n : n.split(' ').map(w => /^[A-Z][a-z]/.test(w) && !/^(Latin|African|Afro-|Soviet|Brazilian|Jamaican|Cuban|Italo|Chicago|Detroit|Balearic|Euro)/.test(w) ? w.toLowerCase() : w).join(' ');
-  const list = names.map(word);
-  p.textContent = `${list.slice(0, -1).join(', ')} and ${list.at(-1)}, played from records since 2009.`;
-  p.title = `The biggest listening styles among the ${fmt(col.total)} records in the collection`;
-}
 
 /* ------------------------------------------------------------ mixes: side A the newest, side B the radio archive */
 const minutes = s => s ? `${Math.round(s / 60)} min` : '';
@@ -249,7 +235,6 @@ function events(list, byKey) {
 
 /* ------------------------------------------------------------ go */
 const site = await loadData();
-lead(site.collection);
 crate(site.shop);
 const byKey = mixes(site.mixes);
 events(site.posters || [], byKey);
