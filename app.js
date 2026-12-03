@@ -41,6 +41,7 @@ async function loadData() {
     if (!site[k]) site[k] = await run().catch(e => (console.warn(k, e), null));
   }));
   site.posters = await getJSON('data/posters.json').catch(() => []);
+  site.config = await getJSON('data/config.json').catch(() => ({}));
   return site;
 }
 
@@ -124,10 +125,21 @@ function crate(shop) {
   if (!items.length) return;
   $('[data-shop-link]').href = shop.url;
   $('[data-shop-link]').textContent = `All ${records(shop.total)} on Discogs`;
-  // each record files under every style of its release; a release without styles files under its genre
+  // the shelves (data/config.json) group Discogs styles, calm ones first; a record files under every shelf
+  // its styles reach, a record without styles under its genre's shelf, and a style no shelf names under Other
+  const cfg = crate.config || {}, shelfOf = {};
+  for (const sh of cfg.shelves || []) for (const s of sh.styles) shelfOf[s] = sh.name;
+  const other = cfg.shelfOther || 'Other';
   const byStyle = {};
-  for (const it of items) for (const s of (it.styles?.length ? it.styles : it.genres || [])) (byStyle[s] ||= []).push(it);
-  const styles = Object.entries(byStyle).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, CONFIG.maxTags);
+  for (const it of items) {
+    const names = new Set(it.styles?.length ? it.styles.map(s => shelfOf[s] || (cfg.shelves ? other : s))
+      : (it.genres || []).map(g => cfg.shelfGenres?.[g] || (cfg.shelves ? other : g)));
+    for (const s of names) (byStyle[s] ||= []).push(it);
+  }
+  const order = [...(cfg.shelves || []).map(sh => sh.name), other];
+  const styles = cfg.shelves
+    ? order.filter(n => byStyle[n]).map(n => [n, byStyle[n]])
+    : Object.entries(byStyle).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, CONFIG.maxTags);
   const counts = styles.map(([, l]) => l.length);
   const max = Math.log(Math.max(1, ...counts)), min = Math.log(Math.max(1, Math.min(...counts, 1e9)));
   const k = n => max === min ? .5 : (Math.log(n) - min) / (max - min);
@@ -235,6 +247,7 @@ function events(list, byKey) {
 
 /* ------------------------------------------------------------ go */
 const site = await loadData();
+crate.config = site.config;
 crate(site.shop);
 const byKey = mixes(site.mixes);
 events(site.posters || [], byKey);

@@ -6,5 +6,133 @@
     "/radioplato/souldatov-happy-new-year-2021/",
     "/radioplato/souldatov-radio-plato-34mag-ny-2019-music-marathon/",
     "/neringafm/neringa-fm-beachball-fest16-promo-mix-3-souldatov/"
-  ]
+  ],
+  "shelves": [
+    {
+      "name": "Downtempo & Trip Hop",
+      "styles": [
+        "Downtempo",
+        "Trip Hop",
+        "Future Jazz",
+        "Ambient",
+        "Balearic",
+        "Acoustic",
+        "Chillwave",
+        "Lounge"
+      ]
+    },
+    {
+      "name": "Dub & Reggae",
+      "styles": [
+        "Dub",
+        "Dub Techno",
+        "Reggae",
+        "Roots Reggae",
+        "Dancehall",
+        "Dub Poetry",
+        "Reggae-Pop",
+        "Ska",
+        "Rocksteady",
+        "Lovers Rock"
+      ]
+    },
+    {
+      "name": "Funk, Soul & Jazz",
+      "styles": [
+        "Funk",
+        "Soul",
+        "Funk / Soul",
+        "Jazz-Funk",
+        "Afrobeat",
+        "Latin",
+        "Afro-Cuban",
+        "Cumbia",
+        "Jazz",
+        "Fusion",
+        "Free Jazz",
+        "Contemporary Jazz",
+        "Jazz-Rock",
+        "Soul-Jazz",
+        "Rhythm & Blues",
+        "Gospel"
+      ]
+    },
+    {
+      "name": "Disco & Boogie",
+      "styles": [
+        "Disco",
+        "Nu-Disco",
+        "Boogie",
+        "Italo-Disco"
+      ]
+    },
+    {
+      "name": "House",
+      "styles": [
+        "House",
+        "Deep House",
+        "Acid House",
+        "Tech House",
+        "Progressive House",
+        "Euro House",
+        "Hip-House",
+        "Tribal",
+        "Garage House"
+      ]
+    },
+    {
+      "name": "Leftfield",
+      "styles": [
+        "Experimental",
+        "Abstract",
+        "Leftfield",
+        "IDM",
+        "Drone",
+        "Krautrock",
+        "Psychedelic Rock",
+        "Grunge",
+        "Pop Rock",
+        "Chanson",
+        "Avantgarde",
+        "Noise"
+      ]
+    },
+    {
+      "name": "Hip Hop & Breaks",
+      "styles": [
+        "Hip Hop",
+        "Breakbeat",
+        "Breaks",
+        "Broken Beat",
+        "Cut-up/DJ",
+        "DJ Battle Tool",
+        "Instrumental",
+        "Boom Bap"
+      ]
+    },
+    {
+      "name": "Electro & Techno",
+      "styles": [
+        "Electro",
+        "Techno",
+        "Acid",
+        "Trance",
+        "Drum n Bass",
+        "Footwork",
+        "Minimal",
+        "Jungle"
+      ]
+    }
+  ],
+  "shelfGenres": {
+    "Funk / Soul": "Funk, Soul & Jazz",
+    "Jazz": "Funk, Soul & Jazz",
+    "Latin": "Funk, Soul & Jazz",
+    "Blues": "Funk, Soul & Jazz",
+    "Reggae": "Dub & Reggae",
+    "Hip Hop": "Hip Hop & Breaks",
+    "Electronic": "Electro & Techno",
+    "Rock": "Leftfield"
+  },
+  "shelfOther": "Other"
 }
