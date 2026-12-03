@@ -155,6 +155,19 @@ function crate(shop) {
   update();
 }
 
+/* ------------------------------------------------------------ the lead: the biggest styles in the collection */
+// "Dub, cumbia, afrobeat, soul and funk, played from records since 2009." Words kept as Discogs writes them
+// where a capital carries meaning (UK, DJ, a place).
+function lead(col) {
+  const names = (col?.styles || []).slice(0, 5).map(s => s.name);
+  const p = $('[data-lead-styles]');
+  if (names.length < 3 || !p) return;
+  const word = (n, i) => i === 0 ? n : n.split(' ').map(w => /^[A-Z][a-z]/.test(w) && !/^(Latin|African|Afro-|Soviet|Brazilian|Jamaican|Cuban|Italo|Chicago|Detroit|Balearic|Euro)/.test(w) ? w.toLowerCase() : w).join(' ');
+  const list = names.map(word);
+  p.textContent = `${list.slice(0, -1).join(', ')} and ${list.at(-1)}, played from records since 2009.`;
+  p.title = `The biggest styles among the ${fmt(col.total)} records in the collection`;
+}
+
 /* ------------------------------------------------------------ mixes: side A the newest, side B the radio archive */
 const minutes = s => s ? `${Math.round(s / 60)} min` : '';
 const year = d => d ? new Date(d).getFullYear() : '';
@@ -231,6 +244,7 @@ function events(list, byKey) {
 
 /* ------------------------------------------------------------ go */
 const site = await loadData();
+lead(site.collection);
 crate(site.shop);
 const byKey = mixes(site.mixes);
 events(site.posters || [], byKey);
