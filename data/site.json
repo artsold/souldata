@@ -1,10 +1,68 @@
 {
- "updated": "2026-12-03T07:54:07.508Z",
+ "updated": "2026-12-03T12:24:20.318Z",
  "shop": {
   "user": "souldatov",
-  "total": 61,
+  "total": 64,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Omar S*",
+    "title": "Your Hit Making Papa",
+    "format": "12\"",
+    "year": 2017,
+    "styles": [
+     "Deep House",
+     "House"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Generic",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4558870305",
+    "cover": "data/img/9b46824390324eca.jpg"
+   },
+   {
+    "artist": "Gene Farris",
+    "title": "The Hidden Project",
+    "format": "12\"",
+    "year": 1996,
+    "styles": [
+     "House",
+     "Disco"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Generic",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4558693602",
+    "cover": "data/img/5a75be6dc3bca3e1.jpg"
+   },
+   {
+    "artist": "Omar S*",
+    "title": "Hit It Bubba",
+    "format": "12\"",
+    "year": 2017,
+    "styles": [
+     "House",
+     "Deep House",
+     "Acid House"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Generic",
+    "price": 14,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4558686060",
+    "cover": "data/img/d2045e433081f068.jpg"
+   },
    {
     "artist": "Tornaado",
     "title": "Instrumentaaltsükkel \"Regatt\"",
