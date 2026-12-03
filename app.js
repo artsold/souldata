@@ -143,7 +143,7 @@ function crate(shop) {
   const counts = styles.map(([, l]) => l.length);
   const max = Math.log(Math.max(1, ...counts)), min = Math.log(Math.max(1, Math.min(...counts, 1e9)));
   const k = n => max === min ? .5 : (Math.log(n) - min) / (max - min);
-  const bays = [bay('New in', items.slice(0, 14), ['var(--ink)', 'var(--sleeve)'])];
+  const bays = [];
   styles.forEach(([name, list], i) => {
     const b = bay(name, list, STOCK[i % STOCK.length]);
     const tab = b.querySelector('.tab');
