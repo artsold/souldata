@@ -140,6 +140,13 @@ function crate(shop) {
   const styles = cfg.shelves
     ? order.filter(n => byStyle[n]).map(n => [n, byStyle[n]])
     : Object.entries(byStyle).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, CONFIG.maxTags);
+  // no two shelves show the same record in front: each starts at its first record not already in front elsewhere
+  const fronts = new Set();
+  styles.forEach((pair, i) => {
+    const list = pair[1], j = Math.max(0, list.findIndex(r => !fronts.has(r)));
+    styles[i] = [pair[0], [...list.slice(j), ...list.slice(0, j)]];
+    fronts.add(styles[i][1][0]);
+  });
   const counts = styles.map(([, l]) => l.length);
   const max = Math.log(Math.max(1, ...counts)), min = Math.log(Math.max(1, Math.min(...counts, 1e9)));
   const k = n => max === min ? .5 : (Math.log(n) - min) / (max - min);
@@ -215,7 +222,7 @@ function mixes(data) {
     return wrap;
   };
   $('[data-sides]').replaceChildren(
-    side('Side A: club nights, festivals and specials', sideA, 'A', false),
+    side('Side A: sets, festivals and specials', sideA, 'A', false),
     side('Side B: radio on Neringa FM, 2009 to 2012', sideB, 'B', true),
   );
   $('[data-sides]').addEventListener('mouseleave', () => sleeve.classList.remove('is-out'));
@@ -252,3 +259,17 @@ crate(site.shop);
 const byKey = mixes(site.mixes);
 events(site.posters || [], byKey);
 document.documentElement.dataset.siteReady = '1';
+
+/* ------------------------------------------------------------ the bar marks the section on screen */
+{
+  const links = $$('.top__nav a[href^="#"]');
+  const seen = new Map();
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+    let best = '', most = 0;
+    for (const [id, r] of seen) if (r > most) { most = r; best = id; }
+    for (const a of links) a.toggleAttribute('aria-current', a.getAttribute('href') === `#${best}`);
+    for (const a of links) if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'location');
+  }, { rootMargin: '-120px 0px -40% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+  for (const a of links) { const t = $(a.getAttribute('href')); if (t) io.observe(t); }
+}

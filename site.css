@@ -23,7 +23,7 @@
   --sleeve: #f5f0e6;         /* paper of an inner sleeve: reading surfaces */
   --ink: #1d1913;
   --ink-soft: #3d3226;       /* secondary text on kraft and sleeve (>= 7:1 on sleeve, >= 4.5:1 on kraft) */
-  --tab-moss: #3f6b3a; --tab-cobalt: #2747a6; --tab-tomato: #c23b20; --tab-teal: #1b7b76;
+  --tab-moss: #3f6b3a; --tab-cobalt: #2747a6; --tab-tomato: #c23b20; --tab-teal: #16706b;
   --tab-marigold: #eaa922; --tab-pink: #ec86a9; --tab-sky: #8fbfe3; --tab-lime: #c4d24a;
   --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
   --poster: "Bagel Fat One", "Bricolage Grotesque", sans-serif;
@@ -85,12 +85,12 @@ p { margin: 0; }
 .wordmark { font: 800 32px/1 var(--display); font-stretch: 92%; letter-spacing: -0.02em; text-decoration: none; }
 .top__nav { display: flex; gap: 22px; margin-left: auto; font-weight: 600; }
 .top__nav a { text-decoration: none; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .35s var(--ease); }
-.top__nav a:hover { background-size: 100% 2px; }
+.top__nav a:hover, .top__nav a[aria-current] { background-size: 100% 2px; }
 @media (max-width: 760px) {
   .top { gap: 4px 12px; flex-wrap: wrap; padding-bottom: 4px; }
   .top__nav { order: 3; width: 100%; margin-left: 0; gap: 22px; font-size: 16px; }
   .top__nav a { padding: 12px 0; }
-  .top__book { margin-left: auto; min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .top__book { margin-left: auto; padding: 0 18px; }
   .wordmark { font-size: 28px; }
 }
 
@@ -100,7 +100,9 @@ p { margin: 0; }
 .smoke { filter: url(#smoke); }
 @media (prefers-reduced-motion: reduce) { .smoke { filter: none; } }
 /* the logo, one colour: ink on kraft, cream on the ink footer */
-.mark { display: block; line-height: 0; color: var(--ink); }
+.mark { display: flex; align-items: center; min-height: 44px; line-height: 0; color: var(--ink); }
+.mark svg { transition: opacity .25s var(--ease); }
+.mark:hover svg { opacity: .7; }
 .mark--foot { color: var(--cream); }
 .mark svg { display: block; height: 38px; width: auto; overflow: visible; }
 .mark--foot svg { height: 60px; }
@@ -117,15 +119,16 @@ p { margin: 0; }
 
 .crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
 .logo { margin: 0; line-height: 0; color: var(--ink); }
-.logo svg { display: block; height: min(28svh, 18vw); width: auto; max-width: 100%; overflow: visible; }
+.logo svg { display: block; height: min(21svh, 16vw); width: auto; max-width: 100%; overflow: visible; }
 .crate__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
 .crate__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 46ch; }
 .crate__lead strong { font-weight: 700; }
 .crate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.crate__h { font: 400 clamp(30px, min(3.4vw, 5.2svh), 48px)/.95 var(--poster); letter-spacing: -0.01em; margin-top: auto; padding-top: 4px; }
 @media (max-width: 640px) { .mark svg { height: 28px; } .logo svg { height: auto; width: 100%; } }
 
 /* the bin: one compartment per style, side by side, each behind its own divider tab */
-.bin { margin-top: auto; padding-top: 6px; }
+.bin { padding-top: 6px; }
 .bin__row {
   display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: thin;
   margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut);
@@ -143,7 +146,7 @@ p { margin: 0; }
   transition: translate .45s var(--ease);
 }
 .bay:nth-child(even) .tab { align-self: flex-end; }
-.tab small { font: 600 12px/1.25 var(--text); opacity: .85; margin-top: 2px; }
+.tab small { font: 600 12px/1.25 var(--text); margin-top: 2px; }
 .tab:hover { translate: 0 -5px; }
 .tab:focus-visible { outline-offset: -6px; outline-color: currentColor; }
 
@@ -227,7 +230,7 @@ p { margin: 0; }
 .track:hover .track__name { text-decoration: underline; text-decoration-thickness: 1.5px; }
 .side--more .track:nth-child(n+7) { display: none; }
 .side--more.is-open .track:nth-child(n+7) { display: grid; }
-.more { margin-top: 12px; background: none; border: 0; padding: 10px 0; font: 650 16px/1 var(--text); color: var(--ink); text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.more { margin-top: 12px; min-height: 44px; background: none; border: 0; padding: 10px 0; font: 650 16px/1 var(--text); color: var(--ink); text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
 @media (max-width: 900px) {
   .mixes__sleeve { grid-template-columns: 1fr; }
   .mixes__cover { position: relative; top: 0; width: min(72%, 400px); }
@@ -254,7 +257,7 @@ p { margin: 0; }
 .card:hover .card__art img { scale: 1.04; }
 .card__year { font: 400 46px/.95 var(--poster); padding-inline: 4px; }
 .card__name { font-weight: 650; font-size: 18px; line-height: 1.25; padding-inline: 4px; }
-.card__place { font-size: 15px; padding-inline: 4px; opacity: .9; }
+.card__place { font-size: 15px; padding-inline: 4px; }
 @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .card__year { font-size: 34px; } .card__name { font-size: 16px; } }
 
 /* ---------------------------------------------------------------- the close */

@@ -8,6 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Souldatov: vinyl DJ for horizontal clubbing in Vilnius">
 <meta property="og:description" content="Dig through the records for sale, play the mixes and book a DJ set.">
+<meta property="og:url" content="https://dj.souldatov.com/">
+<meta property="og:image" content="https://dj.souldatov.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Souldatov logo: vinyl DJ for horizontal clubbing in Vilnius">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo/icons/favicon.ico" sizes="48x48">
 <link rel="icon" href="logo/icons/favicon.svg" type="image/svg+xml">
@@ -16,7 +21,7 @@
 <meta name="theme-color" content="#c9a473">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=intro2">
+<link rel="stylesheet" href="site.css?v=review1">
 </head>
 <body>
 <!-- the logo (dots of haze and the word), drawn once and used by the first screen, the bar and the footer; and the smoke that moves it -->
@@ -49,9 +54,10 @@
         <a class="btn btn--ink" href="mailto:booking@souldatov.example?subject=DJ%20set">Book a DJ set</a>
       </div>
     </div>
+      <h2 class="crate__h" id="records-h">Records for sale</h2>
       <div class="bin" data-bin>
-        <div class="bin__row" data-bays role="list" aria-label="Records for sale, one compartment per style"></div>
-        <div class="bin__front"><p class="bin__caption" data-bin-caption aria-live="polite">Records for sale. Press a divider to flip to the next record behind it.</p><a class="link bin__all" data-shop-link href="https://www.discogs.com/seller/souldatov/profile">All records on Discogs</a></div>
+        <div class="bin__row" data-bays role="list" aria-labelledby="records-h"></div>
+        <div class="bin__front"><p class="bin__caption" data-bin-caption aria-live="polite">Press a divider to flip to the next record behind it.</p><a class="link bin__all" data-shop-link href="https://www.discogs.com/seller/souldatov/profile">All records on Discogs</a></div>
       </div>
   </section>
 
@@ -64,7 +70,7 @@
       </figure>
       <div class="mixes__back">
         <h2 id="mixes-h">Mixes</h2>
-        <p class="mixes__lead"><span data-mix-count>All the mixes</span> on Mixcloud since 2009: club nights, festival mixes and the Bright-N-Raw radio show on Neringa FM.</p>
+        <p class="mixes__lead"><span data-mix-count>All the mixes</span> on Mixcloud since 2009: record-store and café sets, festival specials and the Bright-N-Raw radio show on Neringa FM.</p>
         <div class="sides" data-sides></div>
         <a class="link" href="https://www.mixcloud.com/souldatov/">Follow on Mixcloud</a>
       </div>
@@ -81,7 +87,7 @@
     <div class="book__tab">
       <h2 id="book-h">Book a DJ set</h2>
       <p>Horizontal nights, listening bars, chill-out rooms, radio and private evenings. Write the date, the place and the mood you want.</p>
-      <a class="btn btn--ink btn--big" href="mailto:booking@souldatov.example?subject=DJ%20set">Book a DJ set</a>
+      <a class="btn btn--ink" href="mailto:booking@souldatov.example?subject=DJ%20set">Book a DJ set</a>
     </div>
   </section>
 </main>
@@ -104,6 +110,6 @@
   </button>
 </div>
 
-<script type="module" src="app.js?v=shelves2"></script>
+<script type="module" src="app.js?v=review1"></script>
 </body>
 </html>
