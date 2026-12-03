@@ -79,7 +79,7 @@ components:
 
 ## Logo
 
-`logo/souldatov.svg` (the **Haze cloud** logo, made with the make-logo skill): three rows of dots shrinking to the left and upward from the foot of the word, like smoke settling beside it, at the height of the first "s", beside "souldatov" on one line in tall Chango outlines, flared at the foot under a top of soft puffs, evenly spaced and smoothed into curves. One colour: ink on kraft (the bar and the first screen), cream on the ink footer. The dots alone are the small mark (favicon and app icons in `logo/icons/`, cream dots on an ink tile). Usage rules: `logo/README.md`. On the first screen a slow turbulence moves the outline like smoke (off under reduced motion).
+`logo/souldatov.svg` (the **Haze cloud** logo, made with the make-logo skill): nine dots on one grid (rows 2-3-4, right-aligned against the "s", smaller column by column away from the word, one big dot of air before the word) beside "souldatov" on one line in tall Chango outlines, flared at the foot under a smooth wave, evenly spaced and smoothed into curves. One colour: ink on kraft (the first screen), cream on the ink footer (the thinned cream file). The bar uses the small version (6 dots, wider spacing). The favicon and app icons in `logo/icons/` are six cream dots on an ink tile. Usage rules: `logo/README.md`. On the first screen the logo builds itself once in about 0.7 s: the columns of dots pop in left to right, then the word slides out from behind them. A faint slow turbulence moves the outline like smoke. Both are off under reduced motion.
 
 ## Overview
 
