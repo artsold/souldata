@@ -1,0 +1,32 @@
+# One-off: counts styles in the Discogs collection (totals only, no records listed). Delete after use.
+name: Style census
+on: workflow_dispatch
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+        run: |
+          cat > c.mjs <<'JS'
+          const T = process.env.DISCOGS_TOKEN, U = 'souldatov';
+          const get = async u => { await new Promise(r => setTimeout(r, 1100)); const r = await fetch(u, { headers: { Authorization: `Discogs token=${T}`, 'User-Agent': 'souldatov-site/1.0' } }); if (!r.ok) throw new Error(r.status); return r.json(); };
+          let page = 1, pages = 1, recs = [];
+          do { const j = await get(`https://api.discogs.com/users/${U}/collection/folders/0/releases?per_page=100&page=${page}`); pages = j.pagination.pages; recs.push(...j.releases.map(x => ({ s: x.basic_information.styles || [], g: x.basic_information.genres || [] }))); page++; } while (page <= pages);
+          const count = (key) => { const m = {}; for (const r of recs) for (const v of r[key]) m[v] = (m[v] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+          const has = (r, set) => r.s.some(v => set.has(v));
+          const SLOW = new Set(['Downtempo','Dub','Future Jazz','Trip Hop','Ambient','Jazz-Funk','Soul','Balearic','Lovers Rock','Reggae','Roots Reggae','Bossa Nova','Easy Listening','Soul-Jazz','Rhythm & Blues','Smooth Jazz','Contemporary Jazz','Fusion','Latin Jazz','Spiritual Jazz','Modal','Afrobeat','Highlife','Cumbia','MPB','Samba','Psychedelic','Folk','Library','Soundtrack','Exotica','Lounge','Abstract','Leftfield','Instrumental','Dub Techno','Neo Soul','Chillwave','New Age','Acid Jazz','Funk','Boogie']);
+          const CLUB = new Set(['House','Deep House','Tech House','Techno','Minimal','Minimal Techno','Electro','Drum n Bass','Breakbeat','Breaks','Disco','Italo-Disco','Nu-Disco','Garage House','Acid House','Progressive House','Hard House','Trance','Jungle','Dubstep','UK Garage','Euro House','Hardcore','Hi NRG','Broken Beat','Tribal','Dance-pop']);
+          const bal = recs.filter(r => r.s.includes('Balearic'));
+          const co = {}; for (const r of bal) for (const v of r.s) if (v !== 'Balearic') co[v] = (co[v] || 0) + 1;
+          console.log('TOTAL', recs.length);
+          console.log('BALEARIC', bal.length, 'with:', JSON.stringify(Object.entries(co).sort((a,b)=>b[1]-a[1]).slice(0,10)));
+          console.log('SLOW_NO_CLUB', recs.filter(r => has(r, SLOW) && !has(r, CLUB)).length);
+          console.log('SLOW_ANY', recs.filter(r => has(r, SLOW)).length);
+          console.log('CLUB_ANY', recs.filter(r => has(r, CLUB)).length);
+          console.log('NEITHER', recs.filter(r => !has(r, SLOW) && !has(r, CLUB)).length);
+          console.log('GENRES', JSON.stringify(count('g')));
+          console.log('STYLES', JSON.stringify(count('s').slice(0, 120)));
+          JS
+          node c.mjs
