@@ -18,7 +18,7 @@ The GitHub Action in `.github/workflows/data.yml` runs it every 15 minutes and c
 
 Discogs shows a shop only to requests with a key, and a key can't sit in a public page, so the shop comes only from `data/site.json`: a record listed, sold or repriced on Discogs shows on the site within about 15 to 20 minutes (GitHub sometimes starts scheduled runs late). To refresh at once, open the Actions tab and run "Refresh Discogs and Mixcloud data".
 
-**The key:** a personal access token from discogs.com/settings/developers, saved as the repository secret `DISCOGS_TOKEN` (Settings, Secrets and variables, Actions). The schedule runs from `master`, the default branch; the run checks out and updates `gh-pages`, the branch GitHub Pages serves.
+**The key:** a personal access token from discogs.com/settings/developers, saved as the repository secret `DISCOGS_TOKEN` (Settings, Secrets and variables, Actions). The schedule runs from the default branch (`gh-pages`, the branch GitHub Pages serves) and updates it. GitHub registers a schedule only when the workflow file is pushed to the default branch: after switching the default branch, push a change to `.github/workflows/data.yml`.
 
 While `data/site.json` is missing, `app.js` asks the Mixcloud API for the mixes; the crate stays empty until the first run.
 
