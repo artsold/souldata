@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T14:08:49.642Z",
+ "updated": "2026-12-03T07:53:41.470Z",
  "shop": {
   "user": "souldatov",
   "total": 61,
@@ -1705,6 +1705,132 @@
      "NeringaFM"
     ],
     "cover": "data/img/95cf0d802e0c15b7.jpg"
+   }
+  ]
+ },
+ "collection": {
+  "counted": "2026-12-03T07:53:57.659Z",
+  "total": 885,
+  "styles": [
+   {
+    "name": "Downtempo",
+    "count": 156
+   },
+   {
+    "name": "Dub",
+    "count": 109
+   },
+   {
+    "name": "House",
+    "count": 99
+   },
+   {
+    "name": "Funk",
+    "count": 97
+   },
+   {
+    "name": "Disco",
+    "count": 95
+   },
+   {
+    "name": "Deep House",
+    "count": 86
+   },
+   {
+    "name": "Future Jazz",
+    "count": 81
+   },
+   {
+    "name": "Techno",
+    "count": 74
+   },
+   {
+    "name": "Experimental",
+    "count": 73
+   },
+   {
+    "name": "Trip Hop",
+    "count": 64
+   },
+   {
+    "name": "Ambient",
+    "count": 59
+   },
+   {
+    "name": "Dub Techno",
+    "count": 48
+   },
+   {
+    "name": "Abstract",
+    "count": 44
+   },
+   {
+    "name": "Afrobeat",
+    "count": 41
+   },
+   {
+    "name": "Soul",
+    "count": 36
+   },
+   {
+    "name": "Breaks",
+    "count": 33
+   },
+   {
+    "name": "Jazz-Funk",
+    "count": 32
+   },
+   {
+    "name": "Minimal",
+    "count": 30
+   },
+   {
+    "name": "Breakbeat",
+    "count": 29
+   },
+   {
+    "name": "Leftfield",
+    "count": 29
+   },
+   {
+    "name": "Hip Hop",
+    "count": 28
+   },
+   {
+    "name": "Instrumental",
+    "count": 26
+   },
+   {
+    "name": "Electro",
+    "count": 25
+   },
+   {
+    "name": "African",
+    "count": 23
+   },
+   {
+    "name": "Vocal",
+    "count": 23
+   },
+   {
+    "name": "Drum n Bass",
+    "count": 22
+   },
+   {
+    "name": "Broken Beat",
+    "count": 21
+   },
+   {
+    "name": "Minimal Techno",
+    "count": 20
+   },
+   {
+    "name": "Schlager",
+    "count": 20
+   },
+   {
+    "name": "IDM",
+    "count": 19
    }
   ]
  }
