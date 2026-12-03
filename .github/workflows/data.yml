@@ -2,7 +2,7 @@ name: Refresh Discogs and Mixcloud data
 
 on:
   schedule:
-    - cron: '*/15 * * * *'   # every 15 minutes (GitHub may start it a little late)
+    - cron: '7,22,37,52 * * * *'   # every 15 minutes, off the busy :00 (GitHub may start it a little late)
   workflow_dispatch:        # and by hand from the Actions tab
   push:                     # and when the fetcher or its settings change
     paths:
