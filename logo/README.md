@@ -1,6 +1,6 @@
 # Souldatov logo
 
-**Haze cloud**: three rows of dots that shrink to the left, like smoke trailing off the word, at the height of the first "s", beside "souldatov" on one line in tall, swollen letters with a cloud-like top. One colour, ink. The letters are outlines drawn from Chango (SIL Open Font License, `LICENSES/`), so no font needs to be installed.
+**Haze cloud**: three rows of dots that shrink to the left and upward from the foot of the word, like smoke settling beside it, at the height of the first "s", beside "souldatov" on one line in tall, swollen letters with a cloud-like top. One colour, ink. The letters are outlines drawn from Chango (SIL Open Font License, `LICENSES/`), so no font needs to be installed.
 
 ## Files
 
