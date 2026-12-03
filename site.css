@@ -110,7 +110,10 @@ p { margin: 0; }
 @keyframes i-pop { 0% { transform: scale(0); } 65% { transform: scale(1.1); } 100% { transform: scale(1); } }
 .i-word { transform-box: fill-box; animation: i-slide 560ms cubic-bezier(.2,.8,.2,1) 160ms both; }
 @keyframes i-slide { from { transform: translateX(-2712px); } }
-@media (prefers-reduced-motion: reduce) { .i-dot, .i-word { animation: none; } }
+/* Safari doesn't repaint what moves inside an SVG filter, so the smoke goes on once the intro has finished */
+.intro.smoke { filter: none; animation: i-smoke 1ms 820ms both; }
+@keyframes i-smoke { to { filter: url(#smoke); } }
+@media (prefers-reduced-motion: reduce) { .i-dot, .i-word, .intro.smoke { animation: none; } }
 
 .crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
 .logo { margin: 0; line-height: 0; color: var(--ink); }
