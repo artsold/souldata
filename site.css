@@ -106,16 +106,16 @@ p { margin: 0; }
 .mark--foot { color: var(--cream); }
 .mark svg { display: block; height: 38px; width: auto; overflow: visible; }
 .mark--foot svg { height: 60px; }
-/* the first screen's logo builds itself once: the record drops in and settles (it squashes, then rests),
-   and the word slides out from behind it (clipped at its edge), no fade; about 0.8 s */
-.i-rec { transform-box: fill-box; transform-origin: 50% 100%; animation: i-drop 420ms cubic-bezier(.3,.7,.4,1) both; }
-@keyframes i-drop { 0% { transform: translateY(-60%) scale(.7); } 55% { transform: translateY(0) scale(1.08, .9); } 80% { transform: scale(.97, 1.03); } 100% { transform: none; } }
-.i-word { transform-box: fill-box; animation: i-slide 560ms cubic-bezier(.2,.8,.2,1) 240ms both; }
-@keyframes i-slide { from { transform: translateX(-2759px); } }
+/* the first screen's logo builds itself once: the letters rise from the baseline one by one (clipped at it, no fade),
+   then the two records drop onto it, left then right, squash and settle, like two decks; about 0.85 s */
+.i-let { transform-box: fill-box; animation: i-rise 420ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes i-rise { from { transform: translateY(105%); } }
+.i-rec { transform-box: fill-box; transform-origin: 50% 100%; animation: i-drop 420ms cubic-bezier(.3,.7,.4,1) both; animation-delay: calc(300ms + var(--r) * 120ms); }
+@keyframes i-drop { 0% { transform: translateY(-70%) scale(0); } 55% { transform: translateY(0) scale(1.08, .9); } 80% { transform: scale(.97, 1.03); } 100% { transform: none; } }
 /* Safari doesn't repaint what moves inside an SVG filter, so the smoke goes on once the intro has finished */
-.intro.smoke { filter: none; animation: i-smoke 1ms 820ms both; }
+.intro.smoke { filter: none; animation: i-smoke 1ms 880ms both; }
 @keyframes i-smoke { to { filter: url(#smoke); } }
-@media (prefers-reduced-motion: reduce) { .i-rec, .i-word, .intro.smoke { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .i-rec, .i-let, .intro.smoke { animation: none; } }
 
 .crate { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2.6vw, 32px) var(--gut) 0; min-height: calc(100svh - 74px); }
 .logo { margin: 0; line-height: 0; color: var(--ink); }
