@@ -109,12 +109,30 @@ async function mixes(user, extraKeys) {
   return { user, url: `https://www.mixcloud.com/${encodeURIComponent(user)}/`, items: out };
 }
 
+// the collection, counted by style: only how many records carry each style, never the records themselves
+// (the collection is not shown on the site). The lead on the first screen names the biggest styles.
+// Counted at most once a day; a collection changes slowly and can run to many pages.
+async function collection(user, before) {
+  if (before?.counted && Date.now() - new Date(before.counted) < 20 * 3600e3) return before;
+  const counts = {};
+  let page = 1, pages = 1, total = 0;
+  do {
+    const d = await discogs(`/users/${encodeURIComponent(user)}/collection/folders/0/releases?per_page=100&page=${page}`);
+    pages = d.pagination.pages; total = d.pagination.items;
+    for (const r of d.releases) for (const s of new Set(r.basic_information?.styles || [])) counts[s] = (counts[s] || 0) + 1;
+  } while (++page <= pages);
+  const styles = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 30).map(([name, count]) => ({ name, count }));
+  console.log(`collection: ${total} records, top styles ${styles.slice(0, 6).map(s => s.name).join(', ')}`);
+  return { counted: new Date().toISOString(), total, styles };
+}
+
 await mkdir(IMG, { recursive: true });
 const prev = await readFile(path.join(DATA, 'site.json'), 'utf8').then(JSON.parse).catch(() => ({}));
 const site = { updated: new Date().toISOString() };
 for (const [key, run] of [
   ['shop', () => shop(config.discogs)],
   ['mixes', () => mixes(config.mixcloud, config.extraMixes)],
+  ['collection', () => collection(config.discogs, prev.collection)],
 ]) {
   try { site[key] = await run(); }
   catch (e) {
