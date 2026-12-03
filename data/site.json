@@ -1,10 +1,108 @@
 {
- "updated": "2026-11-30T10:41:43.467Z",
+ "updated": "2026-12-03T12:24:40.925Z",
  "shop": {
   "user": "souldatov",
-  "total": 59,
+  "total": 64,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Omar S*",
+    "title": "Your Hit Making Papa",
+    "format": "12\"",
+    "year": 2017,
+    "styles": [
+     "Deep House",
+     "House"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Generic",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4558870305",
+    "cover": "data/img/9b46824390324eca.jpg"
+   },
+   {
+    "artist": "Gene Farris",
+    "title": "The Hidden Project",
+    "format": "12\"",
+    "year": 1996,
+    "styles": [
+     "House",
+     "Disco"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Generic",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4558693602",
+    "cover": "data/img/5a75be6dc3bca3e1.jpg"
+   },
+   {
+    "artist": "Omar S*",
+    "title": "Hit It Bubba",
+    "format": "12\"",
+    "year": 2017,
+    "styles": [
+     "House",
+     "Deep House",
+     "Acid House"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Generic",
+    "price": 14,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4558686060",
+    "cover": "data/img/d2045e433081f068.jpg"
+   },
+   {
+    "artist": "Tornaado",
+    "title": "Instrumentaaltsükkel \"Regatt\"",
+    "format": "10\", Ltd",
+    "year": 2013,
+    "styles": [
+     "Fusion",
+     "Reggae-Pop",
+     "Disco"
+    ],
+    "genres": [
+     "Jazz",
+     "Reggae",
+     "Funk / Soul"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 100,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4555193223",
+    "cover": "data/img/031b69285f29938d.jpg"
+   },
+   {
+    "artist": "Surgeon",
+    "title": "Dynamic Tension EP",
+    "format": "12\", EP",
+    "year": 1995,
+    "styles": [
+     "Techno"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Generic",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4555136754",
+    "cover": "data/img/97554678f77deef2.jpg"
+   },
    {
     "artist": "Various",
     "title": "Watch How The People Dancing - Unity Sounds From The London Dancehall, 1986-1989",
@@ -1665,6 +1763,132 @@
      "NeringaFM"
     ],
     "cover": "data/img/95cf0d802e0c15b7.jpg"
+   }
+  ]
+ },
+ "collection": {
+  "counted": "2026-12-03T07:53:57.659Z",
+  "total": 885,
+  "styles": [
+   {
+    "name": "Downtempo",
+    "count": 156
+   },
+   {
+    "name": "Dub",
+    "count": 109
+   },
+   {
+    "name": "House",
+    "count": 99
+   },
+   {
+    "name": "Funk",
+    "count": 97
+   },
+   {
+    "name": "Disco",
+    "count": 95
+   },
+   {
+    "name": "Deep House",
+    "count": 86
+   },
+   {
+    "name": "Future Jazz",
+    "count": 81
+   },
+   {
+    "name": "Techno",
+    "count": 74
+   },
+   {
+    "name": "Experimental",
+    "count": 73
+   },
+   {
+    "name": "Trip Hop",
+    "count": 64
+   },
+   {
+    "name": "Ambient",
+    "count": 59
+   },
+   {
+    "name": "Dub Techno",
+    "count": 48
+   },
+   {
+    "name": "Abstract",
+    "count": 44
+   },
+   {
+    "name": "Afrobeat",
+    "count": 41
+   },
+   {
+    "name": "Soul",
+    "count": 36
+   },
+   {
+    "name": "Breaks",
+    "count": 33
+   },
+   {
+    "name": "Jazz-Funk",
+    "count": 32
+   },
+   {
+    "name": "Minimal",
+    "count": 30
+   },
+   {
+    "name": "Breakbeat",
+    "count": 29
+   },
+   {
+    "name": "Leftfield",
+    "count": 29
+   },
+   {
+    "name": "Hip Hop",
+    "count": 28
+   },
+   {
+    "name": "Instrumental",
+    "count": 26
+   },
+   {
+    "name": "Electro",
+    "count": 25
+   },
+   {
+    "name": "African",
+    "count": 23
+   },
+   {
+    "name": "Vocal",
+    "count": 23
+   },
+   {
+    "name": "Drum n Bass",
+    "count": 22
+   },
+   {
+    "name": "Broken Beat",
+    "count": 21
+   },
+   {
+    "name": "Minimal Techno",
+    "count": 20
+   },
+   {
+    "name": "Schlager",
+    "count": 20
+   },
+   {
+    "name": "IDM",
+    "count": 19
    }
   ]
  }
