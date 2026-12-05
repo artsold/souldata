@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T00:00:14.268Z",
+ "updated": "2026-12-05T06:33:47.739Z",
  "shop": {
   "user": "souldatov",
   "total": 64,
@@ -1767,8 +1767,8 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-04T08:43:20.893Z",
-  "total": 892,
+  "counted": "2026-12-05T06:34:03.709Z",
+  "total": 894,
   "styles": [
    {
     "name": "Downtempo",
@@ -1776,7 +1776,7 @@
    },
    {
     "name": "Dub",
-    "count": 109
+    "count": 110
    },
    {
     "name": "House",
@@ -1784,7 +1784,7 @@
    },
    {
     "name": "Disco",
-    "count": 97
+    "count": 98
    },
    {
     "name": "Funk",
@@ -1804,7 +1804,7 @@
    },
    {
     "name": "Experimental",
-    "count": 73
+    "count": 74
    },
    {
     "name": "Trip Hop",
@@ -1816,7 +1816,7 @@
    },
    {
     "name": "Dub Techno",
-    "count": 48
+    "count": 49
    },
    {
     "name": "Abstract",
