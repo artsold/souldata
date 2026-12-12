@@ -1,10 +1,30 @@
 {
- "updated": "2026-12-11T19:57:03.262Z",
+ "updated": "2026-12-12T10:24:59.642Z",
  "shop": {
   "user": "souldatov",
-  "total": 64,
+  "total": 65,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Grad_U",
+    "title": "T2N0",
+    "format": "2x12\", Album, Whi",
+    "year": 2022,
+    "styles": [
+     "Dub Techno",
+     "Ambient",
+     "Drone"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 25,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4602899239",
+    "cover": "data/img/4f8e1e76912ced69.jpg"
+   },
    {
     "artist": "Omar S*",
     "title": "Your Hit Making Papa",
@@ -1767,7 +1787,7 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-11T03:24:49.764Z",
+  "counted": "2026-12-12T10:25:16.867Z",
   "total": 894,
   "styles": [
    {
