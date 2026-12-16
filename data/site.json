@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:40:06.998Z",
+ "updated": "2026-12-16T09:20:58.554Z",
  "shop": {
   "user": "souldatov",
   "total": 65,
@@ -1787,8 +1787,8 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-15T01:19:53.713Z",
-  "total": 894,
+  "counted": "2026-12-16T09:21:15.350Z",
+  "total": 896,
   "styles": [
    {
     "name": "Downtempo",
@@ -1804,7 +1804,7 @@
    },
    {
     "name": "Disco",
-    "count": 98
+    "count": 99
    },
    {
     "name": "Funk",
@@ -1812,19 +1812,19 @@
    },
    {
     "name": "Deep House",
-    "count": 88
+    "count": 89
    },
    {
     "name": "Future Jazz",
-    "count": 81
+    "count": 82
+   },
+   {
+    "name": "Experimental",
+    "count": 75
    },
    {
     "name": "Techno",
     "count": 75
-   },
-   {
-    "name": "Experimental",
-    "count": 74
    },
    {
     "name": "Trip Hop",
@@ -1856,7 +1856,7 @@
    },
    {
     "name": "Jazz-Funk",
-    "count": 32
+    "count": 33
    },
    {
     "name": "Minimal",
@@ -1895,12 +1895,12 @@
     "count": 23
    },
    {
-    "name": "Drum n Bass",
+    "name": "Broken Beat",
     "count": 22
    },
    {
-    "name": "Broken Beat",
-    "count": 21
+    "name": "Drum n Bass",
+    "count": 22
    },
    {
     "name": "Schlager",
