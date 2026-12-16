@@ -1,10 +1,32 @@
 {
- "updated": "2026-12-16T09:20:58.554Z",
+ "updated": "2026-12-16T19:33:16.680Z",
  "shop": {
   "user": "souldatov",
-  "total": 65,
+  "total": 66,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Various",
+    "title": "Dubartis Compilation",
+    "format": "2x12\", Comp, Ltd",
+    "year": 2022,
+    "styles": [
+     "Experimental",
+     "Dub",
+     "Hip Hop"
+    ],
+    "genres": [
+     "Electronic",
+     "Jazz",
+     "Reggae"
+    ],
+    "media": "Mint (M)",
+    "sleeve": "Mint (M)",
+    "price": 30,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4620764093",
+    "cover": "data/img/f809238b9dde7e6b.jpg"
+   },
    {
     "artist": "Grad_U",
     "title": "T2N0",
