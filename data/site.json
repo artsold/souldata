@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:56:53.534Z",
+ "updated": "2026-12-20T07:32:59.282Z",
  "shop": {
   "user": "souldatov",
   "total": 66,
@@ -1809,8 +1809,8 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-19T06:58:49.100Z",
-  "total": 898,
+  "counted": "2026-12-20T07:33:17.533Z",
+  "total": 899,
   "styles": [
    {
     "name": "Downtempo",
@@ -1842,7 +1842,7 @@
    },
    {
     "name": "Experimental",
-    "count": 75
+    "count": 76
    },
    {
     "name": "Techno",
@@ -1854,11 +1854,11 @@
    },
    {
     "name": "Ambient",
-    "count": 60
+    "count": 61
    },
    {
     "name": "Dub Techno",
-    "count": 49
+    "count": 50
    },
    {
     "name": "Abstract",
@@ -1882,7 +1882,7 @@
    },
    {
     "name": "Minimal",
-    "count": 31
+    "count": 32
    },
    {
     "name": "Breakbeat",
