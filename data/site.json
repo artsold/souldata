@@ -1,10 +1,30 @@
 {
- "updated": "2026-12-29T11:41:13.227Z",
+ "updated": "2026-12-29T19:09:13.816Z",
  "shop": {
   "user": "souldatov",
-  "total": 66,
+  "total": 64,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Kirlian",
+    "title": "De Todas Partes",
+    "format": "2xLP",
+    "year": 2001,
+    "styles": [
+     "Techno",
+     "Downtempo",
+     "Electro"
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Very Good Plus (VG+)",
+    "price": 15,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4675030277",
+    "cover": "data/img/b1659f068cfae08f.jpg"
+   },
    {
     "artist": "Various",
     "title": "Dubartis Compilation",
@@ -126,24 +146,6 @@
     "currency": "EUR",
     "url": "https://www.discogs.com/sell/item/4555193223",
     "cover": "data/img/031b69285f29938d.jpg"
-   },
-   {
-    "artist": "Surgeon",
-    "title": "Dynamic Tension EP",
-    "format": "12\", EP",
-    "year": 1995,
-    "styles": [
-     "Techno"
-    ],
-    "genres": [
-     "Electronic"
-    ],
-    "media": "Very Good Plus (VG+)",
-    "sleeve": "Generic",
-    "price": 15,
-    "currency": "EUR",
-    "url": "https://www.discogs.com/sell/item/4555136754",
-    "cover": "data/img/97554678f77deef2.jpg"
    },
    {
     "artist": "Various",
@@ -1000,25 +1002,6 @@
     "cover": "data/img/d26288cea811fa07.jpg"
    },
    {
-    "artist": "Pole",
-    "title": "Wald",
-    "format": "LP + LP, S/Sided, Etch + Album",
-    "year": 2015,
-    "styles": [
-     "Dub",
-     "Dub Techno"
-    ],
-    "genres": [
-     "Electronic"
-    ],
-    "media": "Near Mint (NM or M-)",
-    "sleeve": "Near Mint (NM or M-)",
-    "price": 40,
-    "currency": "EUR",
-    "url": "https://www.discogs.com/sell/item/4124100633",
-    "cover": "data/img/cb97470bf081a815.jpg"
-   },
-   {
     "artist": "Various",
     "title": "Dub Club - Picked From The Floor",
     "format": "2x12\", Comp",
@@ -1113,23 +1096,6 @@
     "currency": "EUR",
     "url": "https://www.discogs.com/sell/item/4124086212",
     "cover": "data/img/ef92bc87207fe7de.jpg"
-   },
-   {
-    "artist": "Various",
-    "title": "Disco Reggae Volume One",
-    "format": "LP, Comp, RP",
-    "year": null,
-    "styles": [],
-    "genres": [
-     "Reggae",
-     "Funk / Soul"
-    ],
-    "media": "Near Mint (NM or M-)",
-    "sleeve": "Near Mint (NM or M-)",
-    "price": 30,
-    "currency": "EUR",
-    "url": "https://www.discogs.com/sell/item/4124083812",
-    "cover": "data/img/39c85d5351c3ff45.jpg"
    },
    {
     "artist": "MFA*",
@@ -1809,8 +1775,8 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-28T21:11:54.308Z",
-  "total": 900,
+  "counted": "2026-12-29T19:09:31.616Z",
+  "total": 891,
   "styles": [
    {
     "name": "Downtempo",
@@ -1826,7 +1792,7 @@
    },
    {
     "name": "Disco",
-    "count": 100
+    "count": 99
    },
    {
     "name": "Funk",
@@ -1870,7 +1836,7 @@
    },
    {
     "name": "Soul",
-    "count": 36
+    "count": 35
    },
    {
     "name": "Breaks",
@@ -1905,10 +1871,6 @@
     "count": 25
    },
    {
-    "name": "African",
-    "count": 23
-   },
-   {
     "name": "Broken Beat",
     "count": 23
    },
@@ -1921,8 +1883,12 @@
     "count": 23
    },
    {
+    "name": "African",
+    "count": 22
+   },
+   {
     "name": "Vocal",
-    "count": 23
+    "count": 21
    },
    {
     "name": "Schlager",
