@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:18:34.863Z",
+ "updated": "2026-12-30T15:25:00.279Z",
  "shop": {
   "user": "souldatov",
   "total": 64,
@@ -1775,12 +1775,12 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-29T19:09:31.616Z",
-  "total": 891,
+  "counted": "2026-12-30T15:25:17.057Z",
+  "total": 895,
   "styles": [
    {
     "name": "Downtempo",
-    "count": 156
+    "count": 157
    },
    {
     "name": "Dub",
@@ -1788,7 +1788,7 @@
    },
    {
     "name": "House",
-    "count": 103
+    "count": 104
    },
    {
     "name": "Disco",
@@ -1800,7 +1800,7 @@
    },
    {
     "name": "Deep House",
-    "count": 90
+    "count": 91
    },
    {
     "name": "Future Jazz",
@@ -1812,7 +1812,7 @@
    },
    {
     "name": "Techno",
-    "count": 75
+    "count": 76
    },
    {
     "name": "Trip Hop",
@@ -1820,11 +1820,11 @@
    },
    {
     "name": "Ambient",
-    "count": 61
+    "count": 62
    },
    {
     "name": "Dub Techno",
-    "count": 50
+    "count": 51
    },
    {
     "name": "Abstract",
@@ -1867,8 +1867,12 @@
     "count": 26
    },
    {
-    "name": "Electro",
+    "name": "Minimal Techno",
     "count": 25
+   },
+   {
+    "name": "Electro",
+    "count": 24
    },
    {
     "name": "Broken Beat",
@@ -1876,10 +1880,6 @@
    },
    {
     "name": "Drum n Bass",
-    "count": 23
-   },
-   {
-    "name": "Minimal Techno",
     "count": 23
    },
    {
@@ -1896,7 +1896,7 @@
    },
    {
     "name": "IDM",
-    "count": 19
+    "count": 18
    }
   ]
  }
