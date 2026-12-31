@@ -1,10 +1,29 @@
 {
- "updated": "2026-12-31T16:57:23.509Z",
+ "updated": "2026-12-31T22:27:34.926Z",
  "shop": {
   "user": "souldatov",
   "total": 66,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Jaan Kuman Instrumental Ensemble*",
+    "title": "Jaan Kuman Instrumental Ensemble",
+    "format": "LP, Comp, Ltd",
+    "year": 2013,
+    "styles": [
+     "Jazz-Funk",
+     "Fusion"
+    ],
+    "genres": [
+     "Jazz"
+    ],
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Very Good Plus (VG+)",
+    "price": 80,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4684207853",
+    "cover": "data/img/4216c1c7ef1404f1.jpg"
+   },
    {
     "artist": "Pejzaż",
     "title": "Ostatni Dzień Lata",
@@ -27,25 +46,6 @@
     "currency": "EUR",
     "url": "https://www.discogs.com/sell/item/4684208468",
     "cover": "data/img/ce729d2601054801.jpg"
-   },
-   {
-    "artist": "Jaan Kuman Instrumental Ensemble*",
-    "title": "Jaan Kuman Instrumental Ensemble",
-    "format": "LP, Comp, Ltd",
-    "year": 2013,
-    "styles": [
-     "Jazz-Funk",
-     "Fusion"
-    ],
-    "genres": [
-     "Jazz"
-    ],
-    "media": "Very Good Plus (VG+)",
-    "sleeve": "Very Good Plus (VG+)",
-    "price": 90,
-    "currency": "EUR",
-    "url": "https://www.discogs.com/sell/item/4684207853",
-    "cover": "data/img/4216c1c7ef1404f1.jpg"
    },
    {
     "artist": "Kirlian",
