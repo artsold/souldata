@@ -1,10 +1,52 @@
 {
- "updated": "2026-12-31T08:55:02.946Z",
+ "updated": "2026-12-31T16:57:23.509Z",
  "shop": {
   "user": "souldatov",
-  "total": 64,
+  "total": 66,
   "url": "https://www.discogs.com/seller/souldatov/profile",
   "items": [
+   {
+    "artist": "Pejzaż",
+    "title": "Ostatni Dzień Lata",
+    "format": "LP, Album",
+    "year": 2018,
+    "styles": [
+     "Deep House",
+     "Cut-up/DJ",
+     "Instrumental",
+     "Downtempo"
+    ],
+    "genres": [
+     "Electronic",
+     "Hip Hop",
+     "Pop"
+    ],
+    "media": "Near Mint (NM or M-)",
+    "sleeve": "Near Mint (NM or M-)",
+    "price": 100,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4684208468",
+    "cover": "data/img/ce729d2601054801.jpg"
+   },
+   {
+    "artist": "Jaan Kuman Instrumental Ensemble*",
+    "title": "Jaan Kuman Instrumental Ensemble",
+    "format": "LP, Comp, Ltd",
+    "year": 2013,
+    "styles": [
+     "Jazz-Funk",
+     "Fusion"
+    ],
+    "genres": [
+     "Jazz"
+    ],
+    "media": "Very Good Plus (VG+)",
+    "sleeve": "Very Good Plus (VG+)",
+    "price": 90,
+    "currency": "EUR",
+    "url": "https://www.discogs.com/sell/item/4684207853",
+    "cover": "data/img/4216c1c7ef1404f1.jpg"
+   },
    {
     "artist": "Kirlian",
     "title": "De Todas Partes",
@@ -1775,8 +1817,8 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-30T15:25:17.057Z",
-  "total": 895,
+  "counted": "2026-12-31T16:57:42.814Z",
+  "total": 894,
   "styles": [
    {
     "name": "Downtempo",
@@ -1788,11 +1830,11 @@
    },
    {
     "name": "House",
-    "count": 104
+    "count": 103
    },
    {
     "name": "Disco",
-    "count": 99
+    "count": 98
    },
    {
     "name": "Funk",
