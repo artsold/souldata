@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:45:25.565Z",
+ "updated": "2027-01-01T18:33:57.998Z",
  "shop": {
   "user": "souldatov",
   "total": 66,
@@ -1817,48 +1817,48 @@
   ]
  },
  "collection": {
-  "counted": "2026-12-31T16:57:42.814Z",
-  "total": 894,
+  "counted": "2027-01-01T18:34:16.121Z",
+  "total": 911,
   "styles": [
    {
     "name": "Downtempo",
-    "count": 157
+    "count": 162
    },
    {
     "name": "Dub",
-    "count": 110
+    "count": 111
    },
    {
     "name": "House",
-    "count": 103
+    "count": 104
+   },
+   {
+    "name": "Funk",
+    "count": 99
    },
    {
     "name": "Disco",
     "count": 98
    },
    {
-    "name": "Funk",
-    "count": 97
-   },
-   {
     "name": "Deep House",
-    "count": 91
+    "count": 92
    },
    {
     "name": "Future Jazz",
-    "count": 82
+    "count": 83
    },
    {
     "name": "Experimental",
-    "count": 76
+    "count": 81
    },
    {
     "name": "Techno",
-    "count": 76
+    "count": 78
    },
    {
     "name": "Trip Hop",
-    "count": 64
+    "count": 65
    },
    {
     "name": "Ambient",
@@ -1870,7 +1870,7 @@
    },
    {
     "name": "Abstract",
-    "count": 44
+    "count": 47
    },
    {
     "name": "Afrobeat",
@@ -1878,7 +1878,7 @@
    },
    {
     "name": "Soul",
-    "count": 35
+    "count": 38
    },
    {
     "name": "Breaks",
@@ -1893,36 +1893,36 @@
     "count": 32
    },
    {
-    "name": "Breakbeat",
-    "count": 29
+    "name": "Leftfield",
+    "count": 31
    },
    {
-    "name": "Leftfield",
-    "count": 29
+    "name": "Breakbeat",
+    "count": 30
    },
    {
     "name": "Hip Hop",
-    "count": 28
+    "count": 30
+   },
+   {
+    "name": "Electro",
+    "count": 27
    },
    {
     "name": "Instrumental",
-    "count": 26
+    "count": 27
+   },
+   {
+    "name": "Broken Beat",
+    "count": 25
    },
    {
     "name": "Minimal Techno",
     "count": 25
    },
    {
-    "name": "Electro",
-    "count": 24
-   },
-   {
-    "name": "Broken Beat",
-    "count": 23
-   },
-   {
     "name": "Drum n Bass",
-    "count": 23
+    "count": 24
    },
    {
     "name": "African",
@@ -1933,12 +1933,12 @@
     "count": 21
    },
    {
-    "name": "Schlager",
+    "name": "IDM",
     "count": 20
    },
    {
-    "name": "IDM",
-    "count": 18
+    "name": "Schlager",
+    "count": 20
    }
   ]
  }
